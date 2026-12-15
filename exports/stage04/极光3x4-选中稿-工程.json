@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoyqwv94a6e1fef",
-  "variantId": "var_mxoyqwyh25084c8b",
+  "projectId": "prj_mxoza9tm9fbac555",
+  "variantId": "var_mxoza9xa5666045a",
   "revision": 1,
   "name": "3:4 · 雾面大景 · 3fca / 4101",
   "presetKey": null,
   "seed": 4101,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T17:16:18.137Z",
-  "updatedAt": "2026-12-15T17:16:18.137Z",
+  "createdAt": "2026-12-15T17:31:21.406Z",
+  "updatedAt": "2026-12-15T17:31:21.406Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -242,14 +242,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -397,14 +397,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -499,14 +499,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -601,14 +601,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -703,7 +703,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxoyqwuq6dca649c",
+        "runId": "dsg_mxoza9t530d2c5b5",
         "inputVersion": "3fca707f",
         "seed": 4101,
         "layoutKey": "mistScene",

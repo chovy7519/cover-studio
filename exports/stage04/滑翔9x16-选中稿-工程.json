@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoyqwv94a6e1fef",
-  "variantId": "var_mxoyqxaube404bf9",
+  "projectId": "prj_mxoza9tm9fbac555",
+  "variantId": "var_mxozaa9006bb8334",
   "revision": 1,
   "name": "9:16 · 横向图窗 · d55f / 4202",
   "presetKey": null,
   "seed": 4202,
   "activeAspect": "9:16",
-  "createdAt": "2026-12-15T17:16:18.582Z",
-  "updatedAt": "2026-12-15T17:16:18.582Z",
+  "createdAt": "2026-12-15T17:31:21.828Z",
+  "updatedAt": "2026-12-15T17:31:21.828Z",
   "assets": [
     {
       "assetId": "myriadGlide",
@@ -196,7 +196,7 @@
           "locked": false,
           "transform": {
             "x": 61,
-            "y": 1101,
+            "y": 954,
             "w": 960,
             "h": 234.85,
             "rotate": 0
@@ -213,7 +213,7 @@
           "locked": false,
           "transform": {
             "x": 62,
-            "y": 1147.4,
+            "y": 1000.4,
             "w": 509,
             "h": 134.2,
             "rotate": 0
@@ -259,14 +259,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -315,7 +315,7 @@
           "locked": false,
           "transform": {
             "x": 61,
-            "y": 1101,
+            "y": 954,
             "w": 197,
             "h": 30.4,
             "rotate": 0
@@ -361,14 +361,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -417,7 +417,7 @@
           "locked": false,
           "transform": {
             "x": 61,
-            "y": 1295.6,
+            "y": 1148.6,
             "w": 401.47,
             "h": 40.25,
             "rotate": 0
@@ -463,14 +463,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -519,7 +519,7 @@
           "locked": false,
           "transform": {
             "x": 950,
-            "y": 1103,
+            "y": 956,
             "w": 71,
             "h": 26.8,
             "rotate": 0
@@ -565,14 +565,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -720,14 +720,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -822,14 +822,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -924,7 +924,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxoyqxa3908f9907",
+        "runId": "dsg_mxozaa8d16fe46c1",
         "inputVersion": "d55fdf80",
         "seed": 4202,
         "layoutKey": "landscapeWindow",
@@ -1016,7 +1016,7 @@
         "titleSize": 124,
         "titleBox": {
           "x": 62,
-          "y": 1147.4,
+          "y": 1000.4,
           "w": 509,
           "h": 134.2
         },

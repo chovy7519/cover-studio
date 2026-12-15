@@ -179,16 +179,16 @@ export function normalizeTextFx(raw) {
     knockout: {
       on: k.on === true,
       shape: ['band', 'circle', 'slash'].includes(k.shape) ? k.shape : 'band',
-      // 默认镂空带更宽，开启后一眼可见
-      size: clamp(k.size, 3, 100, 38),
+      // 默认镂空带取字高 6%–10%，只切一条细缝，不切断主横画仍可读
+      size: clamp(k.size, 3, 100, 8),
       pos: clamp(k.pos, 0, 100, 50),
-      angle: clamp(k.angle, -90, 90, 0),
+      angle: clamp(k.angle, -90, 90, 32),
     },
     stroke: {
       on: st.on === true,
-      // 默认用亮色描边，与深色字面形成明度对比
-      color: hexColor(st.color, '#f8fafc'),
-      width: clamp(st.width, 0, 40, 7),
+      // 默认用深墨描边（约为字高 4% 宽），与浅色填充明度差 ≥30%
+      color: hexColor(st.color, '#0b1420'),
+      width: clamp(st.width, 0, 40, 6),
       mode: st.mode === 'center' ? 'center' : 'outside',
     },
   };

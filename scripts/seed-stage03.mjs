@@ -448,8 +448,8 @@ function buildSpecimenALayers() {
       halftone: { on: true, color: '#0b1220', size: 10, angle: 30 },
       scan: { on: false, color: '#38bdf8', gap: 9, thickness: 2.5, angle: 0 },
       ink: { on: false, strength: 0.45 },
-      knockout: { on: false, shape: 'band', size: 28, pos: 50, angle: 0 },
-      stroke: { on: true, color: '#f8fafc', width: 4, mode: 'outside' },
+      knockout: { on: false, shape: 'band', size: 8, pos: 50, angle: 32 },
+      stroke: { on: true, color: '#e11d48', width: 6, mode: 'outside' },
     },
   };
   const posterBox = measureApprox('极北雪岛', posterStyle);

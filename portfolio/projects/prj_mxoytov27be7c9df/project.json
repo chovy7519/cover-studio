@@ -23,7 +23,7 @@
   ],
   "designRuns": [],
   "createdAt": "2026-12-15T17:18:27.614Z",
-  "updatedAt": "2026-12-15T17:18:27.773Z",
+  "updatedAt": "2026-12-15T17:31:33.527Z",
   "handoffs": [
     {
       "handoffId": "hdo_mxoytoz5fc31cef5",
@@ -71,6 +71,42 @@
       ]
     }
   ],
-  "handoffReturns": [],
-  "handoffAdoptions": []
+  "handoffReturns": [
+    {
+      "returnId": "ret_mxozaj9v876655b3",
+      "handoffId": "hdo_mxoytoz5fc31cef5",
+      "receivedAt": "2026-12-15T17:31:33.525Z",
+      "author": "外部助手 · 邮戳委托",
+      "note": "只换了雪山邮戳",
+      "sourceName": "r01-postmark-only.json",
+      "receivedFrom": "",
+      "baseRevision": 1,
+      "changes": 1,
+      "nodes": 0,
+      "layout": null,
+      "file": "handoffs/hdo_mxoytoz5fc31cef5/returns/ret_mxozaj9v876655b3.json"
+    }
+  ],
+  "handoffAdoptions": [
+    {
+      "adoptionId": "adp_mxozaj9zbe46335e",
+      "handoffId": "hdo_mxoytoz5fc31cef5",
+      "returnId": "ret_mxozaj9v876655b3",
+      "variantId": "var_mxoytoyre841cc85",
+      "revision": 1,
+      "adoptedAt": "2026-12-15T17:31:33.527Z",
+      "accepted": [
+        {
+          "key": "change:shp_post",
+          "nodeId": "shp_post",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "skipped": [],
+      "newVariantId": null,
+      "note": ""
+    }
+  ]
 }

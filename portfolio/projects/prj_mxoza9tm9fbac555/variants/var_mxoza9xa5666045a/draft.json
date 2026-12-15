@@ -1,0 +1,841 @@
+{
+  "format": "cover-studio.engine",
+  "formatVersion": 1,
+  "projectId": "prj_mxoza9tm9fbac555",
+  "variantId": "var_mxoza9xa5666045a",
+  "revision": 1,
+  "name": "3:4 · 雾面大景 · 3fca / 4101",
+  "presetKey": null,
+  "seed": 4101,
+  "activeAspect": "3:4",
+  "createdAt": "2026-12-15T17:31:21.406Z",
+  "updatedAt": "2026-12-15T17:31:21.406Z",
+  "assets": [
+    {
+      "assetId": "myriadAurora",
+      "kind": "builtin",
+      "version": 1,
+      "path": "assets/stills/myriad-aurora.png",
+      "mime": "image/png",
+      "width": 1920,
+      "height": 1080,
+      "filename": "myriad-aurora.png",
+      "createdAt": null
+    }
+  ],
+  "avatar": {
+    "nodeId": "node_avatar",
+    "assetId": null,
+    "version": null,
+    "style": "none",
+    "scale": 0.9,
+    "offsetX": 0,
+    "offsetY": 0,
+    "showTicks": false
+  },
+  "masks": [],
+  "aspects": {
+    "3:4": {
+      "width": 1200,
+      "height": 1600,
+      "layout": "templates",
+      "accent": "#7fe7d9",
+      "titleTheme": "darkScrim",
+      "titlePos": "bottom",
+      "showTopChrome": false,
+      "text": {
+        "topLeftTitle": "大千世界",
+        "topLeftBadge": "3D",
+        "authorRole": "INDIE DEV",
+        "topRightKicker": "MYRIAD // WORLD",
+        "topRightTitle": "VOL.09",
+        "scanTag": "MYRIAD_SCAN",
+        "kicker": "MYRIAD // WORLD",
+        "titleLine1": "极北雪岛",
+        "titleLine2": "",
+        "subtitle": "滑翔 178 米 · 36 位毛绒岛民",
+        "sealText": "",
+        "watermark": "大千世界",
+        "author": "风之",
+        "commentText": "用 Gemini × TRAE 一个人做出 36 位毛绒岛民、三峰攀爬与高空滑翔的极北雪岛。"
+      },
+      "badges": {
+        "showAiBadges": false,
+        "aiBadges": []
+      },
+      "slots": [
+        {
+          "nodeId": "node_slot_1",
+          "parentId": null,
+          "role": "slot",
+          "assetId": "myriadAurora",
+          "version": 1,
+          "builtinId": "myriadAurora",
+          "zoom": 1,
+          "offsetY": 0.5,
+          "label": "大千极北雪岛 · 极光全景"
+        }
+      ],
+      "layers": [
+        {
+          "nodeId": "img_main",
+          "parentId": null,
+          "type": "image",
+          "role": "background",
+          "name": "主图 · 全幅雾面背景",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "w": 1200,
+            "h": 1600,
+            "rotate": 0
+          },
+          "assetId": "myriadAurora",
+          "version": 1,
+          "builtinId": "myriadAurora",
+          "style": {
+            "zoom": 1.06,
+            "offsetY": 0.46,
+            "offsetX": 0.5,
+            "fit": "cover",
+            "flipH": false,
+            "flipV": false,
+            "brightness": 1.02,
+            "contrast": 1.04,
+            "saturation": 1.06,
+            "opacity": 1,
+            "radius": 0,
+            "borderColor": null,
+            "borderWidth": 0,
+            "outline": false
+          },
+          "maskId": null,
+          "assetHistory": []
+        },
+        {
+          "nodeId": "shp_veil",
+          "parentId": null,
+          "type": "shape",
+          "role": "veil",
+          "name": "底部留白雾幕",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 0,
+            "y": 672,
+            "w": 1200,
+            "h": 928,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "veil",
+            "theme": "darkScrim",
+            "fill": "#1a2233",
+            "fillRef": null,
+            "opacity": 1,
+            "radius": 0,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": null,
+            "shadowBlur": 24,
+            "shadowY": 10,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "shp_top_rule",
+          "parentId": null,
+          "type": "shape",
+          "role": "decor",
+          "name": "顶部留白线",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 66,
+            "y": 68,
+            "w": 192,
+            "h": 6,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "rect",
+            "theme": "darkScrim",
+            "fill": "#7fe7d9",
+            "fillRef": null,
+            "opacity": 1,
+            "radius": 3,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": null,
+            "shadowBlur": 24,
+            "shadowY": 10,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "txt_kicker",
+          "parentId": null,
+          "type": "text",
+          "role": "kicker",
+          "name": "眉标",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 66,
+            "y": 90,
+            "w": 392,
+            "h": 61.6,
+            "rotate": 0
+          },
+          "text": "MYRIAD // WORLD",
+          "style": {
+            "font": "mono",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 0,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 8,
+                "pos": 50,
+                "angle": 32
+              },
+              "stroke": {
+                "on": false,
+                "color": "#0b1420",
+                "width": 6,
+                "mode": "outside"
+              }
+            },
+            "size": 48,
+            "weight": 800,
+            "color": "#ffffff",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.2,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 0.9
+          },
+          "measure": {
+            "width": 392,
+            "height": 61.6,
+            "lines": 1,
+            "manualBreaks": 0,
+            "wrapped": false,
+            "emptyTrimmed": false,
+            "vertical": false,
+            "missingFont": false,
+            "fontKey": "mono",
+            "fallbackKey": null,
+            "fxSeed": 2192,
+            "overflow": false
+          },
+          "overflow": false
+        },
+        {
+          "nodeId": "grp_title",
+          "parentId": null,
+          "type": "group",
+          "role": "group",
+          "name": "标题组 · 纸条与留白",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 68,
+            "y": 1241.84,
+            "w": 672,
+            "h": 290.16,
+            "rotate": 0
+          },
+          "style": {}
+        },
+        {
+          "nodeId": "shp_title_paper",
+          "parentId": "grp_title",
+          "type": "shape",
+          "role": "paper",
+          "name": "标题纸条",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 68,
+            "y": 1241.84,
+            "w": 672,
+            "h": 232.16,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "paper",
+            "theme": "darkScrim",
+            "fill": "#f4ecd9",
+            "fillRef": null,
+            "opacity": 0.97,
+            "radius": 5,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": "#000000",
+            "shadowBlur": 30,
+            "shadowY": 12,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "txt_title",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "title",
+          "name": "主标题",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 111,
+            "y": 1273.84,
+            "w": 586,
+            "h": 168.16,
+            "rotate": 0
+          },
+          "text": "极北雪岛",
+          "style": {
+            "font": "display",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 982,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": "shp_title_paper",
+            "platePadX": 43,
+            "platePadY": 32,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 8,
+                "pos": 50,
+                "angle": 32
+              },
+              "stroke": {
+                "on": false,
+                "color": "#0b1420",
+                "width": 6,
+                "mode": "outside"
+              }
+            },
+            "size": 144,
+            "weight": 900,
+            "color": "#121a26",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.14,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 1
+          },
+          "measure": {
+            "width": 586,
+            "height": 168.16,
+            "lines": 1,
+            "manualBreaks": 0,
+            "wrapped": false,
+            "emptyTrimmed": false,
+            "vertical": false,
+            "missingFont": false,
+            "fontKey": "display",
+            "fallbackKey": null,
+            "fxSeed": 867685,
+            "overflow": false
+          },
+          "overflow": false
+        },
+        {
+          "nodeId": "txt_subtitle",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "subtitle",
+          "name": "副标题",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 72,
+            "y": 1488,
+            "w": 440.72,
+            "h": 44,
+            "rotate": 0
+          },
+          "text": "滑翔 178 米 · 36 位毛绒岛民",
+          "style": {
+            "font": "display",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 982,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 8,
+                "pos": 50,
+                "angle": 32
+              },
+              "stroke": {
+                "on": false,
+                "color": "#0b1420",
+                "width": 6,
+                "mode": "outside"
+              }
+            },
+            "size": 32,
+            "weight": 700,
+            "color": "#f8fafc",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 1,
+            "lineHeight": 1.25,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": "#000000",
+            "shadowBlur": 10,
+            "shadowY": 2,
+            "opacity": 1
+          },
+          "measure": {
+            "width": 440.72,
+            "height": 44,
+            "lines": 1,
+            "manualBreaks": 0,
+            "wrapped": false,
+            "emptyTrimmed": false,
+            "vertical": false,
+            "missingFont": false,
+            "fontKey": "display",
+            "fallbackKey": null,
+            "fxSeed": 583313,
+            "overflow": false
+          },
+          "overflow": false
+        },
+        {
+          "nodeId": "txt_issue",
+          "parentId": null,
+          "type": "text",
+          "role": "issue",
+          "name": "期号",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 1048,
+            "y": 90,
+            "w": 86,
+            "h": 32.8,
+            "rotate": 0
+          },
+          "text": "VOL.09",
+          "style": {
+            "font": "mono",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 0,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 8,
+                "pos": 50,
+                "angle": 32
+              },
+              "stroke": {
+                "on": false,
+                "color": "#0b1420",
+                "width": 6,
+                "mode": "outside"
+              }
+            },
+            "size": 24,
+            "weight": 800,
+            "color": "#ffffff",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.2,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 0.94
+          },
+          "measure": {
+            "width": 86,
+            "height": 32.8,
+            "lines": 1,
+            "manualBreaks": 0,
+            "wrapped": false,
+            "emptyTrimmed": false,
+            "vertical": false,
+            "missingFont": false,
+            "fontKey": "mono",
+            "fallbackKey": null,
+            "fxSeed": 838323,
+            "overflow": false
+          },
+          "overflow": false
+        }
+      ],
+      "renderMode": "layers",
+      "fx": {
+        "pixelSort": {
+          "enabled": true,
+          "intensity": 0.3,
+          "threshold": 0.44,
+          "direction": "horizontal",
+          "zone": "edges"
+        },
+        "ascii": {
+          "enabled": true,
+          "opacity": 0.54,
+          "style": "binary",
+          "cell": 14
+        },
+        "topo": {
+          "enabled": true,
+          "opacity": 0.42,
+          "levels": 8,
+          "lineWidth": 1.4,
+          "scale": 0.0028
+        },
+        "lidar": {
+          "enabled": true,
+          "opacity": 0.46,
+          "density": 0.5,
+          "radar": true
+        },
+        "flow": {
+          "enabled": true,
+          "opacity": 0.36,
+          "count": 55,
+          "curvature": 0.0025
+        },
+        "hud": {
+          "enabled": true,
+          "opacity": 0.88,
+          "showBoxes": false,
+          "showRuler": true,
+          "showBarcode": true,
+          "customBoxes": [
+            {
+              "x": 0.39,
+              "y": 0.44,
+              "w": 0.22,
+              "h": 0.15,
+              "tag": "OBJ_01 // FOX_GLIDER",
+              "sub": "ALT 178M · LIVE",
+              "color": "#D8FF2B"
+            }
+          ]
+        }
+      },
+      "design": {
+        "stage": "04",
+        "runId": "dsg_mxoza9t530d2c5b5",
+        "inputVersion": "3fca707f",
+        "seed": 4101,
+        "layoutKey": "mistScene",
+        "familyLabel": "雾面大景",
+        "description": "全幅雾面大景铺底，底部纸条留白承载主标题。",
+        "tradeoff": "保留最多场景氛围；标题集中在底部纸条，缩小后先看到画面再读标题。",
+        "axes": {
+          "titleRegion": "bottom",
+          "imageFraming": "fullBleed",
+          "hierarchy": "imageLed"
+        },
+        "checks": [
+          {
+            "id": "textBounds",
+            "label": "文字未越界",
+            "ok": true,
+            "detail": "全部 4 个文字节点均在 1200×1600 画幅内"
+          },
+          {
+            "id": "infoOverlap",
+            "label": "必要信息不互相覆盖",
+            "ok": true,
+            "detail": "标题/副标/眉标/期号/日期互不重叠"
+          },
+          {
+            "id": "titleFit",
+            "label": "主标题可读且不溢出",
+            "ok": true,
+            "detail": "主标题 144px，字框 586×168px 位于标题区 672×232px 内"
+          },
+          {
+            "id": "datePolicy",
+            "label": "日期区随输入增删",
+            "ok": true,
+            "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+          },
+          {
+            "id": "imagePolicy",
+            "label": "只使用输入图片",
+            "ok": true,
+            "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+          },
+          {
+            "id": "subjectVisible",
+            "label": "主体保护区完整入镜",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "subjectMargin",
+            "label": "主体与取景窗留边",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "subjectOccluded",
+            "label": "主体不被信息/底板遮挡",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "editableGroup",
+            "label": "可编辑标题组",
+            "ok": true,
+            "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 9 个可编辑节点"
+          }
+        ],
+        "zones": {
+          "title": {
+            "x": 68,
+            "y": 1241.84,
+            "w": 672,
+            "h": 232.16
+          },
+          "image": {
+            "x": 0,
+            "y": 0,
+            "w": 1200,
+            "h": 1600
+          },
+          "info": {
+            "x": 66,
+            "y": 66,
+            "w": 1068,
+            "h": 120
+          },
+          "date": null
+        },
+        "titleSize": 144,
+        "titleBox": {
+          "x": 111,
+          "y": 1273.84,
+          "w": 586,
+          "h": 168.16
+        },
+        "dateNodeId": null,
+        "sourceImages": [
+          {
+            "assetId": "myriadAurora",
+            "version": 1,
+            "width": 1920,
+            "height": 1080
+          }
+        ],
+        "input": {
+          "title": "极北雪岛",
+          "subtitle": "滑翔 178 米 · 36 位毛绒岛民",
+          "kicker": "MYRIAD // WORLD",
+          "issue": "VOL.09",
+          "date": "",
+          "brandName": "大千世界",
+          "brandKicker": "MYRIAD // WORLD",
+          "scanTag": "MYRIAD_SCAN",
+          "accent": "#7fe7d9",
+          "seed": 4101,
+          "width": 1200,
+          "height": 1600,
+          "aspectKey": "3:4",
+          "hasSubject": true,
+          "images": [
+            {
+              "assetId": "myriadAurora",
+              "version": 1,
+              "builtinId": "myriadAurora",
+              "width": 1920,
+              "height": 1080,
+              "label": "大千极北雪岛 · 极光全景"
+            }
+          ],
+          "protectRegions": []
+        }
+      }
+    }
+  }
+}

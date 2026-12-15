@@ -258,7 +258,8 @@ function runChecks(ctx, built) {
       const box = { x: main.transform.x, y: main.transform.y, w: main.transform.w, h: main.transform.h };
       const vis = visibleSourceRect(box, primaryImg, main.style);
       const fullSource = vis.x <= 0.5 && vis.y <= 0.5 && vis.w >= primaryImg.width - 0.5 && vis.h >= primaryImg.height - 0.5;
-      const pad = 6;
+      // 留边按画宽 2% 计（视觉余量约 2%–4%），兼顾竖版与横版
+      const pad = Math.max(8, Math.round(W * 0.02));
       const tight = fullSource
         ? []
         : regions.filter(

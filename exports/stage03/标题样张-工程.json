@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoypctm077a5160",
-  "variantId": "var_mxoypctv1a7bbc28",
+  "projectId": "prj_mxoz6bnha9a3e00d",
+  "variantId": "var_mxoz6bnxa77b8273",
   "revision": 2,
   "name": "A稿 · 标题样张",
   "presetKey": "myriadArctic",
   "seed": 2026,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T17:15:05.395Z",
-  "updatedAt": "2026-12-15T17:16:03.531Z",
+  "createdAt": "2026-12-15T17:28:17.037Z",
+  "updatedAt": "2026-12-15T17:29:15.668Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -213,14 +213,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -315,14 +315,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -489,14 +489,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -591,14 +591,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -693,14 +693,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -795,14 +795,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -933,14 +933,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1035,14 +1035,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1173,14 +1173,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1275,14 +1275,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1413,14 +1413,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1468,10 +1468,10 @@
           "visible": true,
           "locked": false,
           "transform": {
-            "x": 414,
+            "x": 412,
             "y": 1184,
-            "w": 622,
-            "h": 177.76,
+            "w": 626,
+            "h": 181.76,
             "rotate": 0
           },
           "text": "极北雪岛",
@@ -1515,14 +1515,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": true,
-                "color": "#f8fafc",
-                "width": 4,
+                "color": "#e11d48",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1546,8 +1546,8 @@
             "opacity": 1
           },
           "measure": {
-            "width": 622,
-            "height": 177.76,
+            "width": 626,
+            "height": 181.76,
             "lines": 1,
             "manualBreaks": 0,
             "wrapped": false,
@@ -1617,14 +1617,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },

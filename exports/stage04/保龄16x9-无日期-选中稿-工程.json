@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoyqxd7c6c34df2",
-  "variantId": "var_mxoyqxsc67e2e241",
+  "projectId": "prj_mxozaabe9509f566",
+  "variantId": "var_mxozaapa0c3018a8",
   "revision": 1,
   "name": "16:9 · 横版信息构图 · 8e56 / 4302",
   "presetKey": null,
   "seed": 4302,
   "activeAspect": "16:9",
-  "createdAt": "2026-12-15T17:16:19.212Z",
-  "updatedAt": "2026-12-15T17:16:19.212Z",
+  "createdAt": "2026-12-15T17:31:22.414Z",
+  "updatedAt": "2026-12-15T17:31:22.414Z",
   "assets": [
     {
       "assetId": "bowling",
@@ -259,14 +259,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -397,14 +397,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -499,14 +499,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -618,14 +618,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -720,14 +720,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -822,7 +822,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxoyqxm127609fd8",
+        "runId": "dsg_mxozaajh4d1bdc63",
         "inputVersion": "8e56939a",
         "seed": 4302,
         "layoutKey": "landscapeInfo",

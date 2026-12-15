@@ -715,8 +715,16 @@ function renderEffectsCanvas(layout, style, color, res) {
       gctx.fillRect(-len, -lw / 2, len * 2, lw);
     } else {
       gctx.rotate((k.angle * Math.PI) / 180);
-      const lw = Math.max(2, (H * k.size) / 100);
+      // 带宽按字号百分比（默认 8% ≈ 字高 6%–10%），边缘 1–2px 羽化，避免硬边切断字腹
+      const lw = Math.max(1, ((style.size || H) * res * k.size) / 100);
       const len = Math.hypot(W, H) * 2;
+      const feather = Math.min(2 * res, lw / 3);
+      const grad = gctx.createLinearGradient(0, -lw / 2, 0, lw / 2);
+      grad.addColorStop(0, 'rgba(0,0,0,0)');
+      grad.addColorStop(feather / lw, 'rgba(0,0,0,1)');
+      grad.addColorStop(1 - feather / lw, 'rgba(0,0,0,1)');
+      grad.addColorStop(1, 'rgba(0,0,0,0)');
+      gctx.fillStyle = grad;
       gctx.fillRect(-len, -lw / 2, len * 2, lw);
     }
     gctx.restore();

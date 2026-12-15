@@ -518,7 +518,9 @@ function buildLandscapeWindow(ctx) {
   const availableBottom = footer ? footer.reservedTop : H - M;
   const blockBottom = groupChildren.reduce((max, node) => Math.max(max, node.transform.y + node.transform.h), contentTop);
   const slack = availableBottom - blockBottom;
-  const shift = slack > 24 ? Math.round(slack / 2) : 0;
+  // 图窗下沿到眉标的空档压在 220px 以内，避免竖版出现大块悬浮留白
+  const maxShift = Math.max(0, 220 - (contentTop - (winY + winH)));
+  const shift = slack > 24 ? Math.min(Math.round(slack / 2), maxShift) : 0;
   if (shift) {
     for (const node of groupChildren) node.transform.y = r2(node.transform.y + shift);
     if (dateRect) dateRect.y = r2(dateRect.y + shift);
@@ -621,7 +623,7 @@ function buildInfoPartition(ctx) {
   const padTop = Math.round(clamp(H * 0.032, 30, 70, 48));
   const padBottom = Math.round(clamp(H * 0.028, 26, 64, 42));
   const neededInfoH = padTop + Math.max(titleColH, metaH, 1) + padBottom;
-  const infoH = Math.round(clamp(neededInfoH, Math.round(H * 0.30), Math.round(H * 0.68), neededInfoH));
+  const infoH = Math.round(clamp(neededInfoH, Math.round(H * 0.235), Math.round(H * 0.42), neededInfoH));
   const bandH = H - infoH;
   const contentH = Math.max(titleColH, metaH);
 
@@ -717,7 +719,7 @@ function buildInfoPartition(ctx) {
         x: padX + titleColW + Math.round(colGap / 2),
         y: infoY + padTop,
         w: 2,
-        h: Math.max(24, contentH),
+        h: Math.max(24, infoH - padTop - padBottom),
         style: { fill: '#121a26', opacity: 0.18 },
       })
     );

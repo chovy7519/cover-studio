@@ -507,15 +507,47 @@ async function main() {
     await setField('fx', 'scan.angle', 35);
     await setField('fx', 'ink.strength', 0.45);
     await setField('fx', 'knockout.shape', 'band');
-    await setField('fx', 'knockout.size', 28);
-    await setField('fx', 'knockout.pos', 52);
-    await setField('fx', 'knockout.angle', 0);
+    await setField('fx', 'knockout.size', 8);
+    await setField('fx', 'knockout.pos', 50);
+    await setField('fx', 'knockout.angle', 32);
     await setField('fx', 'stroke.on', true);
-    await setField('fx', 'stroke.color', '#f8fafc');
+    await setField('fx', 'stroke.color', '#0b1420');
     await setField('fx', 'stroke.width', 6);
     await setField('fx', 'stroke.mode', 'outside');
     const posterFinal = await cdp.evaluate(`coverStudio.getNode('txt_poster')`);
-    assert('六种字效参数、方向与种子完整写入样式', posterFinal.style.fx.gradient.on && posterFinal.style.fx.halftone.on && posterFinal.style.fx.halftone.angle === 60 && !posterFinal.style.fx.scan.on && posterFinal.style.fx.scan.angle === 35 && !posterFinal.style.fx.ink.on && posterFinal.style.fx.ink.strength === 0.45 && !posterFinal.style.fx.knockout.on && posterFinal.style.fx.knockout.shape === 'band' && posterFinal.style.fx.knockout.angle === 0 && posterFinal.style.fx.stroke.on && posterFinal.style.fx.stroke.width === 6 && posterFinal.style.fxSeed === 31009, JSON.stringify(posterFinal.style.fx));
+    assert('六种字效参数、方向与种子完整写入样式', posterFinal.style.fx.gradient.on && posterFinal.style.fx.halftone.on && posterFinal.style.fx.halftone.angle === 60 && !posterFinal.style.fx.scan.on && posterFinal.style.fx.scan.angle === 35 && !posterFinal.style.fx.ink.on && posterFinal.style.fx.ink.strength === 0.45 && !posterFinal.style.fx.knockout.on && posterFinal.style.fx.knockout.shape === 'band' && posterFinal.style.fx.knockout.angle === 32 && posterFinal.style.fx.stroke.on && posterFinal.style.fx.stroke.width === 6 && posterFinal.style.fxSeed === 31009, JSON.stringify(posterFinal.style.fx));
+    // 镂空默认带宽占字号 6%–10%、带 28°–40° 斜切；描边深墨且宽度占字号 3%–5%、与填充明度差 ≥30%
+    const fxReadability = await cdp.evaluate(`(() => {
+      const n = coverStudio.getNode('txt_poster');
+      const toLinear = (v) => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4));
+      const lum = (hex) => {
+        const s = String(hex).replace('#', '');
+        const [r, g, b] = [0, 2, 4].map((i) => toLinear(parseInt(s.slice(i, i + 2), 16) / 255));
+        return r * 0.2126 + g * 0.7152 + b * 0.0722;
+      };
+      const toL = (y) => (y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y);
+      const fillL = toL(lum(n.style.color));
+      const strokeL = toL(lum(n.style.fx.stroke.color));
+      return {
+        bandPct: n.style.fx.knockout.size,
+        angle: n.style.fx.knockout.angle,
+        strokePct: Math.round((n.style.fx.stroke.width / n.style.size) * 1000) / 10,
+        lDiff: Math.round(Math.abs(fillL - strokeL) * 10) / 10,
+        fillL: Math.round(fillL),
+        strokeL: Math.round(strokeL),
+      };
+    })()`);
+    assert(
+      '镂空带宽 6%–10% 且带 28°–40° 斜切（不切断主横画）',
+      fxReadability.bandPct >= 6 && fxReadability.bandPct <= 10 && fxReadability.angle >= 28 && fxReadability.angle <= 40,
+      JSON.stringify(fxReadability)
+    );
+    assert(
+      '独立描边为深墨、宽度占字号 3%–5%、与填充明度差 ≥30%',
+      fxReadability.strokePct >= 3 && fxReadability.strokePct <= 5 && fxReadability.lDiff >= 30,
+      JSON.stringify(fxReadability)
+    );
+    evidence.fxReadability = fxReadability;
 
     // 记录重开前切换扫描/破墨/镂空后的期望画面，用于重启后验证方向/镂空/种子一致
     const preRestartFx = {};
@@ -662,7 +694,7 @@ async function main() {
       reA.poster.style.fx.halftone.on && reA.poster.style.fx.halftone.angle === 60 && reA.poster.style.fx.halftone.size === 9 &&
       reA.poster.style.fx.scan.on === false && reA.poster.style.fx.scan.angle === 35 && reA.poster.style.fx.scan.gap === 9 && reA.poster.style.fx.scan.thickness === 2.5 &&
       reA.poster.style.fx.ink.on === false && reA.poster.style.fx.ink.strength === 0.45 &&
-      reA.poster.style.fx.knockout.on === false && reA.poster.style.fx.knockout.shape === 'band' && reA.poster.style.fx.knockout.size === 28 && reA.poster.style.fx.knockout.pos === 52 && reA.poster.style.fx.knockout.angle === 0 &&
+      reA.poster.style.fx.knockout.on === false && reA.poster.style.fx.knockout.shape === 'band' && reA.poster.style.fx.knockout.size === 8 && reA.poster.style.fx.knockout.pos === 50 && reA.poster.style.fx.knockout.angle === 32 &&
       reA.poster.style.fx.stroke.on && reA.poster.style.fx.stroke.width === 6 && reA.poster.style.fx.stroke.mode === 'outside' &&
       reA.poster.style.fxSeed === 31009 && reA.poster.measure.fxSeed === 31009 && reA.poster.measure.missingFont === false,
       JSON.stringify({ fx: reA.poster.style.fx, seed: reA.poster.style.fxSeed }));

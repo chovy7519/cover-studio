@@ -1,6 +1,6 @@
 {
   "stage": "03 专业排印与标题特效",
-  "ranAt": "2026-12-15T17:16:06.900Z",
+  "ranAt": "2026-12-15T17:29:19.024Z",
   "browser": "Chrome headless",
   "viewport": "1720x1120",
   "fontEnv": "Noto Sans/Serif/Mono CJK SC",
@@ -276,6 +276,16 @@
       "detail": ""
     },
     {
+      "name": "镂空带宽 6%–10% 且带 28°–40° 斜切（不切断主横画）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "独立描边为深墨、宽度占字号 3%–5%、与填充明度差 ≥30%",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "A 稿保存前：字距 10、行距 1.3、双行、底板联动且无溢出",
       "ok": true,
       "detail": ""
@@ -442,11 +452,11 @@
     }
   ],
   "evidence": {
-    "projectId": "prj_mxoypctm077a5160",
+    "projectId": "prj_mxoz6bnha9a3e00d",
     "variants": {
-      "A": "var_mxoypctv1a7bbc28",
-      "B": "var_mxoypcu1e8a00e92",
-      "C": "var_mxoypcu486f4ba21"
+      "A": "var_mxoz6bnxa77b8273",
+      "B": "var_mxoz6bo4ef50a791",
+      "C": "var_mxoz6bo8e57bb60d"
     },
     "fx": {
       "gradient": {
@@ -466,13 +476,21 @@
         "out": 0
       },
       "knockout": {
-        "diff": 17982,
+        "diff": 7567,
         "out": 0
       },
       "stroke": {
-        "diff": 29292,
+        "diff": 39104,
         "out": 0
       }
+    },
+    "fxReadability": {
+      "bandPct": 8,
+      "angle": 32,
+      "strokePct": 4.1,
+      "lDiff": 91,
+      "fillL": 97,
+      "strokeL": 6
     },
     "lockedOverflow": {
       "sizeBefore": 72,
@@ -485,14 +503,14 @@
         "rotate": 0
       }
     },
-    "aRevision": 3,
+    "aRevision": 4,
     "deliverables": {
       "png": "exports/stage03/标题样张.png",
       "thumbnail": "exports/stage03/标题样张-缩略图.png",
       "screenshot": "exports/stage03/app-stage03-specimen.png",
       "width": 1200,
       "height": 1600,
-      "pngBytes": 452408
+      "pngBytes": 449340
     }
   }
 }
