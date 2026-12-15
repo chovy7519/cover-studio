@@ -1,0 +1,305 @@
+{
+  "stage": "02 自由编辑与图层",
+  "ranAt": "2026-12-15T14:55:39.686Z",
+  "results": [
+    {
+      "name": "作品集中存在阶段 02 三稿样例项目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "样例包含 A/B/C 三稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿进入图层渲染模式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿主标题字号 124，标题组含 3 个子项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "左侧图层列表列出全部图层（上层在前）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "画布点中标题即选中整组",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "右侧属性面板显示选中的分组对象",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "画布点中重叠区域选中上层纸条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "可从图层列表选择下层原图（重叠时）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拖拽旋转手柄整组旋转约 20°",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "组内子项跟随整组旋转（子项自身 rotate 仍为 0，由父组矩阵带动）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拆组后分组移除，三个标题子项回到根层级且保留旋转",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拆组后子项画面坐标不变（包围盒最大偏移 < 0.1px）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拆组前后导出画面像素一致（无跳动）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拖动只移动选中的主标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同层级其他标题未被带动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩小查看比例后导出图完全一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "查看比例缩小后画布显示尺寸按比例缩小",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩小预览后拖动：世界坐标位移与选框/导出坐标一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "在属性面板锁定标志图层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拖动锁定标志被阻止并提示原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘移动锁定标志无效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "删除锁定标志被阻止且对象仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "锁定图层的属性输入被禁用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存 A 稿结构修改",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 稿主标题本身锁定且字号 112",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "移动含锁定标题的父组被阻止，整组保持原位并提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "键盘移动/删除锁定标题的父组同样被阻止",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "进入组内后选中的是组内子项",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "进入组内后可直接选中锁定主标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 稿锁定主标题文案输入被禁用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿主标题改为「极北雪岛滑翔记」并自动贴合包围盒",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步前 B 稿仍为原文、字号 100",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步前 C 稿为原文、字号 112 且锁定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览：B 稿匹配成功且显示改前/改后文本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览：C 稿被跳过并说明锁定原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步完成提示包含 B 与 C 跳过原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "只有 B 更新为「极北雪岛滑翔记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 保持原文「极北雪岛」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿保留自己的样式（字号 100、字体、颜色）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿保留裁切（slots 完全一致）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿保留图层顺序与父子关系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿标题包围盒按自身字号放大（不与 A 混用尺寸）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "再次编辑 A 稿主标题",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "再次改 A 后 B 不自动跟随（仍为滑翔记）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销最后一次改字：A 回到「极北雪岛滑翔记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "再撤销同步：B 恢复原文「极北雪岛」并保留样式/顺序",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销同步后 A 保持第一次改字结果",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "继续撤销改字：A 回到原文「极北雪岛」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重做改字与同步：A/B 均恢复为「极北雪岛滑翔记」",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开 A 稿：标题文案保持",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开 A 稿：图层顺序保持",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开 A 稿：锁定状态与拆组后旋转保持",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开作品集：C 稿标题锁定与原文保持",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "旧版整版渲染对照可切换且回到图层渲染",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步后 B 稿画面可独立打开且保留小字号",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "evidence": {
+    "projectId": "prj_mxotpi3u99462828",
+    "splitPixelDiff": 0,
+    "orderA": [
+      "node_bg",
+      "node_logo",
+      "node_paper",
+      "node_series",
+      "node_title",
+      "node_subtitle",
+      "node_postmark"
+    ],
+    "bSync": {
+      "before": "极北雪岛",
+      "after": "极北雪岛滑翔记",
+      "size": 100
+    },
+    "finalRevision": 6
+  }
+}

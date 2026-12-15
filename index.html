@@ -25,12 +25,12 @@
     .app {
       display: grid;
       grid-template-rows: 58px 1fr;
-      grid-template-columns: 0 1fr 410px;
+      grid-template-columns: 0 252px 1fr 410px;
       height: 100vh;
       transition: grid-template-columns 0.18s ease;
     }
     .app.pf-open {
-      grid-template-columns: 306px 1fr 410px;
+      grid-template-columns: 300px 252px 1fr 410px;
     }
     /* Top Header */
     .topbar {
@@ -127,15 +127,23 @@
       border-radius: 6px;
       overflow: hidden;
       max-height: calc(100vh - 110px);
-      max-width: calc(100vw - 460px);
+      max-width: calc(100vw - 750px);
       display: flex;
     }
     #posterCanvas {
       display: block;
       max-height: calc(100vh - 110px);
-      max-width: calc(100vw - 460px);
+      max-width: calc(100vw - 750px);
       width: auto;
       height: auto;
+    }
+    #overlayCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: crosshair;
     }
     .stage-meta {
       position: absolute;
@@ -312,6 +320,273 @@
       background: #0b1117;
       padding: 2px;
     }
+    /* Stage 02: layers panel */
+    .layers-panel {
+      min-width: 0;
+      background: #0e1420;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .lp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 10px 8px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+      gap: 6px;
+    }
+    .lp-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .lp-toolbar .btn-sm, .lp-head .btn-sm {
+      padding: 4px 7px;
+      font-size: 11px;
+    }
+    .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+    .lp-toolbar .btn.on, .lp-mini.on { border-color: var(--accent); color: var(--accent); }
+    .lp-section-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #8b9bb4;
+      letter-spacing: 0.06em;
+      padding: 8px 10px 4px;
+      text-transform: uppercase;
+    }
+    .lp-list {
+      flex: 1;
+      min-height: 120px;
+      overflow-y: auto;
+      padding: 6px 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lp-row {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 6px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .lp-row:hover { background: #162033; }
+    .lp-row.active { background: rgba(216, 255, 43, 0.1); border-color: rgba(216, 255, 43, 0.7); color: var(--accent); }
+    .lp-row.dim { opacity: 0.45; }
+    .lp-row.locked .lp-name { color: #ffb4ad; }
+    .lp-icon { width: 14px; text-align: center; font-size: 11px; opacity: 0.85; }
+    .lp-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+    .lp-role { font-family: "SF Mono", Menlo, monospace; font-size: 9.5px; color: #6b7a93; white-space: nowrap; }
+    .lp-mini {
+      background: transparent;
+      border: 1px solid transparent;
+      color: #8b9bb4;
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 5px;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+    .lp-mini:hover { color: var(--text); border-color: var(--border); background: #0b111c; }
+    .lp-assets {
+      max-height: 32%;
+      overflow-y: auto;
+      border-top: 1px solid var(--border);
+      padding: 0 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .lp-asset {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      color: #cbd5e1;
+      background: #121a29;
+    }
+    .lp-asset.in-use { border-left: 2px solid var(--accent); }
+    .lp-asset-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .lp-upload-row { padding: 4px 2px; display: flex; gap: 6px; align-items: center; }
+    .lp-upload-row .upload-label { flex: 1; }
+
+    /* Stage 02: selection panel */
+    .sel-panel {
+      border-bottom: 1px solid var(--border);
+      background: #0f1623;
+      padding: 10px 14px 12px;
+      max-height: 52vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .sel-empty { font-size: 12px; color: #8b9bb4; line-height: 1.6; }
+    .sel-empty span { color: #64748b; font-size: 11px; }
+    .sel-head { display: flex; align-items: center; gap: 8px; }
+    .sel-kind {
+      font-size: 10.5px;
+      font-weight: 900;
+      background: var(--accent);
+      color: #0b0f17;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+    .sel-head input { flex: 1; min-width: 0; padding: 5px 8px; font-size: 12px; font-weight: 700; }
+    .sel-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .sel-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #dbe4f3;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .sel-lock-tag {
+      font-size: 10px;
+      color: #ffb4ad;
+      border: 1px solid rgba(248, 81, 73, 0.55);
+      border-radius: 4px;
+      padding: 1px 5px;
+    }
+    .sel-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .sel-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .sel-grid4 label, .sel-grid2 label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 10.5px;
+      color: var(--muted);
+      min-width: 0;
+    }
+    .sel-panel input, .sel-panel select, .sel-panel textarea { box-sizing: border-box; }
+    .sel-grid4 input, .sel-grid2 input, .sel-grid2 select { padding: 5px 6px; font-size: 11.5px; min-width: 0; width: 100%; }
+    .sel-grid4 label { overflow: hidden; }
+    .sel-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); min-width: 0; }
+    .sel-row label { min-width: 62px; white-space: nowrap; }
+    .sel-row input[type="range"] { flex: 1; min-width: 0; }
+    .sel-row input[type="text"], .sel-row input[type="number"] { flex: 1; min-width: 0; padding: 5px 8px; font-size: 12px; }
+    .sel-row .val { min-width: 44px; text-align: right; font-family: "SF Mono", Menlo, monospace; font-size: 11px; }
+    .sel-section textarea {
+      resize: vertical;
+      min-height: 46px;
+      font-size: 12.5px;
+      line-height: 1.4;
+    }
+    .sel-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+    .sel-btns button {
+      background: #0e1420;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sel-btns button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .sel-btns button.danger:hover:not(:disabled) { border-color: #f85149; color: #ff9a92; }
+    .btn-sync { width: 100%; margin-top: 2px; background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.55); color: #bae6fd; }
+    .sel-upload { align-self: flex-start; }
+    .inspector .tabs { flex-shrink: 0; }
+
+    /* Stage 02: floating toolbar + sync modal */
+    .float-bar {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      gap: 4px;
+      background: rgba(11, 17, 28, 0.94);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 4px 5px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      white-space: nowrap;
+    }
+    .float-bar button {
+      background: transparent;
+      border: none;
+      color: #e2e8f0;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .float-bar button:hover { background: rgba(216, 255, 43, 0.16); color: var(--accent); }
+    .float-bar .fb-escape { color: #7dd3fc; }
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(4, 8, 14, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-card {
+      width: min(620px, 100%);
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .modal-title { font-size: 15px; font-weight: 800; }
+    .sync-current { font-size: 12.5px; color: #cbd5e1; }
+    .sync-list { display: flex; flex-direction: column; gap: 8px; }
+    .sync-row {
+      display: flex;
+      gap: 10px;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 12px;
+    }
+    .sync-row.ok { cursor: pointer; }
+    .sync-row.ok:hover { border-color: #38bdf8; }
+    .sync-row.skip { opacity: 0.8; border-style: dashed; }
+    .sync-row input { margin-top: 3px; accent-color: var(--accent); }
+    .sync-main { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .sync-name { font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sync-tag { font-size: 10px; padding: 1px 6px; border-radius: 4px; font-weight: 800; }
+    .sync-tag.ok { background: rgba(46, 160, 67, 0.2); color: #7ee787; }
+    .sync-tag.skip { background: rgba(248, 81, 73, 0.16); color: #ff9a92; }
+    .sync-diff { font-size: 12px; color: #cbd5e1; word-break: break-word; }
+    .sync-diff span { color: #94a3b8; text-decoration: line-through; }
+    .sync-reason { font-size: 11.5px; color: #ffb4ad; }
+    .sync-x { color: #ff9a92; font-weight: 900; }
+    .modal-actions { display: flex; gap: 8px; justify-content: flex-end; }
+
     .hidden { display: none !important; }
 
     .btn-sm {
@@ -493,6 +768,27 @@
       white-space: nowrap;
     }
     .stage-meta .divider { width: 1px; height: 12px; background: var(--border); }
+    .editor-chip {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      color: #93c5fd;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .zoom-ctl { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; }
+    .zoom-ctl button {
+      background: #0e1420;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 5px;
+      font-size: 11px;
+      padding: 2px 7px;
+      cursor: pointer;
+    }
+    .zoom-ctl button:hover { border-color: var(--accent); color: var(--accent); }
+    .zoom-ctl span { font-family: "SF Mono", Menlo, monospace; font-size: 11px; color: var(--muted); min-width: 38px; text-align: center; }
     .notice {
       position: absolute;
       right: 20px;
@@ -541,19 +837,71 @@
 
     <aside class="portfolio" id="portfolioPanel"></aside>
 
+    <aside class="layers-panel" id="layersPanel">
+      <div class="lp-head">
+        <span>素材与图层</span>
+        <div>
+          <button class="btn btn-sm" id="lpUndo" title="撤销 (Ctrl/Cmd+Z)">↶</button>
+          <button class="btn btn-sm" id="lpRedo" title="重做 (Ctrl/Cmd+Shift+Z)">↷</button>
+        </div>
+      </div>
+      <div class="lp-toolbar">
+        <button class="btn btn-sm" id="lpGroup" title="将选中对象编为一组">成组</button>
+        <button class="btn btn-sm" id="lpUngroup" title="拆开分组并保留画面坐标">拆组</button>
+        <button class="btn btn-sm" id="lpRegroup" title="把上次拆开的对象重新编组">重组</button>
+        <button class="btn btn-sm" id="lpEnterGroup" title="进入组内 / 退出组">进入组</button>
+        <button class="btn btn-sm" id="lpLock" title="锁定/解锁所选对象">锁定</button>
+        <button class="btn btn-sm" id="lpUp" title="上移一层">上移</button>
+        <button class="btn btn-sm" id="lpDown" title="下移一层">下移</button>
+        <button class="btn btn-sm" id="lpFront" title="置于顶层">置顶</button>
+        <button class="btn btn-sm" id="lpBack" title="置于底层">置底</button>
+        <button class="btn btn-sm" id="lpConvert" title="把当前预设副本转为可编辑图层">转为图层</button>
+        <button class="btn btn-sm" id="lpCompare" title="旧版整版渲染对照">旧版对照</button>
+        <button class="btn btn-sm" id="lpDelete" title="删除所选图层 (Delete)">删除</button>
+      </div>
+      <div class="lp-section-title">图层（上层在前）</div>
+      <div class="lp-list" id="layerList"></div>
+      <div class="lp-section-title">素材</div>
+      <div class="lp-assets">
+        <div class="lp-upload-row">
+          <label class="upload-label">上传图片并加入图层<input type="file" id="layerUpload" accept="image/*" /></label>
+        </div>
+        <div id="assetList" style="display:flex;flex-direction:column;gap:3px;"></div>
+      </div>
+    </aside>
+
     <main class="stage">
-      <div class="canvas-shell">
+      <div class="canvas-shell" id="canvasShell">
         <canvas id="posterCanvas" width="1080" height="1440"></canvas>
+        <canvas id="overlayCanvas"></canvas>
+        <div class="float-bar hidden" id="floatBar">
+          <button data-fb="ungroup" title="拆组并保留画面坐标">拆组</button>
+          <button data-fb="enter" title="进入组内单独编辑">进入组</button>
+          <button data-fb="exit" class="fb-escape" title="退出组内编辑">退出组</button>
+          <button data-fb="lock" title="锁定/解锁">锁定</button>
+          <button data-fb="up" title="上移一层">上移</button>
+          <button data-fb="down" title="下移一层">下移</button>
+          <button data-fb="delete" title="删除">删除</button>
+        </div>
       </div>
       <div class="stage-meta" id="stageMetaBar">
         <span class="draft-chip" id="draftChip">预设副本 · 未入作品集</span>
         <span class="divider"></span>
         <span id="stageMeta">1080 × 1440 · 3:4 · SEED 2026</span>
+        <span class="divider"></span>
+        <span class="editor-chip" id="editorChip">未选中对象</span>
+        <span class="zoom-ctl">
+          <button id="zoomOut" title="缩小查看比例（不影响导出）">−</button>
+          <span id="zoomVal">100%</span>
+          <button id="zoomIn" title="放大查看比例（不影响导出）">+</button>
+          <button id="zoomReset" title="恢复适应窗口">适应</button>
+        </span>
       </div>
       <div class="notice hidden" id="notice"></div>
     </main>
 
     <aside class="inspector">
+      <div class="sel-panel" id="selectionPanel"></div>
       <div class="tabs">
         <button class="tab active" data-tab="layout">画面与拼图</button>
         <button class="tab" data-tab="fx">六大特效</button>
@@ -674,6 +1022,10 @@
         </div>
       </div>
     </aside>
+  </div>
+
+  <div class="modal hidden" id="syncModal">
+    <div class="modal-card"></div>
   </div>
 
   <script type="module" src="./src/app.js"></script>

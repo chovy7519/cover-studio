@@ -91,10 +91,14 @@ async function api(path, options = {}) {
   return res.json();
 }
 
-async function refreshPortfolio() {
+export async function refreshPortfolio() {
   const res = await api('/api/portfolio');
   projects = res.projects || [];
   hooks?.onPortfolioChange?.(getPortfolioData());
+}
+
+export async function apiRequest(path, options = {}) {
+  return api(path, options);
 }
 
 async function reloadPortfolio() {
@@ -198,6 +202,7 @@ export async function openVariant(projectId, variantId, options = {}) {
       defaultAvatar: hooks.defaultAvatar,
     });
     const flat = flatForEngine(engine, engine.activeAspect);
+    hooks?.ensureLayers?.(flat);
     assignDraft(projectId, variantId, engine, missing, flat);
     hooks.applyFlatState(flat);
     try {

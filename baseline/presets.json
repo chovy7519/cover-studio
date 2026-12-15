@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:21:45.045Z",
+  "generatedAt": "2026-12-15T14:48:49.035Z",
   "presets": {
     "myriadArctic": {
       "width": 1200,
@@ -116,7 +116,8 @@
           }
         },
         "presetKey": "myriadArctic",
-        "showSafeZone": false
+        "showSafeZone": false,
+        "_compareLegacy": false
       }
     },
     "xhsTriptych": {
@@ -226,7 +227,8 @@
           }
         },
         "presetKey": "xhsTriptych",
-        "showSafeZone": false
+        "showSafeZone": false,
+        "_compareLegacy": false
       }
     },
     "endfieldHero": {
@@ -336,7 +338,8 @@
           }
         },
         "presetKey": "endfieldHero",
-        "showSafeZone": false
+        "showSafeZone": false,
+        "_compareLegacy": false
       }
     },
     "xhsHeroSlices": {
@@ -446,7 +449,8 @@
           }
         },
         "presetKey": "xhsHeroSlices",
-        "showSafeZone": false
+        "showSafeZone": false,
+        "_compareLegacy": false
       }
     },
     "douyinTech": {
@@ -556,7 +560,8 @@
           }
         },
         "presetKey": "douyinTech",
-        "showSafeZone": false
+        "showSafeZone": false,
+        "_compareLegacy": false
       }
     }
   }

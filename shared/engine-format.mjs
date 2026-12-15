@@ -8,6 +8,8 @@
 // aspects 以画幅比例（3:4 / 9:16 / 16:9）为键，各自保存像素宽高、版式、裁切、文字与角标。
 // 素材统一用 assetId + version 引用，路径为相对作品集项目目录的 POSIX 路径。
 
+import { normalizeLayers, validateLayers } from './layers.mjs';
+
 export const ENGINE_FORMAT = 'cover-studio.engine';
 export const ENGINE_FORMAT_VERSION = 1;
 
@@ -119,6 +121,8 @@ function normalizeAspect(raw) {
   const aiBadges = Array.isArray(rawBadges.aiBadges)
     ? rawBadges.aiBadges.filter((id) => isSafeId(id)).slice(0, 12)
     : [];
+  const layers = normalizeLayers(raw.layers);
+  const renderMode = raw.renderMode === 'legacy' ? 'legacy' : layers.length ? 'layers' : 'legacy';
   return {
     width,
     height,
@@ -130,6 +134,8 @@ function normalizeAspect(raw) {
     text,
     badges: { showAiBadges: asBool(rawBadges.showAiBadges, false), aiBadges },
     slots,
+    layers,
+    renderMode,
     fx: raw.fx && typeof raw.fx === 'object' ? JSON.parse(JSON.stringify(raw.fx)) : {},
   };
 }
@@ -241,6 +247,22 @@ export function validateEngine(engine) {
         errors.push(`aspects.${key}.slots[${idx}] 的素材路径不在该素材目录内`);
       }
     });
+    if (aspect.layers.length) {
+      const layerErrors = validateLayers(aspect.layers, assetIndex);
+      for (const msg of layerErrors) errors.push(`aspects.${key}.${msg}`);
+      for (const node of aspect.layers) {
+        if (node.type !== 'image' || !isSafeId(node.assetId)) continue;
+        const ref = assetIndex.get(`${node.assetId}@${node.version}`);
+        if (ref && ref.kind !== 'builtin' && !ref.path.startsWith(`assets/${node.assetId}/`)) {
+          errors.push(`aspects.${key}.图层 ${node.nodeId} 的素材路径不在该素材目录内`);
+        }
+      }
+      // 图层 ID 与画面槽 nodeId 共用命名空间，避免后续阶段混淆
+      const slotIds = new Set(aspect.slots.map((slot) => slot.nodeId));
+      for (const node of aspect.layers) {
+        if (slotIds.has(node.nodeId)) errors.push(`aspects.${key}.图层 nodeId 与画面槽重复：${node.nodeId}`);
+      }
+    }
   }
 
   const avatar = engine.avatar;
@@ -297,6 +319,8 @@ export function engineFromFlatState(flat, options = {}) {
     }),
     fx: JSON.parse(JSON.stringify(flat.fx || {})),
   };
+  aspect.layers = Array.isArray(flat.layers) ? normalizeLayers(flat.layers) : [];
+  aspect.renderMode = flat.renderMode === 'legacy' ? 'legacy' : aspect.layers.length ? 'layers' : 'legacy';
   for (const field of TEXT_FIELDS) aspect.text[field] = asText(flat[field]);
 
   const aspects = previous?.aspects ? JSON.parse(JSON.stringify(previous.aspects)) : {};
@@ -345,6 +369,9 @@ function collectReferencedAssets(aspects, avatar, registry) {
   };
   for (const aspect of Object.values(aspects)) {
     for (const slot of aspect.slots) push(slot.assetId, slot.version);
+    for (const node of aspect.layers || []) {
+      if (node.type === 'image') push(node.assetId, node.version);
+    }
   }
   if (avatar.assetId) push(avatar.assetId, avatar.version);
   return out;
@@ -401,6 +428,8 @@ export function flatFromEngine(engine, aspectKey, options = {}) {
     missing: false,
   };
   flat.fx = JSON.parse(JSON.stringify(aspect.fx || flat.fx || {}));
+  flat.layers = JSON.parse(JSON.stringify(aspect.layers || []));
+  flat.renderMode = aspect.renderMode || (flat.layers.length ? 'layers' : 'legacy');
   flat.seed = engine.seed;
   flat.presetKey = engine.presetKey;
   flat.projectId = engine.projectId;

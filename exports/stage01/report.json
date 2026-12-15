@@ -1,6 +1,6 @@
 {
   "stage": "01 工作台与工程管理",
-  "ranAt": "2026-12-15T14:21:57.503Z",
+  "ranAt": "2026-12-15T14:49:03.252Z",
   "environment": {
     "node": "v22.23.4",
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
@@ -13,7 +13,7 @@
       "detail": ""
     },
     {
-      "name": "作品集侧栏列出两个样例项目",
+      "name": "作品集侧栏列出阶段 01 样例项目",
       "ok": true,
       "detail": ""
     },
@@ -205,6 +205,7 @@
   ],
   "evidence": {
     "projects": [
+      "极北雪岛 · 自由编辑",
       "爪爪网球",
       "极北雪岛"
     ],
@@ -222,7 +223,7 @@
       "B": "var_mxosf2n7c6333d2d",
       "pawV": "var_mxosf2nf3ee955f7"
     },
-    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797344507038.5923",
+    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797346131143.8347",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
   }
 }

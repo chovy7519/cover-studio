@@ -1,5 +1,5 @@
 // 浏览器端工程装配：预设副本 → 工程 JSON，工程素材 → Canvas 资源
-import { BUILTIN_IMAGES, PRESETS } from './presets.js';
+import { AI_BADGE_CATALOG, BUILTIN_IMAGES, PRESETS } from './presets.js';
 import {
   assetRuntimeKey,
   engineFromFlatState,
@@ -23,6 +23,10 @@ export function getAsset(assetId, version) {
   return registry.get(`${assetId}@${version}`) || null;
 }
 
+export function assetRegistry() {
+  return registry;
+}
+
 export function registerBuiltinAssets(images = {}) {
   for (const item of BUILTIN_IMAGES) {
     const relPath = item.url.replace(/^\.\//, '');
@@ -39,6 +43,39 @@ export function registerBuiltinAssets(images = {}) {
       createdAt: null,
     });
   }
+  for (const item of AI_BADGE_CATALOG) {
+    const relPath = item.url.replace(/^\.\//, '');
+    registerAsset({
+      assetId: `logo_${item.id}`,
+      kind: 'builtin',
+      version: 1,
+      path: relPath,
+      mime: MIME_BY_EXT[relPath.split('.').pop()] || 'image/png',
+      width: 0,
+      height: 0,
+      filename: relPath.split('/').pop(),
+      createdAt: null,
+    });
+  }
+}
+
+export function builtinCatalog() {
+  return [
+    ...BUILTIN_IMAGES.map((item) => ({ assetId: item.id, version: 1, builtinId: true, label: item.label, group: '实机截图' })),
+    ...AI_BADGE_CATALOG.map((item) => ({ assetId: `logo_${item.id}`, version: 1, builtinId: true, label: `Logo · ${item.label}`, group: '品牌标志' })),
+  ];
+}
+
+export function uploadedCatalog() {
+  return [...registry.values()]
+    .filter((asset) => asset.kind !== 'builtin')
+    .map((asset) => ({
+      assetId: asset.assetId,
+      version: asset.version,
+      builtinId: null,
+      label: `本稿上传 · ${asset.filename || asset.assetId}`,
+      group: asset.kind === 'avatar' ? '头像' : '本稿上传',
+    }));
 }
 
 export function presetDefaults(presetKey) {

@@ -11,9 +11,11 @@ cd /Users/chovy/Documents/02-创造/00-创作资产库/cover-studio
 npm run dev                    # 默认启动在 http://127.0.0.1:4177/
 node server.mjs --port 4180    # 或指定其他端口
 node server.mjs --data-dir /path/to/portfolio   # 指定作品集数据目录（默认 ./portfolio）
-npm run check                  # 语法检查 + 阶段 01 保存/重开自动验收
-npm run test:browser           # 无头 Chrome 实测：作品集、保存重开、重启恢复、缺图重试
-npm run seed:stage01           # 重建样例作品集（极北雪岛 / 爪爪网球）
+npm run check                  # 语法检查 + 阶段 01/02 Node 自动验收
+npm run test:browser           # 阶段 01 无头 Chrome 实测：作品集、保存重开、重启恢复、缺图重试
+npm run test:browser:stage02   # 阶段 02 无头 Chrome 实测：图层编辑、拆组、锁定、跨稿同步
+npm run seed:stage01           # 重建阶段 01 样例作品集（极北雪岛 / 爪爪网球）
+npm run seed:stage02           # 重建阶段 02 三稿样例（A 标准标题 / B 小字号 / C 锁定标题）
 ```
 
 打开浏览器访问 `http://127.0.0.1:4177/`，也可通过 `?preset=<key>` 直达某个预设副本（例如 `http://127.0.0.1:4177/?preset=myriadArctic`），或用 `?variant=<projectId>:<variantId>` 直达某份已保存稿件。
@@ -65,6 +67,40 @@ portfolio/projects/<projectId>/
 
 保存采用「临时文件 + 原子改名」，写入失败时保留上一次成功版本；服务端只做文件落盘与头部尺寸解析，不做图片编码。
 
+## 自由编辑与图层（阶段 02）
+
+- **三栏工作台**：左侧「素材与图层」树（上层在前，支持展开分组、显隐、锁定、加入/替换素材），中间画布（保留原画布 `#posterCanvas`，叠加透明交互层 `#overlayCanvas` 绘制选框、八向手柄与旋转手柄），右侧「选中对象」属性面板（位置/尺寸/旋转、对齐、层级、文字排印、图片裁切与调色、形状样式），选中对象上方另有浮动工具条（拆组/进入组/锁定/上移/下移/删除）。
+- **直接编辑**：画布拖动、四角缩放（Shift 等比）、旋转手柄、方向键微调（1px / Shift 10px）、删除；图片支持拖动与 `offsetX/offsetY/zoom` 裁切、翻转与亮度/对比度/饱和度调色。画布「查看比例」只缩放预览（CSS transform），不改数据也不影响导出；导出 PNG 不含选框与辅助线。
+- **分组与保护**：默认整组选中，双击或「进入组」编辑子项，支持拆组（把父组矩阵烘焙到子项，画面坐标与像素不变）、重组、锁定与撤销重做（`Ctrl/Cmd+Z`、`Shift+Ctrl/Cmd+Z`，拖动/改字/批量同步均为一步）。锁定项或含锁定子项的父组在拖动、键盘、删除、旋转、缩放、对齐、改序时统一被拦截并提示原因，整组保持原位。
+- **旧稿与预设**：打开阶段 01 旧稿时自动把扁平排版转换为可编辑文本/装饰图层；预设副本可点「转为图层」转换；「旧版对照」可只读切回旧版整版渲染路径。
+- **跨稿标题同步**：选中按角色标记的标题（如 `title`）后点「同步到其他稿…」，按角色匹配项目内其他稿件并预览改前/改后；锁定、缺少对应标题或匹配不唯一会跳过并说明原因，绝不靠文字相同猜测。确认后只改目标稿文案并按目标稿自身字号重新贴合包围盒，保留其样式、裁切与图层顺序；整次同步可一步撤销/重做。
+- **交付样例**：`portfolio/` 中《极北雪岛 · 自由编辑》项目为可操作三稿（A 标准标题 124px 已改为「极北雪岛滑翔记」、B 小字号 100px 保持原文、C 112px 标题锁定保持原文），`exports/stage02/` 含拆组前后、同步前后 B 稿对照图与操作截图。
+
+### 图层数据约定（阶段 02 扩展）
+
+阶段 02 在 `aspects[画幅].layers` 中新增图层树（`renderMode: 'layers' | 'legacy'`），与阶段 01 的 `slots` / `text` 并存（旧版渲染路径仍可读取它们）：
+
+```json
+{
+  "nodeId": "grp_titles",
+  "parentId": null,
+  "type": "group | image | text | shape",
+  "role": "group | background | logo | paper | postmark | seriesName | title | subtitle | seal | watermark | kicker | ...",
+  "name": "标题组",
+  "visible": true,
+  "locked": false,
+  "transform": { "x": 118, "y": 992, "w": 730, "h": 256, "rotate": 0 },
+  "text": "可选：文字或邮戳文案",
+  "assetId": "可选：image 节点引用素材 ID",
+  "version": 1,
+  "style": { "font": "display", "size": 124, "weight": 900, "color": "#131a26", "zoom": 1, "offsetY": 0.5, "kind": "paper" }
+}
+```
+
+- `layers` 数组顺序即绘制叠放顺序（自底向上），`parentId` 指向 `group` 节点构成父子关系，`nodeId` 全局稳定且与画面槽 ID 不重复；节点可嵌套旋转，世界矩阵 = 祖先分组矩阵 × 当前节点局部矩阵。
+- `image` 节点复用阶段 01 的 `assetId + version` 素材引用（内置素材含 `logo_*` 品牌标志），上传素材随工程一起落盘并在重启后恢复；`text` / `shape` 的 `transform` 是包围盒，文字通过固有尺寸映射到包围盒，反向缩放/旋转不会丢失画面位置。
+- 服务端继续用同一份 `shared/engine-format.mjs` 校验：循环父子、重复 `nodeId`、非法 `parentId`、缺失素材引用都会在规范化或保存时被拒绝（422）。
+
 ## 目录结构
 
 ```text
@@ -72,17 +108,21 @@ cover-studio/
 ├── index.html          # 工作台界面与样式（含作品集侧栏）
 ├── server.mjs          # 零依赖本地服务：静态托管 + 作品集 API（默认 127.0.0.1:4177）
 ├── server/store.mjs    # 作品集仓储：项目 / 稿件 / 素材版本 / 修订快照
-├── shared/             # 前后端共用的工程 JSON 格式约定
-├── scripts/            # 阶段 01 自动验收与样例作品集生成
-├── package.json        # npm run dev / start / check / seed:stage01
+├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）
+├── scripts/            # 阶段 01/02 自动验收、浏览器实测与样例作品集生成
+├── package.json        # npm run dev / check / test:* / seed:*
 ├── AGENTS.md           # Agent 跨项目协作指引
 ├── src/
-│   ├── app.js          # 状态管理、控件绑定、本地上传与 PNG 导出
+│   ├── app.js          # 状态管理、控件绑定、本地上传、查看缩放与 PNG 导出
 │   ├── persistence.js  # 作品集读写、自动保存、缺图检测、画幅版本切换
 │   ├── portfolio.js    # 作品集侧栏：项目 / 发布记录 / 稿件缩略图
-│   ├── engine.js       # 预设副本 → 工程 JSON、工程素材 → Canvas 资源
+│   ├── editor.js       # 阶段 02 编辑器核心：选择、拖拽/缩放/旋转、图层面板、撤销重做、锁定保护
+│   ├── editor-panel.js # 选中对象属性面板与跨稿标题同步对话框
+│   ├── layers-build.js # 旧稿转可编辑图层、文字节点贴合包围盒
+│   ├── layer-renderer.js # 图层树渲染（文字/图片/形状/背景底幕），与旧版渲染路径并行
+│   ├── engine.js       # 预设副本 → 工程 JSON、工程素材 → Canvas 资源、素材目录
 │   ├── presets.js      # 内置素材目录、AI Logo 目录与一键预设
-│   ├── renderer.js     # 主画布合成引擎（拼图、角标、排版、Logo 徽章、贴纸小人）
+│   ├── renderer.js     # 主画布合成引擎（拼图、角标、排版、Logo 徽章、贴纸小人、图层模式入口）
 │   ├── fx.js           # 六大程序化视觉特效渲染器
 │   └── noise.js        # 可复现随机数与 2D 噪声工具
 ├── assets/

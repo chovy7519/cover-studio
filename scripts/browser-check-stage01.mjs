@@ -203,7 +203,11 @@ async function main() {
     const projectNames = await cdp.evaluate(
       `[...document.querySelectorAll('#portfolioPanel .pf-project-name')].map((el) => el.textContent)`
     );
-    assert('作品集侧栏列出两个样例项目', projectNames.length === 2, JSON.stringify(projectNames));
+    assert(
+      '作品集侧栏列出阶段 01 样例项目',
+      projectNames.includes('极北雪岛') && projectNames.includes('爪爪网球'),
+      JSON.stringify(projectNames)
+    );
     evidence.projects = projectNames;
 
     // ── 2. 五套预设基准（参数 + 导出图）──────────────────────────

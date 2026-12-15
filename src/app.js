@@ -1,7 +1,11 @@
 import { ACCENT_SWATCHES, AI_BADGE_CATALOG, BUILTIN_IMAGES, PRESETS } from './presets.js';
 import { renderPoster } from './renderer.js';
 import { aspectKeyFor, assetRuntimeKey } from '../shared/engine-format.mjs';
-import { getAsset, presetDefaults, presetLabel, registerBuiltinAssets } from './engine.js';
+import { worldBounds } from '../shared/layers.mjs';
+import { builtinCatalog, getAsset, uploadedCatalog, presetDefaults, presetLabel, registerBuiltinAssets } from './engine.js';
+import { editorApi, initEditor } from './editor.js';
+import { initSelectionPanel } from './editor-panel.js';
+import { ensureLayersForFlat, legacyFlatToLayers } from './layers-build.js';
 import {
   boot,
   getActiveDraft,
@@ -12,6 +16,7 @@ import {
   markDirty,
   openScratch,
   openVariant,
+  refreshPortfolio,
   saveNow,
   switchAspect,
   uploadAsset,
@@ -28,6 +33,10 @@ const draftChip = document.getElementById('draftChip');
 const appRoot = document.querySelector('.app');
 const portfolioPanel = document.getElementById('portfolioPanel');
 const noticeBox = document.getElementById('notice');
+const overlayCanvas = document.getElementById('overlayCanvas');
+const canvasShell = document.getElementById('canvasShell');
+const selectionPanelEl = document.getElementById('selectionPanel');
+const syncModal = document.getElementById('syncModal');
 
 const resources = {
   images: {},
@@ -36,7 +45,26 @@ const resources = {
 };
 
 let panel = null;
+let selectionPanel = null;
 let suppressDirty = true;
+let editorReady = false;
+let viewZoom = 1;
+
+function applyViewZoom() {
+  if (canvasShell) {
+    canvasShell.style.transformOrigin = 'center center';
+    canvasShell.style.transform = viewZoom === 1 ? '' : `scale(${viewZoom})`;
+  }
+  const out = document.getElementById('zoomVal');
+  if (out) out.textContent = `${Math.round(viewZoom * 100)}%`;
+  if (editorReady) editorApi.drawOverlay();
+}
+
+function setViewZoom(value) {
+  viewZoom = Math.min(1.5, Math.max(0.4, Math.round(Number(value) * 100) / 100));
+  applyViewZoom();
+  return viewZoom;
+}
 
 let state = presetDefaults('myriadArctic');
 state.showSafeZone = false;
@@ -53,12 +81,22 @@ function scheduleRender() {
   });
 }
 
+function measureCtx() {
+  return canvas.getContext('2d');
+}
+
 function renderNow() {
-  renderPoster(canvas, state, resources);
+  const compare = state._compareLegacy === true;
+  renderPoster(canvas, state, resources, compare ? { mode: 'legacy' } : {});
   stageMeta.textContent = `${state.width} × ${state.height} · ${state.layout.toUpperCase()} · SEED ${state.seed}`;
   updateDraftChip();
   const avatarNote = document.getElementById('avatarMissing');
   if (avatarNote) avatarNote.classList.toggle('hidden', !state.avatar?.missing);
+  if (editorReady) {
+    editorApi.drawOverlay();
+    const chip = document.getElementById('editorChip');
+    if (chip) chip.textContent = compare ? '旧版对照中' : editorApi.getChipText();
+  }
 }
 
 function updateDraftChip() {
@@ -560,6 +598,9 @@ function wireStaticEvents() {
   };
 
   document.getElementById('safeZoneToggle').onchange = (e) => { state.showSafeZone = e.target.checked; scheduleRender(); };
+  document.getElementById('zoomOut').onclick = () => setViewZoom(viewZoom - 0.1);
+  document.getElementById('zoomIn').onclick = () => setViewZoom(viewZoom + 0.1);
+  document.getElementById('zoomReset').onclick = () => setViewZoom(1);
   document.getElementById('seedBtn').onclick = () => {
     state.seed = Math.floor(1000 + Math.random() * 8999);
     scheduleRender();
@@ -586,7 +627,7 @@ function wireStaticEvents() {
   };
 }
 
-// Programmatic API for preset switching, saving & lossless dataURL export
+// Programmatic API for preset switching, saving, editing layers & lossless dataURL export
 window.coverStudio = {
   setPreset(key) {
     if (!PRESETS[key]) return false;
@@ -619,7 +660,87 @@ window.coverStudio = {
     state.showSafeZone = prevSafe;
     return dataUrl;
   },
+  editor: editorApi,
+  getLayers() {
+    return JSON.parse(JSON.stringify(state.layers || []));
+  },
+  getNodeBounds(nodeId) {
+    const b = worldBounds(state.layers || [], nodeId);
+    return b ? JSON.parse(JSON.stringify(b)) : null;
+  },
+  getNode(nodeId) {
+    const node = (state.layers || []).find((n) => n.nodeId === nodeId);
+    return node ? JSON.parse(JSON.stringify(node)) : null;
+  },
+  selectByRole(role) {
+    const node = (state.layers || []).find((n) => n.role === role);
+    if (!node) return null;
+    editorApi.selectNode(node.nodeId);
+    return node.nodeId;
+  },
+  convertToLayers() {
+    convertCurrentToLayers();
+    return true;
+  },
+  setViewZoom(value) {
+    return setViewZoom(value);
+  },
+  getViewZoom() {
+    return viewZoom;
+  },
 };
+
+function convertCurrentToLayers() {
+  const flat = state;
+  if (Array.isArray(flat.layers) && flat.layers.length && flat.renderMode === 'layers') {
+    showNotice('当前已经是可编辑图层模式', 'info');
+    return false;
+  }
+  suppressDirty = true;
+  flat.layers = legacyFlatToLayers(flat, measureCtx());
+  flat.renderMode = flat.layers.length ? 'layers' : 'legacy';
+  suppressDirty = false;
+  editorApi.reset();
+  renderNow();
+  editorApi.rebuildPanels();
+  selectionPanel?.refresh(true);
+  markDirty();
+  showNotice(`已把当前预设副本转换为 ${flat.layers.length} 个可编辑图层对象`, 'info');
+  return true;
+}
+
+async function loadAssetImage(asset) {
+  if (!asset) return null;
+  const url = asset.url || `/media/${getActiveDraft().projectId}/${asset.path}?v=${asset.version}`;
+  const img = await loadImage(url);
+  if (img) resources.images[assetRuntimeKey(asset.assetId, asset.version)] = img;
+  return img;
+}
+
+function attachEditor() {
+  initEditor({
+    getFlat: () => state,
+    canvas,
+    overlay: overlayCanvas,
+    renderNow,
+    markDirty: () => {
+      if (!suppressDirty) markDirty();
+    },
+    showNotice,
+    getCtx: measureCtx,
+    getAssetCatalog: () => [...builtinCatalog(), ...uploadedCatalog()],
+    loadAssetImage,
+    convertToLayers: convertCurrentToLayers,
+    onSelectionChange: () => selectionPanel?.refresh(),
+    onHistoryChange: ({ canUndo, canRedo }) => {
+      const undoBtn = document.getElementById('lpUndo');
+      const redoBtn = document.getElementById('lpRedo');
+      if (undoBtn) undoBtn.disabled = !canUndo;
+      if (redoBtn) redoBtn.disabled = !canRedo;
+    },
+  });
+  editorReady = true;
+}
 
 (async function init() {
   await preloadAll();
@@ -633,8 +754,20 @@ window.coverStudio = {
       state = flat;
       state.showSafeZone = keepSafeZone;
       syncAllUI();
-      renderNow();
+      if (editorReady) {
+        editorApi.reset();
+        state._compareLegacy = false;
+        renderNow();
+        editorApi.rebuildPanels();
+        selectionPanel?.refresh(true);
+      } else {
+        renderPoster(canvas, state, resources, state.renderMode === 'layers' ? { mode: 'layers' } : {});
+      }
       suppressDirty = false;
+    },
+    ensureLayers(flat) {
+      const converted = ensureLayersForFlat(flat, measureCtx());
+      return converted;
     },
     renderNow,
     canvas,
@@ -651,6 +784,16 @@ window.coverStudio = {
   syncAllUI();
 
   panel = initPortfolioPanel({ root: portfolioPanel });
+  attachEditor();
+  selectionPanel = initSelectionPanel({
+    container: selectionPanelEl,
+    modal: syncModal,
+    getFlat: () => state,
+    getCtx: measureCtx,
+    getAssetCatalog: () => [...builtinCatalog(), ...uploadedCatalog()],
+    showNotice,
+    refreshPortfolio,
+  });
   appRoot.classList.add('pf-open');
 
   const params = new URLSearchParams(location.search);
@@ -660,5 +803,7 @@ window.coverStudio = {
   });
 
   updateSaveChip(getStatus());
+  editorApi.rebuildPanels();
+  selectionPanel.refresh(true);
   window.__coverStudioReady = true;
 })();
