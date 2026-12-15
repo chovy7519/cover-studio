@@ -5,6 +5,7 @@
 - 启动方式统一走本地零依赖服务：`npm run dev`（默认 `http://127.0.0.1:4177/`，如端口占用可用 `node server.mjs --port <port>`）。
 - 工程、上传图与头像落盘在 `portfolio/`（可用 `--data-dir` 指定作品集目录），字段约定集中在 `shared/engine-format.mjs`；浏览器只通过 `/api` 与 `/media` 读写，改数据格式需前后端同步并跑 `npm run check`。
 - 阶段的图层树在 `aspects[画幅].layers`（`shared/layers.mjs` 负责规范化与几何操作）：改动图层、锁定、分组或标题同步规则时，先跑 `npm run test:stage02`，再用 `npm run test:browser:stage02` 实测；阶段 01 旧稿打开时会自动转成可编辑图层，旧版整版渲染路径保留用于对照。
+- 文字测量、排印与字效约定集中在 `shared/typography.mjs` 与 `src/text-render.js`：改字体目录、缺字体回退、横竖排、六种字效参数或关联底板/溢出规则时，先跑 `npm run test:stage03`，再用 `npm run test:browser:stage03` 实测；渲染代码不得写死替代字体提示或单一样张文案，缺字体与溢出标记由节点 `measure` 驱动。
 - 为新项目做封面时，优先通过界面上传本地截图或新增一条独立 `PRESETS` 预设，不要破坏已有预设（如 `myriadArctic`、`xhsTriptych` 等）的默认配置。
 - 新增 AI 或品牌 Logo 时，将干净矢量 SVG 或高分辨率透明 PNG 放入 `assets/logos/` 并在 `src/presets.js` 的 `AI_BADGE_CATALOG` 中登记；浅色/荧光色图标可设 `darkTile: true` 自动加暗底圆角块确保高对比。
 - 顶部角标（左上标题/角标/副标、右上眉标/大字、顶部扫描标）与底部 AI 徽章均支持原生配置，禁止再在 `renderer.js` 或 `fx.js` 中写死单一项目名称。

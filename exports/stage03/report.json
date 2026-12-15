@@ -1,0 +1,493 @@
+{
+  "stage": "03 专业排印与标题特效",
+  "ranAt": "2026-12-15T15:19:03.614Z",
+  "browser": "Chrome headless",
+  "viewport": "1720x1120",
+  "fontEnv": "Noto Sans/Serif/Mono CJK SC",
+  "results": [
+    {
+      "name": "作品集中存在阶段 03 标题样张样例项目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "样例包含标题样张 / 缺字体 / 锁定短底板三稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿进入图层渲染模式且包含样张图层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "样张包含浅色雾面 / 深色纸条 / 竖排印章 / 海报字节点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自然换行：极北雪岛滑翔记按最大行宽断成 2 行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "自然断行与手动断行标记区分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "实测字框与 measure 元数据一致且写入文档",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浅色雾面底板随文字留出左右/上下边距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "紧凑黑体单行标题保留 compact 字体并贴合深色纸条",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "竖排印章保留全文 VOL.09 极北雪岛（11 字 1 列）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "竖排印章底板随字框留出边距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "海报字渐变+网点+描边初始开启且独立种子 31009",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "英文眉标面板显示自己的字体/字号/字距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "调整英文眉标字距只影响眉标自身",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "数字期号面板保留独立字体/字号/颜色",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "文字面板提供完整排印与六种字效开关",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "调整字距 8→10：文字与关联底板同步放大",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "调整行距 1.22→1.3：基线间距与字框高度同步变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字面宽 scaleX 1.16 拉伸字框宽度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字面高 scaleY 1.16 拉伸字框高度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "倾斜后字框增加倾斜安全边距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "分段错位使第二行相对第一行错开 18px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对齐切换为居中后短行右移居中",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换竖排后文字内容完整保留（7 字 1 列）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "竖排后字框变为窄高，选区与关联底板随新位置变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回横排后恢复双行且字框/选区回到横向",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "清空第一行不留下空行高度",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "手动换行被标记为 hard，不计入自然换行",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复单句原文后按行宽自然换行，底板随动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "移动关联文字后底板同步位移并保持边距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拆开底板后关联解除且底板保持原位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "拆开底板后改字，底板保持原位不再跟随",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重新关联底板后按当前字框与边距重新贴合",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "海报字初始开启渐变 / 网点 / 描边，其余关闭",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「渐变」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「渐变」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「网点」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「网点」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「扫描纹」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「扫描纹」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「破墨」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「破墨」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「局部镂空」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「局部镂空」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「独立描边」开启后只在字形/描边范围改变画面（无字外污染）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字效「独立描边」关闭后完全恢复基线（无残字/残余像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "网点纹理方向 20°→80° 画面发生变化且不越出字形范围",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "扫描纹纹理方向 0°→60° 画面发生变化且不越出字形范围",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "方向测试后关闭字效，画面恢复基线",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "随机字效种子按钮写入新的显式种子",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "破墨效果随字效种子确定性变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "改回原种子后破墨画面逐像素恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "六种字效参数、方向与种子完整写入样式",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿保存前：字距 10、行距 1.3、双行、底板联动且无溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存 A 稿（修订号递增）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿指定字体锐字真言体缺失并被明确标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "图层列表标出受缺字体影响的图层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "选中缺字体图层时明确写出替代字体名称",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字体下拉标注缺字体与回退预览字体",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缺字体预览画面与替代字体（展示黑体）逐像素一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回缺失字体后标记与警告恢复，原文与参数未改",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 稿短底板已锁定且初始短标题未溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输入长标题后文字标记溢出，锁定底板保持原位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "属性面板显示溢出提示与原因，图层列表显示溢出标记",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "溢出时给出换行 / 缩字 / 加宽底板三种方案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三种方案的预览/应用按钮按锁定状态启用或禁用",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "换行预览在画布上生效但不改已保存图层/底板",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "应用换行后按内宽换行、底板仍未移动且继续提示溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩字预览显示更小字号并在画布上生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "退出预览后恢复到当前已应用状态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "应用缩字后文字收进锁定底板，不再溢出且底板未移动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览列出受影响稿件 B/C（不含当前 A 稿）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览保留 B 稿自己的字体与字号（缺字体也标明）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览保留 C 稿自己的字号并提示锁定底板将溢出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "关闭同步预览不改动其他稿件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 A 稿字距/行距/双行字框与关联底板恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 A 稿导出画面与重启前逐像素一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 A 稿描边/镂空/网点/扫描/破墨/种子参数全部恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后开启「局部镂空」与重启前同一参数画面一致（方向/种子/镂空保持）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后开启「扫描纹」与重启前同一参数画面一致（方向/种子/镂空保持）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后开启「破墨」与重启前同一参数画面一致（方向/种子/镂空保持）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后关闭字效再次恢复保存画面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 B 稿缺字体标记、替代字体说明与预览画面恢复",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 C 稿保留长标题/缩字结果与锁定底板原位",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后继续输入更长标题仍提示溢出且锁定底板未移动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "浏览器运行期间无脚本异常",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "evidence": {
+    "projectId": "prj_mxouit9kab55ca91",
+    "variants": {
+      "A": "var_mxouit9t278ec95d",
+      "B": "var_mxouita0f2b8fb77",
+      "C": "var_mxouita4e217c76f"
+    },
+    "fx": {
+      "gradient": {
+        "diff": 41322,
+        "out": 0
+      },
+      "halftone": {
+        "diff": 40851,
+        "out": 0
+      },
+      "scan": {
+        "diff": 22111,
+        "out": 0
+      },
+      "ink": {
+        "diff": 7443,
+        "out": 0
+      },
+      "knockout": {
+        "diff": 7416,
+        "out": 0
+      },
+      "stroke": {
+        "diff": 29292,
+        "out": 0
+      }
+    },
+    "lockedOverflow": {
+      "sizeBefore": 72,
+      "sizeAfter": 40,
+      "plate": {
+        "x": 190,
+        "y": 640,
+        "w": 420,
+        "h": 230,
+        "rotate": 0
+      }
+    },
+    "aRevision": 3,
+    "deliverables": {
+      "png": "exports/stage03/标题样张.png",
+      "thumbnail": "exports/stage03/标题样张-缩略图.png",
+      "screenshot": "exports/stage03/app-stage03-specimen.png",
+      "width": 1200,
+      "height": 1600,
+      "pngBytes": 452226
+    }
+  }
+}

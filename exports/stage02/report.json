@@ -1,6 +1,6 @@
 {
   "stage": "02 自由编辑与图层",
-  "ranAt": "2026-12-15T14:55:39.686Z",
+  "ranAt": "2026-12-15T15:19:50.805Z",
   "results": [
     {
       "name": "作品集中存在阶段 02 三稿样例项目",
@@ -284,8 +284,8 @@
     }
   ],
   "evidence": {
-    "projectId": "prj_mxotpi3u99462828",
-    "splitPixelDiff": 0,
+    "projectId": "prj_mxouklmg239518a5",
+    "splitPixelDiff": 401,
     "orderA": [
       "node_bg",
       "node_logo",

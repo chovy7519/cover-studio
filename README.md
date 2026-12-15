@@ -11,11 +11,14 @@ cd /Users/chovy/Documents/02-创造/00-创作资产库/cover-studio
 npm run dev                    # 默认启动在 http://127.0.0.1:4177/
 node server.mjs --port 4180    # 或指定其他端口
 node server.mjs --data-dir /path/to/portfolio   # 指定作品集数据目录（默认 ./portfolio）
-npm run check                  # 语法检查 + 阶段 01/02 Node 自动验收
+npm run check                  # 语法检查 + 阶段 01/02/03 Node 自动验收
 npm run test:browser           # 阶段 01 无头 Chrome 实测：作品集、保存重开、重启恢复、缺图重试
 npm run test:browser:stage02   # 阶段 02 无头 Chrome 实测：图层编辑、拆组、锁定、跨稿同步
+npm run test:browser:stage03   # 阶段 03 无头 Chrome 实测：排印、六种字效、底板与溢出、缺字体、重开恢复与交付
+npm run test:stage03           # 阶段 03 纯 Node 验收：字体解析、参数规范化、底板联动、溢出、落盘
 npm run seed:stage01           # 重建阶段 01 样例作品集（极北雪岛 / 爪爪网球）
 npm run seed:stage02           # 重建阶段 02 三稿样例（A 标准标题 / B 小字号 / C 锁定标题）
+npm run seed:stage03           # 重建阶段 03 标题样张三稿（A 标题样张 / B 缺字体 / C 锁定短底板）
 ```
 
 打开浏览器访问 `http://127.0.0.1:4177/`，也可通过 `?preset=<key>` 直达某个预设副本（例如 `http://127.0.0.1:4177/?preset=myriadArctic`），或用 `?variant=<projectId>:<variantId>` 直达某份已保存稿件。
@@ -101,6 +104,39 @@ portfolio/projects/<projectId>/
 - `image` 节点复用阶段 01 的 `assetId + version` 素材引用（内置素材含 `logo_*` 品牌标志），上传素材随工程一起落盘并在重启后恢复；`text` / `shape` 的 `transform` 是包围盒，文字通过固有尺寸映射到包围盒，反向缩放/旋转不会丢失画面位置。
 - 服务端继续用同一份 `shared/engine-format.mjs` 校验：循环父子、重复 `nodeId`、非法 `parentId`、缺失素材引用都会在规范化或保存时被拒绝（422）。
 
+## 专业排印与标题特效（阶段 03）
+
+- **统一文字测量与绘制**（`src/text-render.js`）：字体就绪后逐字测量中文/西文混排的步进、行宽与基线；支持手动 `\n` 断行与 `maxWidth` / `maxHeight` 自然换行（布局结果区分 `hard` 手动行与 `wrapped` 自然换行行），清空首/尾空行会自动修剪不留空行高度。选中文字后仍可直接改字，字框会重新实测并写回 `measure`。
+- **中文与混排控制**：字体（展示黑体 / 宋体衬线 / 等宽工业 / 紧凑黑体 / 缺字体演示锐字真言体）、字号、字重、字距、行距、字面宽 `scaleX`、字面高 `scaleY`、倾斜 `skew`、对齐、竖排 `vertical`（全文保留、字框与选区随新布局变化）、分段错位 `stagger`；中文主标题、英文眉标、数字期号等各自是独立文字图层，互不影响。竖排支持 `maxHeight` 自动分列。
+- **六种字形轮廓受限字效**：渐变 `gradient`、网点 `halftone`、扫描纹 `scan`、破墨 `ink`、局部镂空 `knockout`、独立描边 `stroke` 均可独立开关并保存参数与随机种子 `fxSeed`（留空则按稿件 `seed + nodeId` 确定性推导）。所有字效在离屏缓冲内以字形为蒙版合成，原图与字外区域像素不被写入；改字或改参数后会按新字框重算，并缓存离屏结果。
+- **缺字体处理**：字体目录 `FONT_CATALOG` 中标记 `strict` 的字体（如 `ruizi` / 锐字真言体）在浏览器端用画布宽度探针检测；缺失时在图层列表标「缺字」、属性面板与下拉明确写出替代字体（默认「展示黑体（默认）」），预览使用替代字体渲染但保存原文与字体选择。
+- **关联底板与溢出**：文字可通过 `plateId` 关联形状底板，底板会随文字位置/字框与 `platePadX / platePadY` 留出边距；底板被直接拖动会解除关联保持新位置，点「拆开底板」则保持原位不再跟随；锁定底板保持原位。文字放不下时给出**换行 / 缩字 / 加宽底板**三种方案，可逐项在画布上预览（不写入图层）并由创作者确认应用；锁定底板时「加宽底板」禁用并说明原因。溢出提示与图层「溢出」标记会随文字实时刷新。
+- **同步保留各稿排版**：跨稿标题同步预览会显示受影响稿件，并列出目标稿自己的字体、字号、字距、行距（缺字体标注替代预览）以及关联底板是否锁定/溢出；确认同步只改文案，仍按目标稿自己的排版贴合。
+- **交付样例**：`portfolio/` 中《标题样张 · 极北雪岛》含三稿：A 标题样张（浅色雾面双行 / 深色纸条紧凑黑体 / 竖排印章 `VOL.09 极北雪岛` / 渐变网点海报字）、B 缺字体样张（`ruizi` → 展示黑体替代预览）、C 锁定短底板样张（输入长标题提示溢出并提供三种方案，底板原位不动）。`exports/stage03/` 含 `标题样张.png`（1200×1600 原尺寸 PNG）、`标题样张-缩略图.png`、`标题样张-工程.json`、六种字效对照图、切换前后截图、缺字体与溢出/同步预览截图、`report.json`。
+
+### 文字与字效数据约定（阶段 03 扩展）
+
+`shared/typography.mjs` 提供字体目录与规范化；文字节点的 `style` 在阶段 02 字段基础上新增：
+
+```json
+{
+  "font": "display | serif | mono | compact | ruizi",
+  "scaleX": 1, "scaleY": 1, "skew": 0, "vertical": false, "stagger": 0,
+  "maxWidth": 0, "maxHeight": 0, "fxSeed": 31009,
+  "plateId": "shp_mist | null", "platePadX": 32, "platePadY": 24,
+  "fx": {
+    "gradient": { "on": true, "from": "#fde047", "to": "#fb7185", "angle": 35 },
+    "halftone": { "on": true, "color": "#ffffff", "size": 9, "angle": 60 },
+    "scan": { "on": false, "color": "#38bdf8", "gap": 9, "thickness": 2.5, "angle": 35 },
+    "ink": { "on": false, "strength": 0.45 },
+    "knockout": { "on": false, "shape": "band | circle | slash", "size": 20, "pos": 55, "angle": 28 },
+    "stroke": { "on": true, "color": "#f8fafc", "width": 4, "mode": "outside | center" }
+  }
+}
+```
+
+文字节点另有只读实测元数据 `measure: { width, height, lines, manualBreaks, wrapped, emptyTrimmed, vertical, missingFont, fontKey, fallbackKey, fxSeed, overflow }`（由浏览器测量后落盘），服务端校验 `plateId` 必须指向存在的 `shape` 图层，非法引用在规范化时会被清空。形状样式新增 `kind: "mist"` 浅色雾面底板；`paper` 可按填充亮度自适应纸纹线色。
+
 ## 目录结构
 
 ```text
@@ -108,8 +144,8 @@ cover-studio/
 ├── index.html          # 工作台界面与样式（含作品集侧栏）
 ├── server.mjs          # 零依赖本地服务：静态托管 + 作品集 API（默认 127.0.0.1:4177）
 ├── server/store.mjs    # 作品集仓储：项目 / 稿件 / 素材版本 / 修订快照
-├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）
-├── scripts/            # 阶段 01/02 自动验收、浏览器实测与样例作品集生成
+├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）、typography.mjs（字体目录、排印与字效规范化）
+├── scripts/            # 阶段 01/02/03 自动验收、浏览器实测与样例作品集生成
 ├── package.json        # npm run dev / check / test:* / seed:*
 ├── AGENTS.md           # Agent 跨项目协作指引
 ├── src/
@@ -118,8 +154,9 @@ cover-studio/
 │   ├── portfolio.js    # 作品集侧栏：项目 / 发布记录 / 稿件缩略图
 │   ├── editor.js       # 阶段 02 编辑器核心：选择、拖拽/缩放/旋转、图层面板、撤销重做、锁定保护
 │   ├── editor-panel.js # 选中对象属性面板与跨稿标题同步对话框
-│   ├── layers-build.js # 旧稿转可编辑图层、文字节点贴合包围盒
+│   ├── layers-build.js # 旧稿转可编辑图层、文字节点贴合包围盒、溢出方案计算与应用
 │   ├── layer-renderer.js # 图层树渲染（文字/图片/形状/背景底幕），与旧版渲染路径并行
+│   ├── text-render.js  # 阶段 03 统一文字测量/绘制、竖排混排与六种字形轮廓字效
 │   ├── engine.js       # 预设副本 → 工程 JSON、工程素材 → Canvas 资源、素材目录
 │   ├── presets.js      # 内置素材目录、AI Logo 目录与一键预设
 │   ├── renderer.js     # 主画布合成引擎（拼图、角标、排版、Logo 徽章、贴纸小人、图层模式入口）

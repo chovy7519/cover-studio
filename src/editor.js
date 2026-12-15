@@ -1,6 +1,7 @@
 // 阶段 02 编辑器核心：选择、画布拖拽/缩放/旋转、图层树面板、撤销重做、锁定保护
 import {
   alignNodes,
+  applyPlateOverflowFlags,
   cloneLayers,
   createGroup,
   deleteNodes,
@@ -8,14 +9,24 @@ import {
   hitTest,
   isLocked,
   moveNodes,
+  normalizeLayers,
+  plateOverflowInfo,
   reorderNode,
   resizeNodeToPointer,
   rootSelection,
   rotateNodes,
+  syncLinkedPlates,
   ungroupNodes,
   worldBounds,
 } from '../shared/layers.mjs';
 import { uploadAsset } from './persistence.js';
+import {
+  applyOverflowOption,
+  finalizeEditedLayers,
+  planOverflowOptions,
+  refitTextNode,
+} from './layers-build.js';
+import { refreshTextMeasures } from './text-render.js';
 
 const FONT_DISPLAY = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
 const FONT_MONO = '"SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
@@ -30,6 +41,9 @@ let ui = {
   lastUngroup: null,
   legacyCompare: false,
   panelRefresh: null,
+  preview: null,
+  previewNodeId: null,
+  previewKey: null,
 };
 
 const history = { undo: [], redo: [] };
@@ -50,6 +64,9 @@ export function resetEditor() {
   ui.drag = null;
   ui.lastUngroup = null;
   ui.legacyCompare = false;
+  ui.preview = null;
+  ui.previewNodeId = null;
+  ui.previewKey = null;
   history.undo = [];
   history.redo = [];
 }
@@ -94,12 +111,29 @@ function commitLayers(label, before, after, { coalesceKey = null, coalesceMs = 7
 
 function applyLayersDirect(layers) {
   const flat = getFlat();
-  flat.layers = cloneLayers(layers);
+  let next = normalizeLayers(cloneLayers(layers));
+  next = refreshTextMeasures(next, getCtx(), { globalSeed: flat.seed });
+  next = applyPlateOverflowFlags(next);
+  flat.layers = next;
   flat.renderMode = 'layers';
+  clearPreviewState();
   hooks.renderNow();
   drawOverlay();
   rebuildPanels();
+  hooks.onLayersChanged?.();
   hooks.markDirty();
+}
+
+function clearPreviewState() {
+  ui.preview = null;
+  ui.previewNodeId = null;
+  ui.previewKey = null;
+}
+
+/** 拖动/缩放/旋转等交互过程中：文字带动未锁定的关联底板，并刷新溢出标记。 */
+function syncInteractiveLayers(before, after) {
+  const synced = syncLinkedPlates(before, after);
+  return applyPlateOverflowFlags(synced);
 }
 
 export async function undo() {
@@ -145,15 +179,22 @@ function notifyState() {
 /** 对当前图层做一次可撤销修改。fn 接收当前图层副本并返回新图层。 */
 export function mutateLayers(label, fn, options = {}) {
   const before = cloneLayers(getLayers());
-  const after = fn(cloneLayers(before));
-  if (!after || JSON.stringify(before) === JSON.stringify(after)) return false;
+  const rawAfter = fn(cloneLayers(before));
+  if (!rawAfter) return false;
   const flat = getFlat();
+  const after = options.skipFinalize
+    ? rawAfter
+    : finalizeEditedLayers(before, rawAfter, getCtx(), { globalSeed: flat.seed });
+  if (JSON.stringify(before) === JSON.stringify(after)) return false;
   flat.layers = after;
   flat.renderMode = 'layers';
+  clearPreviewState();
   commitLayers(label, before, after, options);
   hooks.renderNow();
   drawOverlay();
   if (!options.skipPanel) rebuildPanels({ keepSelectionPanel: !!options.coalesceKey });
+  else renderLayerList();
+  hooks.onLayersChanged?.();
   hooks.markDirty();
   return true;
 }
@@ -558,7 +599,7 @@ export function drawOverlay() {
   const strokeW = 2 / scale;
   const handleSize = 11 / scale;
   const accent = flat.accent || '#D8FF2B';
-  const layers = flat.layers;
+  const layers = ui.preview || flat.layers;
   const sel = getSelection();
 
   // 悬停提示
@@ -705,6 +746,10 @@ function resolveTargetNode(nodeId) {
 function onPointerDown(event) {
   if (event.button !== 0) return;
   if (ui.legacyCompare) return;
+  if (ui.preview) {
+    clearPreviewState();
+    hooks.onLayersChanged?.();
+  }
   const pt = worldPoint(event);
   const flat = getFlat();
   if (!Array.isArray(flat.layers)) return;
@@ -814,7 +859,8 @@ function onPointerMove(event) {
       }
       drag.started = true;
     }
-    getFlat().layers = moveNodes(drag.startLayers, drag.ids, dx, dy);
+    const moved = syncInteractiveLayers(drag.startLayers, moveNodes(drag.startLayers, drag.ids, dx, dy));
+    getFlat().layers = moved;
     getFlat().renderMode = 'layers';
     hooks.renderNow();
     drawOverlay();
@@ -824,14 +870,19 @@ function onPointerMove(event) {
   if (drag.mode === 'rotate') {
     const angle = Math.atan2(pt.y - drag.center.y, pt.x - drag.center.x);
     const deltaDeg = ((angle - drag.startAngle) * 180) / Math.PI;
-    getFlat().layers = rotateNodes(drag.startLayers, drag.ids, deltaDeg, drag.center);
+    const rotated = syncInteractiveLayers(drag.startLayers, rotateNodes(drag.startLayers, drag.ids, deltaDeg, drag.center));
+    getFlat().layers = rotated;
     hooks.renderNow();
     drawOverlay();
     return;
   }
 
   if (drag.mode === 'resize') {
-    getFlat().layers = resizeNodeToPointer(drag.startLayers, drag.id, drag.handle, { x: pt.x, y: pt.y }, event.shiftKey);
+    const resized = syncInteractiveLayers(
+      drag.startLayers,
+      resizeNodeToPointer(drag.startLayers, drag.id, drag.handle, { x: pt.x, y: pt.y }, event.shiftKey)
+    );
+    getFlat().layers = resized;
     hooks.renderNow();
     drawOverlay();
   }
@@ -849,9 +900,13 @@ function onPointerUp(event) {
   }
   if (drag.mode === 'move' || drag.mode === 'rotate' || drag.mode === 'resize') {
     const label = drag.mode === 'move' ? '拖动' : drag.mode === 'rotate' ? '旋转' : '缩放';
-    commitLayers(label, drag.startLayers, cloneLayers(layers));
+    const flat = getFlat();
+    const finalLayers = finalizeEditedLayers(drag.startLayers, cloneLayers(layers), getCtx(), { globalSeed: flat.seed });
+    flat.layers = finalLayers;
+    commitLayers(label, drag.startLayers, finalLayers);
     hooks.markDirty();
     rebuildPanels();
+    hooks.onLayersChanged?.();
   }
 }
 
@@ -937,12 +992,16 @@ function renderLayerList() {
   host.innerHTML = rows
     .map(({ node, depth }) => {
       const locked = isLocked(getLayers(), node.nodeId);
+      const missingFont = node.type === 'text' && node.measure?.missingFont === true;
+      const overflow = node.type === 'text' && (node.overflow === true || node.measure?.overflow === true);
+      const flags = `${missingFont ? '<span class="lp-flag warn" data-flag="missing-font">缺字</span>' : ''}${overflow ? '<span class="lp-flag danger" data-flag="overflow">溢出</span>' : ''}`;
       return `
       <div class="lp-row ${sel.includes(node.nodeId) ? 'active' : ''} ${node.visible === false ? 'dim' : ''} ${locked ? 'locked' : ''}"
         data-node="${escapeHtml(node.nodeId)}" style="padding-left:${10 + depth * 14}px"
         title="${escapeHtml(node.type)} · ${escapeHtml(node.role)}">
         <span class="lp-icon">${TYPE_ICON[node.type] || '·'}</span>
         <span class="lp-name">${escapeHtml(node.name)}</span>
+        ${flags}
         <span class="lp-role">${escapeHtml(node.role)}</span>
         <button class="lp-mini" data-action="toggle-visible" data-node="${escapeHtml(node.nodeId)}" title="显示/隐藏">${node.visible === false ? '◌' : '◉'}</button>
         <button class="lp-mini ${node.locked ? 'on' : ''}" data-action="toggle-lock" data-node="${escapeHtml(node.nodeId)}" title="锁定/解锁">${node.locked ? '🔒' : '🔓'}</button>
@@ -1136,6 +1195,95 @@ function bindPanelEvents() {
   }
 }
 
+/* ── 阶段 03：溢出预览 / 应用与字框重测 ─────────────── */
+
+export function planOverflow(textId) {
+  const flat = getFlat();
+  return planOverflowOptions(getCtx(), getLayers(), textId, { globalSeed: flat.seed });
+}
+
+export function previewOverflow(textId, key) {
+  const flat = getFlat();
+  const before = cloneLayers(getLayers());
+  const info = plateOverflowInfo(before, textId);
+  if (!info.overflow) return false;
+  const raw = applyOverflowOption(getCtx(), before, textId, key, { globalSeed: flat.seed });
+  const candidate = finalizeEditedLayers(before, raw, getCtx(), { globalSeed: flat.seed });
+  ui.preview = candidate;
+  ui.previewNodeId = textId;
+  ui.previewKey = key;
+  hooks.renderNow();
+  drawOverlay();
+  return true;
+}
+
+export function clearPreview() {
+  if (!ui.preview) return false;
+  clearPreviewState();
+  hooks.renderNow();
+  drawOverlay();
+  rebuildPanels();
+  hooks.onLayersChanged?.();
+  return true;
+}
+
+export function getPreviewLayers() {
+  return ui.preview;
+}
+
+export function getPreviewInfo() {
+  if (!ui.preview) return null;
+  const layers = ui.preview;
+  const node = layers.find((n) => n.nodeId === ui.previewNodeId);
+  const info = plateOverflowInfo(layers, ui.previewNodeId);
+  return {
+    nodeId: ui.previewNodeId,
+    key: ui.previewKey,
+    overflow: info.overflow,
+    textW: node?.transform?.w ?? null,
+    textH: node?.transform?.h ?? null,
+    lines: node?.measure?.lines ?? null,
+    fontSize: node?.style?.size ?? null,
+    maxWidth: node?.style?.maxWidth ?? 0,
+    plateW: info.plateW ?? null,
+    plateH: info.plateH ?? null,
+  };
+}
+
+export function applyOverflow(textId, key) {
+  const flat = getFlat();
+  const ok = mutateLayers(
+    `溢出方案：${key}`,
+    (layers) => applyOverflowOption(getCtx(), layers, textId, key, { globalSeed: flat.seed }),
+    { skipPanel: true }
+  );
+  if (ok) {
+    const info = plateOverflowInfo(getLayers(), textId);
+    const label = key === 'wrap' ? '换行' : key === 'shrink' ? '缩字' : '加宽底板';
+    hooks.showNotice(
+      info.overflow ? `已应用「${label}」，底板仍锁定且文字仍溢出，可继续调整` : `已应用「${label}」，文字已收进关联底板`,
+      'info'
+    );
+  }
+  return ok;
+}
+
+export function refitTextNodes(ids = null) {
+  const flat = getFlat();
+  const list = ids?.length ? ids : getSelection();
+  const targets = list.filter((id) => getLayers().find((n) => n.nodeId === id)?.type === 'text');
+  if (!targets.length) return false;
+  return mutateLayers(
+    '按实测字框重测',
+    (layers) => {
+      let next = layers;
+      for (const id of targets) next = refitTextNode(getCtx(), next, id, { globalSeed: flat.seed });
+      return next;
+    },
+    { skipPanel: true }
+  );
+}
+
 export const editorApi = {
   reset: resetEditor,
   getSelection,
@@ -1171,6 +1319,13 @@ export const editorApi = {
   rebuildPanels,
   drawOverlay,
   blockedReason,
+  planOverflow,
+  previewOverflow,
+  clearPreview,
+  getPreviewLayers,
+  getPreviewInfo,
+  applyOverflow,
+  refitTextNodes,
   getChipText() {
     const sel = getSelection();
     if (!sel.length) return '未选中对象';

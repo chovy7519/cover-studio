@@ -7,6 +7,11 @@
 // - image 的 transform 语义为「中心落在 (x+w/2, y+h/2) 的图片框」；
 // - group 不参与绘制，变换作用于子节点局部坐标。
 
+import {
+  normalizeTypographyFields,
+  normalizeTextMeasure,
+} from './typography.mjs';
+
 const SAFE_ID_PATTERN = /^[a-zA-Z][a-zA-Z0-9_]{2,63}$/;
 
 export const NODE_TYPES = ['group', 'image', 'text', 'shape'];
@@ -264,8 +269,10 @@ export function normalizeTransform(raw) {
 
 function normalizeTextStyle(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
+  const ext = normalizeTypographyFields(src);
   return {
-    font: src.font === 'mono' ? 'mono' : 'display',
+    ...ext,
+    font: ext.font,
     size: clamp(src.size, 8, 600, 48),
     weight: Math.round(clamp(src.weight, 100, 900, 800)),
     color: hexColor(src.color, '#ffffff'),
@@ -290,7 +297,7 @@ function normalizeTextStyle(raw) {
 function normalizeShapeStyle(raw) {
   const src = raw && typeof raw === 'object' ? raw : {};
   return {
-    kind: ['rect', 'paper', 'postmark', 'badge', 'veil'].includes(src.kind) ? src.kind : 'rect',
+    kind: ['rect', 'paper', 'mist', 'postmark', 'badge', 'veil'].includes(src.kind) ? src.kind : 'rect',
     theme: src.theme === 'iceVeil' ? 'iceVeil' : 'darkScrim',
     fill: src.fill ? hexColor(src.fill) : '#1a2233',
     fillRef: ['accent', 'paper', 'ink'].includes(src.fillRef) ? src.fillRef : null,
@@ -357,6 +364,9 @@ export function normalizeNode(raw) {
   } else if (type === 'text') {
     node.text = str(raw.text, 2000);
     node.style = normalizeTextStyle(raw.style);
+    const measure = normalizeTextMeasure(raw.measure);
+    node.measure = measure;
+    node.overflow = measure ? measure.overflow : raw.overflow === true;
   } else if (type === 'shape') {
     node.text = str(raw.text, 200);
     node.style = normalizeShapeStyle(raw.style);
@@ -401,6 +411,15 @@ export function normalizeLayers(raw) {
   for (const node of out) {
     if (node.parentId && !groupIds.has(node.parentId)) node.parentId = null;
   }
+  // 关联底板必须指向存在的 shape 节点（不能指向自身或文字）
+  const shapes = new Map(out.filter((n) => n.type === 'shape').map((n) => [n.nodeId, n]));
+  for (const node of out) {
+    if (node.type !== 'text' || !node.style?.plateId) continue;
+    const pid = node.style.plateId;
+    if (pid === node.nodeId || !shapes.has(pid)) {
+      node.style.plateId = null;
+    }
+  }
   return out;
 }
 
@@ -424,6 +443,16 @@ export function validateLayers(layers, assetIndex) {
         errors.push(`图片图层 ${node.nodeId} 缺少 assetId`);
       } else if (assetIndex && !assetIndex.has(`${node.assetId}@${node.version}`)) {
         errors.push(`图片图层 ${node.nodeId} 引用的素材 ${node.assetId}@${node.version} 不在 assets 中`);
+      }
+    }
+    if (node.type === 'text' && node.style?.plateId) {
+      if (!ids.has(node.style.plateId)) {
+        errors.push(`文字图层 ${node.nodeId} 的关联底板 ${node.style.plateId} 不存在`);
+      } else {
+        const plate = layers.find((n) => n.nodeId === node.style.plateId);
+        if (plate && plate.type !== 'shape') {
+          errors.push(`文字图层 ${node.nodeId} 的关联底板 ${node.style.plateId} 不是形状图层`);
+        }
       }
     }
   }
@@ -744,6 +773,158 @@ export function planTitleSync(targetLayers, role, newText) {
 
 export function applyTitleSync(targetLayers, nodeId, newText) {
   return patchNode(targetLayers, nodeId, { text: newText });
+}
+
+/* ── 阶段 03：关联底板联动与溢出标记 ─────────────────── */
+
+/** 按文字的当前包围盒 + 边距计算底板应有的位置与尺寸（保留底板自身旋转角度）。 */
+export function plateRectForText(textNode, plateNode) {
+  const t = textNode.transform || {};
+  const p = plateNode?.transform || {};
+  const padX = Number(textNode.style?.platePadX) || 0;
+  const padY = Number(textNode.style?.platePadY) || 0;
+  const w = round2(Math.max(1, num(t.w, 1) + padX * 2));
+  const h = round2(Math.max(1, num(t.h, 1) + padY * 2));
+  if (Math.abs(num(p.rotate, 0)) < 0.001) {
+    return { x: round2(num(t.x, 0) - padX), y: round2(num(t.y, 0) - padY), w, h };
+  }
+  const cx = num(t.x, 0) + num(t.w, 1) / 2;
+  const cy = num(t.y, 0) + num(t.h, 1) / 2;
+  return { x: round2(cx - w / 2), y: round2(cy - h / 2), w, h };
+}
+
+/**
+ * 文字改动后同步关联底板：
+ * - 关联底板随文字位置与字框留出边距；
+ * - 底板自身被直接拖动/缩放时视为「拆开」，解除关联并保持原位；
+ * - 已锁定（或位于锁定分组内）的底板保持原位，不跟随；
+ * - 底板与文字需在同一父坐标系下才联动。
+ */
+export function syncLinkedPlates(beforeLayers, afterLayers) {
+  const before = new Map((beforeLayers || []).map((n) => [n.nodeId, n]));
+  const next = (afterLayers || []).map((n) => ({ ...n, style: n.style ? { ...n.style } : n.style }));
+  const indexOf = new Map(next.map((n, i) => [n.nodeId, i]));
+
+  // 1. 底板被直接修改（文字未变）→ 解除关联
+  for (const node of next) {
+    if (node.type !== 'text' || !node.style?.plateId) continue;
+    const b = before.get(node.nodeId);
+    const plate = next[indexOf.get(node.style.plateId)];
+    const bp = before.get(node.style.plateId);
+    if (!b || !plate || !bp || b.style?.plateId !== node.style.plateId) continue;
+    const sameText =
+      b.text === node.text &&
+      JSON.stringify(b.style) === JSON.stringify(node.style) &&
+      JSON.stringify(b.transform) === JSON.stringify(node.transform);
+    const plateMoved = JSON.stringify(bp.transform) !== JSON.stringify(plate.transform);
+    if (sameText && plateMoved) {
+      // 若底板正好处于文字 + 边距应有的位置（例如显式加宽方案），仍保持关联
+      const desired = plateRectForText(node, plate);
+      const matchesDesired =
+        Math.abs(desired.x - plate.transform.x) < 0.02 &&
+        Math.abs(desired.y - plate.transform.y) < 0.02 &&
+        Math.abs(desired.w - plate.transform.w) < 0.02 &&
+        Math.abs(desired.h - plate.transform.h) < 0.02;
+      if (!matchesDesired) node.style = { ...node.style, plateId: null };
+    }
+  }
+
+  // 2. 未锁定的关联底板跟随文字（位置 + 边距）
+  for (const node of next) {
+    if (node.type !== 'text' || !node.style?.plateId) continue;
+    const plateIdx = indexOf.get(node.style.plateId);
+    if (plateIdx === undefined) continue;
+    const plate = next[plateIdx];
+    if (!plate || plate.type !== 'shape') continue;
+    if ((plate.parentId || null) !== (node.parentId || null)) continue;
+    if (isLocked(next, plate.nodeId)) continue;
+    const rect = plateRectForText(node, plate);
+    next[plateIdx] = { ...plate, transform: { ...plate.transform, ...rect } };
+  }
+  return next;
+}
+
+/** 判定文字是否超出关联底板的内边距区域。 */
+export function plateOverflowInfo(layers, textId) {
+  const list = layers || [];
+  const text = list.find((n) => n.nodeId === textId);
+  if (!text || text.type !== 'text') return { overflow: false, plateId: null };
+  const plateId = text.style?.plateId || null;
+  if (!plateId) return { overflow: false, plateId: null };
+  const plate = list.find((n) => n.nodeId === plateId);
+  if (!plate || plate.type !== 'shape') return { overflow: false, plateId: null };
+  const padX = Number(text.style?.platePadX) || 0;
+  const padY = Number(text.style?.platePadY) || 0;
+  const innerW = round2(plate.transform.w - padX * 2);
+  const innerH = round2(plate.transform.h - padY * 2);
+  const neededW = round2(text.transform.w + padX * 2);
+  const neededH = round2(text.transform.h + padY * 2);
+  const overflow = text.transform.w > innerW + 0.75 || text.transform.h > innerH + 0.75;
+  const locked = isLocked(list, plate.nodeId);
+  return {
+    overflow,
+    textId: text.nodeId,
+    plateId: plate.nodeId,
+    plateName: plate.name || plate.nodeId,
+    plateLocked: locked,
+    locked,
+    padX,
+    padY,
+    innerW,
+    innerH,
+    neededW,
+    neededH,
+    plateW: round2(plate.transform.w),
+    plateH: round2(plate.transform.h),
+    textW: round2(text.transform.w),
+    textH: round2(text.transform.h),
+  };
+}
+
+/** 将溢出标记写入文字节点的 measure 与顶层 overflow 字段。 */
+export function applyPlateOverflowFlags(layers) {
+  const list = layers || [];
+  const byId = new Map(list.map((n) => [n.nodeId, n]));
+  return list.map((node) => {
+    if (node.type !== 'text') return node;
+    const pid = node.style?.plateId;
+    let overflow = false;
+    if (pid) {
+      const plate = byId.get(pid);
+      if (plate && plate.type === 'shape') {
+        const padX = Number(node.style.platePadX) || 0;
+        const padY = Number(node.style.platePadY) || 0;
+        const innerW = plate.transform.w - padX * 2;
+        const innerH = plate.transform.h - padY * 2;
+        overflow = node.transform.w > innerW + 0.75 || node.transform.h > innerH + 0.75;
+      }
+    }
+    const baseMeasure = node.measure || {
+      width: round2(node.transform.w),
+      height: round2(node.transform.h),
+      lines: 0,
+      manualBreaks: 0,
+      wrapped: false,
+      emptyTrimmed: false,
+      vertical: node.style?.vertical === true,
+      missingFont: false,
+      fontKey: node.style?.font || 'display',
+      fallbackKey: null,
+      fxSeed: null,
+    };
+    return {
+      ...node,
+      overflow,
+      measure: { ...baseMeasure, overflow },
+    };
+  });
+}
+
+/** 被某条文字关联的底板节点 ID 列表（用于面板提示与保护）。 */
+export function plateLinkedTextIds(layers, plateId) {
+  return (layers || [])
+    .filter((n) => n.type === 'text' && n.style?.plateId === plateId)
+    .map((n) => n.nodeId);
 }
 
 /* ── 阶段 02 三稿样例：原图 + 标志 + 纸条 + 标题组（系列名/主标题/副标题） + 邮戳 ── */

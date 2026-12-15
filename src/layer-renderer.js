@@ -1,9 +1,18 @@
-// 阶段 02：图层树渲染（与旧版整版渲染并行，供对照）
+// 阶段 02/03：图层树渲染（与旧版整版渲染并行，供对照）
+// 文字统一走 text-render.js 的测量与字效管线；阶段 03 新增浅色雾面 / 深色纸条等形状主题。
 import { buildTree, worldMatrixOf } from '../shared/layers.mjs';
 import { assetRuntimeKey } from '../shared/engine-format.mjs';
+import {
+  layoutText,
+  measureTextIntrinsic as measureTextFromTextRender,
+  drawTextNode,
+} from './text-render.js';
 
-const FONT_DISPLAY = '"PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif';
-const FONT_MONO = '"SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
+export { layoutText };
+export const measureTextIntrinsic = measureTextFromTextRender;
+
+const FONT_DISPLAY = '"Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
+const FONT_MONO = '"Noto Sans Mono CJK SC", "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace';
 
 const hexToRgb = (hex) => {
   const clean = String(hex || '').replace('#', '');
@@ -34,80 +43,9 @@ function resolveColor(value, ref, state) {
   return value || '#ffffff';
 }
 
-/** 文字节点的固有尺寸（按样式测量；图层包围盒通过缩放映射到该固有尺寸）。 */
-export function measureTextIntrinsic(ctx, node) {
-  const style = node.style || {};
-  const size = Number(style.size) || 48;
-  const weight = Number(style.weight) || 800;
-  const family = style.font === 'mono' ? FONT_MONO : FONT_DISPLAY;
-  const lines = String(node.text ?? '').split('\n');
-  ctx.save();
-  ctx.font = `${weight} ${size}px ${family}`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = `${Number(style.letterSpacing) || 0}px`;
-  else ctx.letterSpacing = '0px';
-  const widths = lines.map((line) => ctx.measureText(line || ' ').width);
-  ctx.restore();
-  const spacing = Number(style.letterSpacing) || 0;
-  const width = Math.max(1, ...widths.map((w, i) => w + Math.max(0, lines[i].length - 1) * spacing));
-  const lineHeight = Number(style.lineHeight) || 1.15;
-  const height = Math.max(1, size * lineHeight * lines.length);
-  return { width, height, lines, size, weight, family, lineHeight };
-}
-
+/** 阶段 02 兼容包装：文字节点固有尺寸已统一由 text-render.layoutText 测量。 */
 function drawTextBox(ctx, node, state, metrics) {
-  const style = node.style || {};
-  const color = resolveColor(style.color, style.colorRef, state);
-  const w = node.transform.w;
-  const h = node.transform.h;
-
-  ctx.save();
-  ctx.globalAlpha *= Number(style.opacity ?? 1);
-
-  // 底框（色块 / 纸条标签）
-  if (style.bg || style.bgRef) {
-    const bg = resolveColor(style.bg, style.bgRef, state);
-    const padX = Number(style.bgPadX) || 0;
-    const padY = Number(style.bgPadY) || 0;
-    ctx.save();
-    ctx.fillStyle = bg;
-    ctx.beginPath();
-    ctx.roundRect(-padX, -padY, w + padX * 2, h + padY * 2, Number(style.bgRadius) || 0);
-    ctx.fill();
-    ctx.restore();
-  }
-  if (style.bgStripe) {
-    ctx.save();
-    ctx.fillStyle = rgba(state.accent, 0.24);
-    ctx.fillRect(w * 0.04, h * 0.76, w * 0.92, h * 0.28);
-    ctx.restore();
-  }
-
-  if (style.shadow && (style.shadowBlur || style.shadowY)) {
-    ctx.shadowColor = style.shadow;
-    ctx.shadowBlur = Number(style.shadowBlur) || 0;
-    ctx.shadowOffsetY = Number(style.shadowY) || 0;
-  }
-
-  // 外层矩阵已包含节点旋转；这里把文字固有尺寸映射到图层包围盒
-  const sx = w / metrics.width;
-  const sy = h / metrics.height;
-  ctx.translate(w / 2, h / 2);
-  ctx.scale(sx, sy);
-  ctx.translate(-metrics.width / 2, -metrics.height / 2);
-
-  ctx.font = `${metrics.weight} ${metrics.size}px ${metrics.family}`;
-  if ('letterSpacing' in ctx) ctx.letterSpacing = `${Number(style.letterSpacing) || 0}px`;
-  ctx.fillStyle = color;
-  ctx.textBaseline = 'top';
-  const align = style.align || 'left';
-  ctx.textAlign = align === 'center' ? 'center' : align === 'right' ? 'right' : 'left';
-  const ax = align === 'center' ? metrics.width / 2 : align === 'right' ? metrics.width : 0;
-  const midOffset =
-    style.valign === 'middle' ? Math.max(0, (metrics.size * metrics.lineHeight - metrics.size) / 2) : 0;
-  metrics.lines.forEach((line, idx) => {
-    ctx.fillText(line, ax, midOffset + idx * metrics.size * metrics.lineHeight);
-  });
-  ctx.restore();
+  return drawTextNode(ctx, node, state, metrics);
 }
 
 function drawSeal(ctx, node, state) {
@@ -312,27 +250,52 @@ function drawShapeNode(ctx, node, state) {
     }
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
-  } else if (kind === 'paper') {
+  } else if (kind === 'paper' || kind === 'mist') {
+    // paper：纸条（浅色牛皮 / 深色炭纸均可，按填充亮度自适应纹理线色）；mist：浅色雾面哑光底板
+    const isMist = kind === 'mist';
     ctx.fillStyle = fill;
     ctx.beginPath();
-    ctx.roundRect(0, 0, w, h, Number(style.radius) || 4);
+    ctx.roundRect(0, 0, w, h, Number(style.radius) || (isMist ? 18 : 4));
     ctx.fill();
     ctx.shadowColor = 'transparent';
+    const [rr, gg, bb] = hexToRgb(fill);
+    const isLight = rr * 0.299 + gg * 0.587 + bb * 0.114 > 150;
     ctx.save();
-    ctx.globalAlpha *= 0.08;
-    ctx.strokeStyle = '#5b4a2f';
-    ctx.lineWidth = 1;
-    for (let y = 14; y < h; y += 14) {
+    if (isMist) {
+      // 雾面质感：轻微高光 + 细噪点，不超出底板范围
+      const sheen = ctx.createLinearGradient(0, 0, w, h);
+      sheen.addColorStop(0, 'rgba(255,255,255,0.20)');
+      sheen.addColorStop(0.55, 'rgba(255,255,255,0.02)');
+      sheen.addColorStop(1, 'rgba(0,0,0,0.05)');
+      ctx.fillStyle = sheen;
       ctx.beginPath();
-      ctx.moveTo(0, y);
-      ctx.lineTo(w, y);
-      ctx.stroke();
+      ctx.roundRect(0, 0, w, h, Number(style.radius) || 18);
+      ctx.fill();
+      ctx.globalAlpha *= 0.05;
+      ctx.fillStyle = isLight ? '#334155' : '#ffffff';
+      for (let y = 6; y < h; y += 9) {
+        for (let x = (Math.round(y / 9) % 2) * 7 + 4; x < w; x += 14) {
+          ctx.fillRect(x, y, 1.2, 1.2);
+        }
+      }
+    } else {
+      ctx.globalAlpha *= isLight ? 0.08 : 0.12;
+      ctx.strokeStyle = isLight ? '#5b4a2f' : '#cfd8e6';
+      ctx.lineWidth = 1;
+      for (let y = 14; y < h; y += 14) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
     }
     ctx.restore();
     if (style.stroke) {
       ctx.strokeStyle = stroke;
       ctx.lineWidth = Number(style.strokeWidth) || 2;
-      ctx.strokeRect(0.5, 0.5, w - 1, h - 1);
+      ctx.beginPath();
+      ctx.roundRect(0.5, 0.5, w - 1, h - 1, Number(style.radius) || (isMist ? 18 : 4));
+      ctx.stroke();
     }
   } else {
     ctx.fillStyle = fill;
@@ -368,7 +331,7 @@ function drawNodeLocal(ctx, node, state, resources) {
   } else if (node.type === 'text') {
     if (node.role === 'seal') drawSeal(ctx, node, state);
     else if (node.role === 'watermark') drawWatermark(ctx, node, state);
-    else drawTextBox(ctx, node, state, measureTextIntrinsic(ctx, node));
+    else drawTextNode(ctx, node, state);
   }
 }
 

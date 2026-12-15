@@ -1,7 +1,8 @@
 import { ACCENT_SWATCHES, AI_BADGE_CATALOG, BUILTIN_IMAGES, PRESETS } from './presets.js';
 import { renderPoster } from './renderer.js';
 import { aspectKeyFor, assetRuntimeKey } from '../shared/engine-format.mjs';
-import { worldBounds } from '../shared/layers.mjs';
+import { worldBounds, applyPlateOverflowFlags } from '../shared/layers.mjs';
+import { layoutText, refreshTextMeasures } from './text-render.js';
 import { builtinCatalog, getAsset, uploadedCatalog, presetDefaults, presetLabel, registerBuiltinAssets } from './engine.js';
 import { editorApi, initEditor } from './editor.js';
 import { initSelectionPanel } from './editor-panel.js';
@@ -81,13 +82,22 @@ function scheduleRender() {
   });
 }
 
-function measureCtx() {
-  return canvas.getContext('2d');
+// 文字测量使用独立离屏上下文，避免主画布残留的变换/阴影影响测宽
+const measureCanvas = document.createElement('canvas');
+const measureCtx = () => measureCanvas.getContext('2d');
+
+function annotateLayers(layers, seed) {
+  if (!Array.isArray(layers) || !layers.length) return layers;
+  let next = refreshTextMeasures(layers, measureCtx(), { globalSeed: seed });
+  next = applyPlateOverflowFlags(next);
+  return next;
 }
 
 function renderNow() {
   const compare = state._compareLegacy === true;
-  renderPoster(canvas, state, resources, compare ? { mode: 'legacy' } : {});
+  const previewLayers = !compare && editorReady ? editorApi.getPreviewLayers?.() : null;
+  const renderState = previewLayers ? { ...state, layers: previewLayers } : state;
+  renderPoster(canvas, renderState, resources, compare ? { mode: 'legacy' } : {});
   stageMeta.textContent = `${state.width} × ${state.height} · ${state.layout.toUpperCase()} · SEED ${state.seed}`;
   updateDraftChip();
   const avatarNote = document.getElementById('avatarMissing');
@@ -672,6 +682,59 @@ window.coverStudio = {
     const node = (state.layers || []).find((n) => n.nodeId === nodeId);
     return node ? JSON.parse(JSON.stringify(node)) : null;
   },
+  getTextLayout(nodeId) {
+    const node = (state.layers || []).find((n) => n.nodeId === nodeId);
+    if (!node) return null;
+    const layout = layoutText(measureCtx(), node, { globalSeed: state.seed });
+    return {
+      width: layout.width,
+      height: layout.height,
+      lines: layout.lines.map((line) => ({
+        text: line.text,
+        x: line.x,
+        top: line.top,
+        width: line.width,
+        height: line.height,
+        baseline: line.baseline,
+        hard: line.hard,
+        wrapped: line.wrapped,
+        glyphs: line.glyphs.length,
+      })),
+      glyphCount: layout.glyphs.length,
+      wrapped: layout.wrapped,
+      wrappedLines: layout.wrappedLines,
+      manualBreaks: layout.manualBreaks,
+      emptyTrimmed: layout.emptyTrimmed,
+      vertical: layout.vertical,
+      missingFont: layout.missingFont,
+      fontKey: layout.fontKey,
+      fontLabel: layout.fontLabel,
+      fallbackKey: layout.fallbackKey,
+      fallbackLabel: layout.fallbackLabel,
+      fxSeed: layout.fxSeed,
+      hasFx: layout.hasFx,
+      pad: layout.pad,
+      text: node.text,
+    };
+  },
+  refitTextNodes(ids) {
+    return editorApi.refitTextNodes(ids || null);
+  },
+  planOverflow(textId) {
+    return editorApi.planOverflow(textId);
+  },
+  previewOverflow(textId, key) {
+    return editorApi.previewOverflow(textId, key);
+  },
+  applyOverflow(textId, key) {
+    return editorApi.applyOverflow(textId, key);
+  },
+  clearPreview() {
+    return editorApi.clearPreview();
+  },
+  getPreviewInfo() {
+    return editorApi.getPreviewInfo();
+  },
   selectByRole(role) {
     const node = (state.layers || []).find((n) => n.role === role);
     if (!node) return null;
@@ -697,7 +760,7 @@ function convertCurrentToLayers() {
     return false;
   }
   suppressDirty = true;
-  flat.layers = legacyFlatToLayers(flat, measureCtx());
+  flat.layers = annotateLayers(legacyFlatToLayers(flat, measureCtx()), flat.seed);
   flat.renderMode = flat.layers.length ? 'layers' : 'legacy';
   suppressDirty = false;
   editorApi.reset();
@@ -732,6 +795,7 @@ function attachEditor() {
     loadAssetImage,
     convertToLayers: convertCurrentToLayers,
     onSelectionChange: () => selectionPanel?.refresh(),
+    onLayersChanged: () => selectionPanel?.refreshDynamic?.(),
     onHistoryChange: ({ canUndo, canRedo }) => {
       const undoBtn = document.getElementById('lpUndo');
       const redoBtn = document.getElementById('lpRedo');
@@ -753,6 +817,9 @@ function attachEditor() {
       const keepSafeZone = state.showSafeZone;
       state = flat;
       state.showSafeZone = keepSafeZone;
+      if (Array.isArray(state.layers) && state.layers.length) {
+        state.layers = annotateLayers(state.layers, state.seed);
+      }
       syncAllUI();
       if (editorReady) {
         editorApi.reset();
