@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxouit9kab55ca91",
-  "variantId": "var_mxouit9t278ec95d",
+  "projectId": "prj_mxove2qx25b7f4b1",
+  "variantId": "var_mxove2r6fa13ada1",
   "revision": 2,
   "name": "A稿 · 标题样张",
   "presetKey": "myriadArctic",
   "seed": 2026,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T15:18:01.649Z",
-  "updatedAt": "2026-12-15T15:19:00.345Z",
+  "createdAt": "2026-12-15T15:42:20.274Z",
+  "updatedAt": "2026-12-15T15:43:19.022Z",
   "assets": [
     {
       "assetId": "myriadAurora",

@@ -148,6 +148,13 @@ async function handleApi(req, res, segments, urlObj) {
     return true;
   }
 
+  if (resource === 'projects' && projectId && sub === 'design-runs' && method === 'POST') {
+    const body = await readJsonBody(req);
+    const result = await store.addDesignRun(projectId, body);
+    sendJson(res, 201, result);
+    return true;
+  }
+
   if (resource === 'projects' && projectId && sub === 'variants' && !variantId && method === 'POST') {
     const body = await readJsonBody(req);
     if (body.fromVariantId) {

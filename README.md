@@ -11,14 +11,17 @@ cd /Users/chovy/Documents/02-创造/00-创作资产库/cover-studio
 npm run dev                    # 默认启动在 http://127.0.0.1:4177/
 node server.mjs --port 4180    # 或指定其他端口
 node server.mjs --data-dir /path/to/portfolio   # 指定作品集数据目录（默认 ./portfolio）
-npm run check                  # 语法检查 + 阶段 01/02/03 Node 自动验收
+npm run check                  # 语法检查 + 阶段 01/02/03/04 Node 自动验收
 npm run test:browser           # 阶段 01 无头 Chrome 实测：作品集、保存重开、重启恢复、缺图重试
 npm run test:browser:stage02   # 阶段 02 无头 Chrome 实测：图层编辑、拆组、锁定、跨稿同步
 npm run test:browser:stage03   # 阶段 03 无头 Chrome 实测：排印、六种字效、底板与溢出、缺字体、重开恢复与交付
+npm run test:browser:stage04   # 阶段 04 无头 Chrome 实测：自动设计比较页、保护主体、日期增删、240px、重排追加与交付
 npm run test:stage03           # 阶段 03 纯 Node 验收：字体解析、参数规范化、底板联动、溢出、落盘
+npm run test:stage04           # 阶段 04 纯 Node 验收：输入筛选、版式去重、保护区数学、日期策略、落盘恢复
 npm run seed:stage01           # 重建阶段 01 样例作品集（极北雪岛 / 爪爪网球）
 npm run seed:stage02           # 重建阶段 02 三稿样例（A 标准标题 / B 小字号 / C 锁定标题）
 npm run seed:stage03           # 重建阶段 03 标题样张三稿（A 标题样张 / B 缺字体 / C 锁定短底板）
+npm run seed:stage04           # 重建阶段 04 自动设计样例（极北雪岛多构图 / 保龄横版日期增删）
 ```
 
 打开浏览器访问 `http://127.0.0.1:4177/`，也可通过 `?preset=<key>` 直达某个预设副本（例如 `http://127.0.0.1:4177/?preset=myriadArctic`），或用 `?variant=<projectId>:<variantId>` 直达某份已保存稿件。
@@ -63,7 +66,8 @@ portfolio/projects/<projectId>/
 | GET | `/api/portfolio` | 作品集项目与稿件列表（含缩略图地址） |
 | POST / PATCH | `/api/projects`、`/api/projects/:pid` | 新建项目 / 重命名与品牌、个人标志 |
 | POST | `/api/projects/:pid/releases` | 新增发布记录 |
-| POST | `/api/projects/:pid/variants` | 新建稿件（可带 `fromVariantId` 复制） |
+| POST | `/api/projects/:pid/variants` | 新建稿件（可带 `fromVariantId` 复制；自动设计候选可附 `thumbnail` 缩略图） |
+| POST | `/api/projects/:pid/design-runs` | 追加阶段 04 自动设计运行记录（版式输入、接受/剔除原因、对应稿件） |
 | GET / PUT / PATCH | `/api/projects/:pid/variants/:vid` | 读取 / 保存（revision 递增）/ 重命名稿件 |
 | POST | `/api/projects/:pid/assets?kind=upload\|avatar` | 上传图片或头像副本，追加素材版本 |
 | GET | `/media/:pid/...` | 读取素材与缩略图（拒绝工程 JSON 与越界路径） |
@@ -137,6 +141,44 @@ portfolio/projects/<projectId>/
 
 文字节点另有只读实测元数据 `measure: { width, height, lines, manualBreaks, wrapped, emptyTrimmed, vertical, missingFont, fontKey, fallbackKey, fxSeed, overflow }`（由浏览器测量后落盘），服务端校验 `plateId` 必须指向存在的 `shape` 图层，非法引用在规范化时会被清空。形状样式新增 `kind: "mist"` 浅色雾面底板；`paper` 可按填充亮度自适应纸纹线色。
 
+## 自动设计与候选稿比较（阶段 04）
+
+- **入口与输入**：顶部「✦ 自动设计」打开全屏工作台。左侧填写主标题（支持手动换行）、副标题、眉标、期号、日期、画幅（`3:4 1200×1600` / `9:16 1080×1920` / `16:9 1920×1080`）、种子，勾选内置截图或本稿上传图，并可按原图像素坐标标记多个「主体保护区」（如 `伞翼 512,86,588,205` 与 `狐狸 708,205,142,242`，无需自动抠图）。主标题、副标题、期号、日期与截图全部来自输入，不补无关素材。
+- **按输入筛选构图**（`shared/autodesign.mjs`）：读取画幅、图片数量与比例、主标题实测宽度、期号/日期是否存在、保护区范围；只有一张图时全部候选只引用该图；未填日期时任何版式都不生成日期文字或空框；无截图或取消「画面含人物/主体」时提供仅用标题纸条的 `titlePaper` 版式。
+- **六种起稿版式**（`shared/autodesign-layouts.mjs`）：优先「雾面大景」`mistScene`（全幅图 + 底部纸条）、「顶部标题条」`topBanner`、「横向图窗」`landscapeWindow`（宽幅图完整入窗 + 下方独立标题区），另加「活动信息分区」`infoPartition`、「深色大字」`darkHeadline` 与 16:9 专用的「横版信息构图」`landscapeInfo`。每稿输出可编辑的组与图层（标题组、信息组、页脚组、关联底板、独立文字与图片节点），并保存版式键、输入版本指纹、种子、检查项与取舍说明。
+- **自动筛选与去重**：逐稿检查文字越界、必要信息互相重叠、主标题适配/字号可读性、日期区增删策略、单图/多图素材约束、主体保护区是否完整入镜且不被文字/底板遮挡、标题组是否可编辑；不通过稿被剔除并逐条列出原因（例如「主体被裁切：伞翼、狐狸超出取景」）。通过稿再按「标题区域 / 图片取景 / 图文层次」三元组去重。没有合格稿时保留完整筛选记录并给出可调整项（`adjustable`），不写坏旧稿。
+- **比较、精修与追加**：比较页用相同尺寸缩略图并排展示当前轮候选稿，附版式说明、取舍、三元组标签与通过项；支持「查看大图」原尺寸预览与「进入精修」打开为可编辑图层稿。再次生成总是向当前项目追加新稿，不覆盖旧稿；横竖改版会按新画幅重新构图并生成新稿，原画幅稿件图层、revision 与元数据保持不变。切回旧稿或重启服务后均从已保存图层恢复。
+- **交付样例与验收**：主作品集含《自动设计 · 极北雪岛》（极光 3:4 多构图 / 滑翔 3:4 与 9:16 主体保护）与《自动设计 · 保龄横版》（16:9 含日期 `2026.12.20` 与去掉日期）。`exports/stage04/` 含三组对照图与说明、原尺寸 PNG、240px 宽缩略图、主体保护区校验图、浏览器实测截图、可编辑工程 JSON 与 `report.json`（70/70 浏览器实测 + 64/64 Node 验收；完整清单见该目录）。
+
+### 自动设计数据约定（阶段 04 扩展）
+
+候选稿仍是一份标准工程 JSON，只在 `aspects[画幅].design` 追加自动设计元数据；项目 `project.json` 追加 `designRuns[]` 保存每轮输入与筛选记录（服务端校验并从 `listVariants` 返回摘要）：
+
+```json
+{
+  "stage": "04",
+  "runId": "dsg_...",
+  "inputVersion": "8 位十六进制输入指纹（忽略 seed）",
+  "seed": 4101,
+  "layoutKey": "mistScene | topBanner | landscapeWindow | infoPartition | darkHeadline | landscapeInfo | titlePaper",
+  "familyLabel": "雾面大景",
+  "description": "版式一句话",
+  "tradeoff": "取舍说明",
+  "axes": { "titleRegion": "bottom | top | left | center", "imageFraming": "fullBleed | band | window | sideWindow | none", "hierarchy": "imageLed | typeLed | infoLed" },
+  "checks": [{ "id": "textBounds", "label": "文字未越界", "ok": true, "detail": "…" }],
+  "zones": { "title": { "x": 0, "y": 0, "w": 0, "h": 0 }, "image": {}, "info": {}, "date": null },
+  "sourceImages": [{ "assetId": "myriadAurora", "version": 1, "width": 1920, "height": 1080 }],
+  "input": {
+    "title": "极北雪岛", "subtitle": "…", "kicker": "…", "issue": "VOL.09", "date": "",
+    "accent": "#7fe7d9", "seed": 4101, "width": 1200, "height": 1600, "hasSubject": true,
+    "images": [{ "assetId": "myriadAurora", "version": 1, "width": 1920, "height": 1080 }],
+    "protectRegions": [{ "id": "wing", "label": "伞翼", "x": 512, "y": 86, "w": 588, "h": 205 }]
+  }
+}
+```
+
+`aspect.design.stage === '04'` 的候选稿自带完整背景图层（图像/底色/蒙版），图层渲染路径不会再叠加旧版三槽背景与程序化特效；`project.designRuns[]` 每轮记录 `accepted[]`（含 `variantId`、三元组、检查项）、`rejected[]`（版式与原因）、`adjustable[]` 与输入摘要。主体保护区坐标为原图像素，图片取景按封面 `cover` 公式映射；`shared/autodesign-kit.mjs` 导出 `visibleSourceRect` / `sourceToCanvas` / `chooseImageStyle` 供前后端共用。
+
 ## 目录结构
 
 ```text
@@ -144,8 +186,8 @@ cover-studio/
 ├── index.html          # 工作台界面与样式（含作品集侧栏）
 ├── server.mjs          # 零依赖本地服务：静态托管 + 作品集 API（默认 127.0.0.1:4177）
 ├── server/store.mjs    # 作品集仓储：项目 / 稿件 / 素材版本 / 修订快照
-├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）、typography.mjs（字体目录、排印与字效规范化）
-├── scripts/            # 阶段 01/02/03 自动验收、浏览器实测与样例作品集生成
+├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）、typography.mjs（字体目录、排印与字效规范化）、autodesign*.mjs（阶段 04 自动设计核心与版式）
+├── scripts/            # 阶段 01–04 自动验收、浏览器实测与样例作品集生成
 ├── package.json        # npm run dev / check / test:* / seed:*
 ├── AGENTS.md           # Agent 跨项目协作指引
 ├── src/
@@ -157,6 +199,7 @@ cover-studio/
 │   ├── layers-build.js # 旧稿转可编辑图层、文字节点贴合包围盒、溢出方案计算与应用
 │   ├── layer-renderer.js # 图层树渲染（文字/图片/形状/背景底幕），与旧版渲染路径并行
 │   ├── text-render.js  # 阶段 03 统一文字测量/绘制、竖排混排与六种字形轮廓字效
+│   ├── design-workbench.js # 阶段 04 自动设计工作台：输入表单、比较页、大图预览、进入精修、追加/横竖重排
 │   ├── engine.js       # 预设副本 → 工程 JSON、工程素材 → Canvas 资源、素材目录
 │   ├── presets.js      # 内置素材目录、AI Logo 目录与一键预设
 │   ├── renderer.js     # 主画布合成引擎（拼图、角标、排版、Logo 徽章、贴纸小人、图层模式入口）

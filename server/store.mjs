@@ -156,6 +156,88 @@ const sanitizeRelease = (release) => ({
   createdAt: release?.createdAt || nowIso(),
 });
 
+const DESIGN_ASPECTS = new Set(['3:4', '9:16', '16:9']);
+const safeNum = (value, min, max, fallback) => {
+  const n = Number(value);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+};
+const safeBox = (box) => {
+  if (!box || typeof box !== 'object') return null;
+  return {
+    x: safeNum(box.x, -1e5, 1e5, 0),
+    y: safeNum(box.y, -1e5, 1e5, 0),
+    w: safeNum(box.w, 0, 1e5, 0),
+    h: safeNum(box.h, 0, 1e5, 0),
+  };
+};
+const safeChecks = (list) =>
+  (Array.isArray(list) ? list : []).slice(0, 16).map((c) => ({
+    id: text(c?.id, 'check'),
+    label: text(c?.label),
+    ok: c?.ok === true,
+    detail: text(c?.detail).slice(0, 240),
+  }));
+const safeAxes = (axes = {}) => ({
+  titleRegion: text(axes?.titleRegion) || 'unknown',
+  imageFraming: text(axes?.imageFraming) || 'unknown',
+  hierarchy: text(axes?.hierarchy) || 'unknown',
+});
+
+/** 阶段 04：自动设计运行记录（版式输入、筛选与去重理由、对应稿件）。 */
+function sanitizeDesignRun(run) {
+  const src = run && typeof run === 'object' ? run : {};
+  const input = src.inputSummary && typeof src.inputSummary === 'object' ? src.inputSummary : {};
+  const inputImages = (Array.isArray(input.imageIds) ? input.imageIds : []).filter((id) => isSafeId(id)).slice(0, 4);
+  const regions = (Array.isArray(input.protectRegions) ? input.protectRegions : []).slice(0, 12).map((r, i) => ({
+    id: isSafeId(r?.id) ? r.id : `region_${i + 1}`,
+    label: text(r?.label),
+    x: safeNum(r?.x, 0, 8192, 0),
+    y: safeNum(r?.y, 0, 8192, 0),
+    w: safeNum(r?.w, 0, 8192, 0),
+    h: safeNum(r?.h, 0, 8192, 0),
+    assetId: isSafeId(r?.assetId) ? r.assetId : null,
+  }));
+  const accepted = (Array.isArray(src.accepted) ? src.accepted : []).slice(0, 12).map((c) => ({
+    layoutKey: text(c?.layoutKey),
+    familyLabel: text(c?.familyLabel),
+    axes: safeAxes(c?.axes),
+    description: text(c?.description),
+    tradeoff: text(c?.tradeoff).slice(0, 300),
+    variantId: isSafeId(c?.variantId) ? c.variantId : null,
+    titleSize: safeNum(c?.titleSize, 0, 2000, 0),
+    checks: safeChecks(c?.checks),
+  }));
+  const rejected = (Array.isArray(src.rejected) ? src.rejected : []).slice(0, 12).map((r) => ({
+    layoutKey: text(r?.layoutKey),
+    familyLabel: text(r?.familyLabel),
+    axes: safeAxes(r?.axes),
+    reasons: (Array.isArray(r?.reasons) ? r.reasons : []).slice(0, 8).map((t) => text(t).slice(0, 300)),
+    checks: safeChecks(r?.checks),
+  }));
+  return {
+    runId: isSafeId(src.runId) ? src.runId : newId('dsg'),
+    createdAt: src.createdAt || nowIso(),
+    inputVersion: text(src.inputVersion) || 'unknown',
+    seed: Math.round(safeNum(src.seed, 1, 1e9, 2026)),
+    aspectKey: DESIGN_ASPECTS.has(src.aspectKey) ? src.aspectKey : '3:4',
+    width: Math.round(safeNum(src.width, 64, 8192, 1200)),
+    height: Math.round(safeNum(src.height, 64, 8192, 1600)),
+    inputSummary: {
+      title: text(input.title),
+      subtitle: text(input.subtitle),
+      issue: text(input.issue),
+      date: text(input.date),
+      imageCount: inputImages.length,
+      imageIds: inputImages,
+      protectRegions: regions,
+    },
+    accepted,
+    rejected,
+    adjustable: (Array.isArray(src.adjustable) ? src.adjustable : []).slice(0, 12).map((t) => text(t).slice(0, 240)),
+  };
+}
+
 export class PortfolioStore {
   constructor(dataDir) {
     this.dataDir = path.resolve(dataDir);
@@ -182,6 +264,7 @@ export class PortfolioStore {
     if (!project) throw new StoreError(404, '项目不存在');
     project.projectId = projectId;
     project.releases = Array.isArray(project.releases) ? project.releases : [];
+    project.designRuns = Array.isArray(project.designRuns) ? project.designRuns : [];
     return project;
   }
 
@@ -220,6 +303,7 @@ export class PortfolioStore {
       brand: sanitizeBrand(brand),
       personal: sanitizePersonal(personal),
       releases: [],
+      designRuns: [],
       createdAt: now,
       updatedAt: now,
     };
@@ -235,6 +319,15 @@ export class PortfolioStore {
     project.updatedAt = nowIso();
     await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
     return { ...project, variants: await this.listVariants(projectId) };
+  }
+
+  async addDesignRun(projectId, run = {}) {
+    const project = await this.requireProject(projectId);
+    const record = sanitizeDesignRun(run);
+    project.designRuns = [...(project.designRuns || []), record].slice(-30);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { run: record, project: { ...project, variants: await this.listVariants(projectId) } };
   }
 
   async addRelease(projectId, release = {}) {
@@ -261,6 +354,7 @@ export class PortfolioStore {
       const engine = await readJson(path.join(dir, entry.name, 'draft.json')).catch(() => null);
       if (!engine) continue;
       const thumb = await this.findThumb(projectId, entry.name);
+      const design = engine.aspects?.[engine.activeAspect]?.design || null;
       variants.push({
         variantId: entry.name,
         name: engine.name || '未命名稿件',
@@ -274,6 +368,21 @@ export class PortfolioStore {
         updatedAt: engine.updatedAt || null,
         createdAt: engine.createdAt || null,
         thumbUrl: thumb ? `/media/${projectId}/variants/${entry.name}/${thumb.name}?t=${thumb.mtime}` : null,
+        design: design
+          ? {
+              runId: design.runId || null,
+              inputVersion: design.inputVersion || null,
+              seed: design.seed ?? null,
+              layoutKey: design.layoutKey || null,
+              familyLabel: design.familyLabel || null,
+              description: design.description || '',
+              tradeoff: design.tradeoff || '',
+              axes: design.axes || null,
+              titleSize: design.titleSize ?? null,
+              zones: design.zones || null,
+              checks: design.checks || [],
+            }
+          : null,
       });
     }
     variants.sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
@@ -302,7 +411,7 @@ export class PortfolioStore {
     return engine;
   }
 
-  async createVariant(projectId, { engine, name } = {}) {
+  async createVariant(projectId, { engine, name, thumbnail } = {}) {
     const project = await this.requireProject(projectId);
     const variantId = newId('var');
     const now = nowIso();
@@ -322,6 +431,14 @@ export class PortfolioStore {
     if (errors.length) throw new StoreError(422, errors.join('；'));
     const dir = this.variantDir(projectId, variantId);
     await fs.mkdir(path.join(dir, 'revisions'), { recursive: true });
+    if (thumbnail) {
+      try {
+        await this.writeThumbnail(projectId, variantId, thumbnail);
+      } catch (err) {
+        // 缩略图非法不应阻止候选稿落盘；后续保存会补写缩略图
+        if (!(err instanceof StoreError) || err.status >= 500) throw err;
+      }
+    }
     await writeJsonAtomic(path.join(dir, 'revisions', 'r0001.json'), normalized);
     await writeJsonAtomic(path.join(dir, 'draft.json'), normalized);
     await this.touchProject(project);

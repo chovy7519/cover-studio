@@ -106,6 +106,108 @@ function normalizeSlot(raw, index) {
   };
 }
 
+const DESIGN_AXIS_KEYS = new Set(['titleRegion', 'imageFraming', 'hierarchy']);
+const DESIGN_IMAGE_REGION_IDS = /^[a-zA-Z][a-zA-Z0-9_]{2,63}$/;
+
+/** 阶段 04：自动设计元数据规范化（版式、输入版本与种子、筛选记录）。 */
+export function normalizeDesign(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const inputRaw = raw.input && typeof raw.input === 'object' ? raw.input : {};
+  const images = [];
+  for (const item of Array.isArray(inputRaw.images) ? inputRaw.images.slice(0, 4) : []) {
+    if (!item || !isSafeId(item.assetId)) continue;
+    images.push({
+      assetId: item.assetId,
+      version: Math.round(clampNumber(item.version, 1, 1e6, 1)),
+      builtinId: item.builtinId === item.assetId ? item.builtinId : null,
+      width: Math.round(clampNumber(item.width, 0, MAX_IMAGE_SIDE, 0)),
+      height: Math.round(clampNumber(item.height, 0, MAX_IMAGE_SIDE, 0)),
+      label: asText(item.label),
+    });
+  }
+  const regions = [];
+  for (const item of Array.isArray(inputRaw.protectRegions) ? inputRaw.protectRegions.slice(0, 12) : []) {
+    if (!item || typeof item !== 'object') continue;
+    regions.push({
+      id: DESIGN_IMAGE_REGION_IDS.test(String(item.id || '')) ? String(item.id) : `region_${regions.length + 1}`,
+      label: asText(item.label),
+      x: clampNumber(item.x, 0, MAX_IMAGE_SIDE, 0),
+      y: clampNumber(item.y, 0, MAX_IMAGE_SIDE, 0),
+      w: clampNumber(item.w, 0, MAX_IMAGE_SIDE, 0),
+      h: clampNumber(item.h, 0, MAX_IMAGE_SIDE, 0),
+      assetId: isSafeId(item.assetId) ? item.assetId : null,
+    });
+  }
+  const input = {
+    title: asText(inputRaw.title),
+    subtitle: asText(inputRaw.subtitle),
+    kicker: asText(inputRaw.kicker),
+    issue: asText(inputRaw.issue),
+    date: asText(inputRaw.date),
+    brandName: asText(inputRaw.brandName),
+    brandKicker: asText(inputRaw.brandKicker),
+    scanTag: asText(inputRaw.scanTag),
+    accent: /^#[0-9a-fA-F]{6}$/.test(inputRaw.accent || '') ? inputRaw.accent : '#d8ff2b',
+    seed: Math.round(clampNumber(inputRaw.seed, 1, 999999, 2026)),
+    width: Math.round(clampNumber(inputRaw.width, 64, MAX_IMAGE_SIDE, 1200)),
+    height: Math.round(clampNumber(inputRaw.height, 64, MAX_IMAGE_SIDE, 1600)),
+    aspectKey: ASPECT_KEYS.includes(inputRaw.aspectKey) ? inputRaw.aspectKey : null,
+    hasSubject: inputRaw.hasSubject !== false,
+    images,
+    protectRegions: regions,
+  };
+  const checks = [];
+  for (const item of Array.isArray(raw.checks) ? raw.checks.slice(0, 16) : []) {
+    if (!item || typeof item !== 'object') continue;
+    checks.push({ id: asText(item.id) || 'check', label: asText(item.label), ok: item.ok === true, detail: asText(item.detail) });
+  }
+  const axes = {};
+  for (const key of DESIGN_AXIS_KEYS) axes[key] = asText(raw.axes?.[key]) || 'unknown';
+  const boxOf = (value) => {
+    if (!value || typeof value !== 'object') return null;
+    return {
+      x: Math.round(clampNumber(value.x, -1e5, 1e5, 0) * 100) / 100,
+      y: Math.round(clampNumber(value.y, -1e5, 1e5, 0) * 100) / 100,
+      w: Math.round(clampNumber(value.w, 0, 1e5, 0) * 100) / 100,
+      h: Math.round(clampNumber(value.h, 0, 1e5, 0) * 100) / 100,
+    };
+  };
+  const zonesSrc = raw.zones && typeof raw.zones === 'object' ? raw.zones : {};
+  const sourceImages = [];
+  for (const item of Array.isArray(raw.sourceImages) ? raw.sourceImages.slice(0, 4) : []) {
+    if (!item || !isSafeId(item.assetId)) continue;
+    sourceImages.push({
+      assetId: item.assetId,
+      version: Math.round(clampNumber(item.version, 1, 1e6, 1)),
+      width: Math.round(clampNumber(item.width, 0, MAX_IMAGE_SIDE, 0)),
+      height: Math.round(clampNumber(item.height, 0, MAX_IMAGE_SIDE, 0)),
+    });
+  }
+  return {
+    stage: '04',
+    runId: isSafeId(raw.runId) ? raw.runId : null,
+    inputVersion: asText(raw.inputVersion) || 'unknown',
+    seed: Math.round(clampNumber(raw.seed, 1, 1e9, 2026)),
+    layoutKey: /^[a-zA-Z][a-zA-Z0-9_]{2,40}$/.test(String(raw.layoutKey || '')) ? String(raw.layoutKey) : null,
+    familyLabel: asText(raw.familyLabel),
+    description: asText(raw.description),
+    tradeoff: asText(raw.tradeoff),
+    axes,
+    checks,
+    zones: {
+      title: boxOf(zonesSrc.title),
+      image: boxOf(zonesSrc.image),
+      info: boxOf(zonesSrc.info),
+      date: boxOf(zonesSrc.date),
+    },
+    titleSize: clampNumber(raw.titleSize, 0, 2000, 0),
+    titleBox: boxOf(raw.titleBox),
+    dateNodeId: isSafeId(raw.dateNodeId) ? raw.dateNodeId : null,
+    sourceImages,
+    input,
+  };
+}
+
 function normalizeAspect(raw) {
   if (!raw || typeof raw !== 'object') return null;
   const width = Math.round(clampNumber(raw.width, 64, MAX_IMAGE_SIDE, 0));
@@ -123,7 +225,8 @@ function normalizeAspect(raw) {
     : [];
   const layers = normalizeLayers(raw.layers);
   const renderMode = raw.renderMode === 'legacy' ? 'legacy' : layers.length ? 'layers' : 'legacy';
-  return {
+  const design = normalizeDesign(raw.design);
+  const aspect = {
     width,
     height,
     layout: asText(raw.layout) || 'triptych',
@@ -138,6 +241,8 @@ function normalizeAspect(raw) {
     renderMode,
     fx: raw.fx && typeof raw.fx === 'object' ? JSON.parse(JSON.stringify(raw.fx)) : {},
   };
+  if (design) aspect.design = design;
+  return aspect;
 }
 
 function normalizeAsset(raw) {
@@ -321,6 +426,10 @@ export function engineFromFlatState(flat, options = {}) {
   };
   aspect.layers = Array.isArray(flat.layers) ? normalizeLayers(flat.layers) : [];
   aspect.renderMode = flat.renderMode === 'legacy' ? 'legacy' : aspect.layers.length ? 'layers' : 'legacy';
+  if (flat.design && typeof flat.design === 'object') {
+    const design = normalizeDesign(flat.design);
+    if (design) aspect.design = design;
+  }
   for (const field of TEXT_FIELDS) aspect.text[field] = asText(flat[field]);
 
   const aspects = previous?.aspects ? JSON.parse(JSON.stringify(previous.aspects)) : {};
@@ -430,6 +539,7 @@ export function flatFromEngine(engine, aspectKey, options = {}) {
   flat.fx = JSON.parse(JSON.stringify(aspect.fx || flat.fx || {}));
   flat.layers = JSON.parse(JSON.stringify(aspect.layers || []));
   flat.renderMode = aspect.renderMode || (flat.layers.length ? 'layers' : 'legacy');
+  if (aspect.design) flat.design = JSON.parse(JSON.stringify(aspect.design));
   flat.seed = engine.seed;
   flat.presetKey = engine.presetKey;
   flat.projectId = engine.projectId;

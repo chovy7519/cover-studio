@@ -1,6 +1,6 @@
 {
   "stage": "03 专业排印与标题特效",
-  "ranAt": "2026-12-15T15:19:03.614Z",
+  "ranAt": "2026-12-15T15:43:22.369Z",
   "browser": "Chrome headless",
   "viewport": "1720x1120",
   "fontEnv": "Noto Sans/Serif/Mono CJK SC",
@@ -437,11 +437,11 @@
     }
   ],
   "evidence": {
-    "projectId": "prj_mxouit9kab55ca91",
+    "projectId": "prj_mxove2qx25b7f4b1",
     "variants": {
-      "A": "var_mxouit9t278ec95d",
-      "B": "var_mxouita0f2b8fb77",
-      "C": "var_mxouita4e217c76f"
+      "A": "var_mxove2r6fa13ada1",
+      "B": "var_mxove2rcac6f9567",
+      "C": "var_mxove2rh60219527"
     },
     "fx": {
       "gradient": {

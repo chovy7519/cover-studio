@@ -476,6 +476,61 @@ export async function switchAspect(width, height) {
   markDirty();
 }
 
+/** 阶段 04：自动设计只为项目追加候选稿，不改写当前正在编辑的稿件（除非用户进入精修）。 */
+export async function ensureDesignProject({ name, brand, personal } = {}) {
+  if (draft.projectId) {
+    return { projectId: draft.projectId, created: false };
+  }
+  const project = (
+    await api('/api/projects', {
+      method: 'POST',
+      body: { name: name || '自动设计项目', brand: brand || {}, personal: personal || {} },
+    })
+  ).project;
+  await api(`/api/projects/${project.projectId}/releases`, {
+    method: 'POST',
+    body: { name: '自动设计起稿', presetKey: '' },
+  });
+  await refreshPortfolio();
+  return { projectId: project.projectId, created: true, project };
+}
+
+export async function createProjectForDesign({ name, brand, personal } = {}) {
+  const project = (
+    await api('/api/projects', {
+      method: 'POST',
+      body: { name: name || '自动设计项目', brand: brand || {}, personal: personal || {} },
+    })
+  ).project;
+  await api(`/api/projects/${project.projectId}/releases`, {
+    method: 'POST',
+    body: { name: '自动设计起稿', presetKey: '' },
+  });
+  await refreshPortfolio();
+  return { projectId: project.projectId, created: true, project };
+}
+
+export async function fetchProject(projectId) {
+  const res = await api(`/api/projects/${projectId}`);
+  return res?.project || res;
+}
+
+export async function createDesignVariant({ projectId, engine, name, thumbnail }) {
+  const res = await api(`/api/projects/${projectId}/variants`, {
+    method: 'POST',
+    body: { engine, name, thumbnail },
+  });
+  return res.engine;
+}
+
+export async function recordDesignRun(projectId, run) {
+  const res = await api(`/api/projects/${projectId}/design-runs`, {
+    method: 'POST',
+    body: run,
+  });
+  return res.run;
+}
+
 export async function uploadAsset(file, { kind = 'upload', assetId } = {}) {
   if (!draft.engine) {
     const created = await ensureDraft();

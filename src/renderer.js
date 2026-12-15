@@ -47,9 +47,9 @@ function drawCoverImage(ctx, img, x, y, w, h, zoom = 1.0, offsetY = 0.55) {
  * Render multi-panel full-bleed base artwork (triptych / fullHero / heroSlices / diagonal).
  */
 function renderBaseArtwork(ctx, W, H, state, imageMap) {
-  const s0 = state.slots[0];
-  const s1 = state.slots[1];
-  const s2 = state.slots[2];
+  const s0 = state.slots[0] || {};
+  const s1 = state.slots[1] || {};
+  const s2 = state.slots[2] || {};
   const img0 = imageMap[s0.imageId];
   const img1 = imageMap[s1.imageId];
   const img2 = imageMap[s2.imageId];
@@ -831,7 +831,9 @@ function renderLayerBackground(ctx, W, H, state, resources) {
 }
 
 function renderLayeredPoster(ctx, W, H, state, resources) {
-  renderLayerBackground(ctx, W, H, state, resources);
+  // 阶段 04 自动设计候选稿自带完整背景图层（图像 / 底色 / 蒙版），不再叠加旧版三槽背景与程序化特效
+  const ownBackground = state.design?.stage === '04';
+  if (!ownBackground) renderLayerBackground(ctx, W, H, state, resources);
   renderLayerTree(ctx, W, H, state.layers, state, resources);
   renderLayerOverlays(ctx, W, H, state, resources);
   if (state.showSafeZone) drawSafeZoneOverlay(ctx, W, H);

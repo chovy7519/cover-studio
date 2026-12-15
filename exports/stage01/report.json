@@ -1,6 +1,6 @@
 {
   "stage": "01 工作台与工程管理",
-  "ranAt": "2026-12-15T15:20:16.309Z",
+  "ranAt": "2026-12-15T15:44:29.427Z",
   "environment": {
     "node": "v22.23.4",
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
@@ -207,6 +207,8 @@
     "projects": [
       "极北雪岛 · 自由编辑",
       "标题样张 · 极北雪岛",
+      "自动设计 · 保龄横版",
+      "自动设计 · 极北雪岛",
       "爪爪网球",
       "极北雪岛"
     ],
@@ -224,7 +226,7 @@
       "B": "var_mxosf2n7c6333d2d",
       "pawV": "var_mxosf2nf3ee955f7"
     },
-    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797348002410.8396",
+    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797349446478.5322",
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
   }
 }

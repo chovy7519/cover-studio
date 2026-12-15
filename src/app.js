@@ -3,9 +3,22 @@ import { renderPoster } from './renderer.js';
 import { aspectKeyFor, assetRuntimeKey } from '../shared/engine-format.mjs';
 import { worldBounds, applyPlateOverflowFlags } from '../shared/layers.mjs';
 import { layoutText, refreshTextMeasures } from './text-render.js';
-import { builtinCatalog, getAsset, uploadedCatalog, presetDefaults, presetLabel, registerBuiltinAssets } from './engine.js';
+import {
+  assetRegistry,
+  buildEngine,
+  builtinCatalog,
+  flatForEngine,
+  getAsset,
+  loadEngineAssets,
+  presetDefaults,
+  presetLabel,
+  registerBuiltinAssets,
+  thumbnailDataUrl,
+  uploadedCatalog,
+} from './engine.js';
 import { editorApi, initEditor } from './editor.js';
 import { initSelectionPanel } from './editor-panel.js';
+import { initDesignWorkbench } from './design-workbench.js';
 import { ensureLayersForFlat, legacyFlatToLayers } from './layers-build.js';
 import {
   boot,
@@ -47,6 +60,7 @@ const resources = {
 
 let panel = null;
 let selectionPanel = null;
+let designWorkbench = null;
 let suppressDirty = true;
 let editorReady = false;
 let viewZoom = 1;
@@ -647,6 +661,11 @@ window.coverStudio = {
   openVariant(projectId, variantId) {
     return openVariant(projectId, variantId);
   },
+  autoDesign: {
+    open: () => (designWorkbench ? designWorkbench.open() : null),
+    close: () => (designWorkbench ? designWorkbench.close() : null),
+    api: () => designWorkbench,
+  },
   save() {
     return saveNow();
   },
@@ -772,6 +791,67 @@ function convertCurrentToLayers() {
   return true;
 }
 
+/* ── 阶段 04：自动设计所需的浏览器环境适配 ───────────── */
+
+function createDesignMeasure(seed) {
+  return (text, style) => {
+    const layout = layoutText(measureCtx(), { text, style }, { globalSeed: seed });
+    return { width: layout.width, height: layout.height };
+  };
+}
+
+function designImageCatalog() {
+  const builtins = BUILTIN_IMAGES.map((item) => {
+    const img = resources.images[item.id];
+    return {
+      assetId: item.id,
+      version: 1,
+      builtinId: item.id,
+      width: img?.naturalWidth || 1600,
+      height: img?.naturalHeight || 900,
+      label: item.label,
+      group: '内置截图',
+      url: item.url,
+    };
+  });
+  const draftInfo = getActiveDraft();
+  const uploads = [];
+  if (draftInfo.projectId) {
+    for (const asset of assetRegistry().values()) {
+      if (asset.kind === 'builtin') continue;
+      uploads.push({
+        assetId: asset.assetId,
+        version: asset.version,
+        builtinId: null,
+        width: asset.width || resources.images[assetRuntimeKey(asset.assetId, asset.version)]?.naturalWidth || 0,
+        height: asset.height || resources.images[assetRuntimeKey(asset.assetId, asset.version)]?.naturalHeight || 0,
+        label: asset.filename || `本稿上传 · ${asset.assetId}`,
+        group: '本稿上传',
+        url: `/media/${draftInfo.projectId}/${asset.path}?v=${asset.version}`,
+      });
+    }
+  }
+  return [...builtins, ...uploads.filter((u) => u.width > 0 && u.height > 0)];
+}
+
+async function renderEngineCanvas(engine) {
+  const tempResources = {
+    images: { ...resources.images },
+    avatar: resources.avatar,
+    logos: { ...resources.logos },
+  };
+  await loadEngineAssets(engine, {
+    resources: tempResources,
+    loadImage,
+    defaultAvatar: resources.avatar,
+  });
+  const flat = flatForEngine(engine, engine.activeAspect);
+  flat.showSafeZone = false;
+  const canvasEl = document.createElement('canvas');
+  renderPoster(canvasEl, flat, tempResources, { mode: flat.renderMode === 'layers' ? 'layers' : undefined });
+  return canvasEl;
+}
+
 async function loadAssetImage(asset) {
   if (!asset) return null;
   const url = asset.url || `/media/${getActiveDraft().projectId}/${asset.path}?v=${asset.version}`;
@@ -861,6 +941,19 @@ function attachEditor() {
     showNotice,
     refreshPortfolio,
   });
+  designWorkbench = initDesignWorkbench({
+    getFlat: () => state,
+    createMeasure: createDesignMeasure,
+    prepareLayers: (layers, seed) => annotateLayers(layers, seed),
+    buildEngine: (flat, options) => buildEngine(flat, options),
+    renderEngineCanvas,
+    thumbnailDataUrl: (sourceCanvas, width) => thumbnailDataUrl(sourceCanvas, width),
+    presetDefaults,
+    getImageCatalog: designImageCatalog,
+    showNotice,
+  });
+  window.coverStudio.design = designWorkbench;
+  document.getElementById('autoDesignBtn').onclick = () => designWorkbench.open();
   appRoot.classList.add('pf-open');
 
   const params = new URLSearchParams(location.search);

@@ -7,16 +7,19 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check server/store.mjs && node --check shared/engine-format.mjs && node --check shared/layers.mjs && node --check shared/typography.mjs && node --check src/app.js && node --check src/presets.js && node --check src/renderer.js && node --check src/fx.js && node --check src/noise.js && node --check src/engine.js && node --check src/persistence.js && node --check src/portfolio.js && node --check src/editor.js && node --check src/editor-panel.js && node --check src/layer-renderer.js && node --check src/layers-build.js && node --check src/text-render.js && node --check scripts/check-stage01.mjs && node --check scripts/browser-check-stage01.mjs && node --check scripts/check-stage02.mjs && node --check scripts/browser-check-stage02.mjs && node --check scripts/seed-stage02.mjs && node --check scripts/check-stage03.mjs && node --check scripts/browser-check-stage03.mjs && node --check scripts/seed-stage03.mjs && node scripts/check-stage01.mjs && node scripts/check-stage02.mjs && node scripts/check-stage03.mjs",
+    "check": "node --check server.mjs && node --check server/store.mjs && node --check shared/engine-format.mjs && node --check shared/layers.mjs && node --check shared/typography.mjs && node --check shared/autodesign-kit.mjs && node --check shared/autodesign-layouts.mjs && node --check shared/autodesign.mjs && node --check src/app.js && node --check src/presets.js && node --check src/renderer.js && node --check src/fx.js && node --check src/noise.js && node --check src/engine.js && node --check src/persistence.js && node --check src/portfolio.js && node --check src/editor.js && node --check src/editor-panel.js && node --check src/layer-renderer.js && node --check src/layers-build.js && node --check src/text-render.js && node --check src/design-workbench.js && node --check scripts/check-stage01.mjs && node --check scripts/browser-check-stage01.mjs && node --check scripts/check-stage02.mjs && node --check scripts/browser-check-stage02.mjs && node --check scripts/seed-stage02.mjs && node --check scripts/check-stage03.mjs && node --check scripts/browser-check-stage03.mjs && node --check scripts/seed-stage03.mjs && node --check scripts/check-stage04.mjs && node --check scripts/browser-check-stage04.mjs && node --check scripts/seed-stage04.mjs && node scripts/check-stage01.mjs && node scripts/check-stage02.mjs && node scripts/check-stage03.mjs && node scripts/check-stage04.mjs",
     "test:stage01": "node scripts/check-stage01.mjs",
     "test:stage02": "node scripts/check-stage02.mjs",
     "test:stage03": "node scripts/check-stage03.mjs",
+    "test:stage04": "node scripts/check-stage04.mjs",
     "test:browser": "node scripts/browser-check-stage01.mjs",
     "test:browser:stage02": "node scripts/browser-check-stage02.mjs",
     "test:browser:stage03": "node scripts/browser-check-stage03.mjs",
+    "test:browser:stage04": "node scripts/browser-check-stage04.mjs",
     "seed:stage01": "node scripts/seed-stage01.mjs",
     "seed:stage02": "node scripts/seed-stage02.mjs",
-    "seed:stage03": "node scripts/seed-stage03.mjs"
+    "seed:stage03": "node scripts/seed-stage03.mjs",
+    "seed:stage04": "node scripts/seed-stage04.mjs"
   },
   "engines": {
     "node": ">=18"
