@@ -1,9 +1,229 @@
 {
   "stage": "03 专业排印与标题特效",
-  "ranAt": "2026-12-15T17:29:19.024Z",
-  "browser": "Chrome headless",
-  "viewport": "1720x1120",
-  "fontEnv": "Noto Sans/Serif/Mono CJK SC",
+  "ranAt": "2026-12-15T18:10:43.747Z",
+  "environment": {
+    "node": "v22.23.4",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "chromePath": "/opt/google/chrome/chrome",
+    "viewport": "1720×1120（Emulation 覆盖 1720×1120）",
+    "fontEnv": "Noto Sans/Serif/Mono CJK SC；锐字真言体缺失用于验证回退",
+    "dataDir": "临时副本（/tmp/cover-studio-stage03-copy），仓库 portfolio/ 保持基线",
+    "seeds": {
+      "engineSeed": 2026,
+      "posterFxSeed": 31009,
+      "note": "字效种子：显式 fxSeed=31009 优先，其余文字节点由 engine.seed + nodeId 稳定推导",
+      "textSeeds": [
+        {
+          "nodeId": "txt_header",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_header_right",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_title",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_eyebrow",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_issue",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_a",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_compact",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_b",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_seal_vertical",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_c",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_poster_eye",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_poster",
+          "fxSeed": 31009
+        },
+        {
+          "nodeId": "txt_footer",
+          "fxSeed": null
+        }
+      ]
+    },
+    "dependencies": "零第三方依赖，仅 Node 内置模块"
+  },
+  "summary": {
+    "total": 93,
+    "passed": 93,
+    "failed": 0
+  },
+  "notCovered": [
+    {
+      "item": "真实商用字体文件（锐字真言体等）内的字形渲染",
+      "status": "not-tested",
+      "reason": "仓库不含商用字体，缺字体回退路径已测"
+    },
+    {
+      "item": "Firefox / Safari 字体回退与 Canvas 字距差异",
+      "status": "not-tested",
+      "reason": "仅无头 Chrome 实测"
+    },
+    {
+      "item": "RTL / 阿拉伯文等双向排版",
+      "status": "not-tested",
+      "reason": "当前范围为中英混排与横竖排"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "保存前-A稿.png",
+      "kind": "image/png",
+      "bytes": 453987,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "标题样张-工程.json",
+      "kind": "application/json",
+      "bytes": 46015
+    },
+    {
+      "file": "标题样张-缩略图.png",
+      "kind": "image/png",
+      "bytes": 84251,
+      "width": 360,
+      "height": 480
+    },
+    {
+      "file": "标题样张.png",
+      "kind": "image/png",
+      "bytes": 449340,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "重开-A稿.png",
+      "kind": "image/png",
+      "bytes": 453987,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "重开前-A稿.png",
+      "kind": "image/png",
+      "bytes": 453987,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-独立描边.png",
+      "kind": "image/png",
+      "bytes": 393648,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-渐变.png",
+      "kind": "image/png",
+      "bytes": 406933,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-局部镂空.png",
+      "kind": "image/png",
+      "bytes": 382793,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-破墨.png",
+      "kind": "image/png",
+      "bytes": 381406,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-全部关闭.png",
+      "kind": "image/png",
+      "bytes": 376375,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-扫描纹.png",
+      "kind": "image/png",
+      "bytes": 384621,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "字效-网点.png",
+      "kind": "image/png",
+      "bytes": 428234,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "app-stage03-A.png",
+      "kind": "image/png",
+      "bytes": 484541,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-stage03-B-missing.png",
+      "kind": "image/png",
+      "bytes": 393820,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-stage03-C-locked.png",
+      "kind": "image/png",
+      "bytes": 329288,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-stage03-C-overflow.png",
+      "kind": "image/png",
+      "bytes": 336795,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-stage03-specimen.png",
+      "kind": "image/png",
+      "bytes": 486906,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-stage03-sync-preview.png",
+      "kind": "image/png",
+      "bytes": 420266,
+      "width": 1720,
+      "height": 1120
+    }
+  ],
   "results": [
     {
       "name": "作品集中存在阶段 03 标题样张样例项目",
@@ -92,6 +312,16 @@
     },
     {
       "name": "调整字距 8→10：文字与关联底板同步放大",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字重 800→300 写入图层并实际改变排版与画面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "字重恢复 800 后画面与改动前逐像素一致",
       "ok": true,
       "detail": ""
     },
@@ -341,12 +571,22 @@
       "detail": ""
     },
     {
-      "name": "溢出时给出换行 / 缩字 / 加宽底板三种方案",
+      "name": "溢出时给出换行 / 缩字 / 加宽底板三种方案（锁定底板也允许显式加宽）",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "三种方案的预览/应用按钮按锁定状态启用或禁用",
+      "name": "三种方案的预览/应用按钮均可用（加宽底板为显式确认）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "「加宽底板」实际生效：底板按文字放大、文字收进底板且底板仍保持锁定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "撤销加宽后回到锁定短底板与溢出提示（后续用例基线不变）",
       "ok": true,
       "detail": ""
     },
@@ -452,11 +692,17 @@
     }
   ],
   "evidence": {
-    "projectId": "prj_mxoz6bnha9a3e00d",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "projectId": "prj_mxp0njbh43a0b115",
     "variants": {
-      "A": "var_mxoz6bnxa77b8273",
-      "B": "var_mxoz6bo4ef50a791",
-      "C": "var_mxoz6bo8e57bb60d"
+      "A": "var_mxp0njbq110a9698",
+      "B": "var_mxp0njbwdcd85ca9",
+      "C": "var_mxp0njc0317ee4ca"
+    },
+    "weight": {
+      "base": 800,
+      "tried": 300,
+      "restored": 800
     },
     "fx": {
       "gradient": {
@@ -492,6 +738,23 @@
       "fillL": 97,
       "strokeL": 6
     },
+    "widen": {
+      "before": {
+        "x": 190,
+        "y": 640,
+        "w": 420,
+        "h": 230,
+        "rotate": 0
+      },
+      "after": {
+        "x": 200,
+        "y": 643.6,
+        "w": 634,
+        "h": 222.8,
+        "rotate": 0
+      },
+      "overflowAfter": false
+    },
     "lockedOverflow": {
       "sizeBefore": 72,
       "sizeAfter": 40,
@@ -503,6 +766,65 @@
         "rotate": 0
       }
     },
+    "seeds": {
+      "engineSeed": 2026,
+      "posterFxSeed": 31009,
+      "note": "字效种子：显式 fxSeed=31009 优先，其余文字节点由 engine.seed + nodeId 稳定推导",
+      "textSeeds": [
+        {
+          "nodeId": "txt_header",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_header_right",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_title",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_eyebrow",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_issue",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_a",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_compact",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_b",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_seal_vertical",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_cap_c",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_poster_eye",
+          "fxSeed": null
+        },
+        {
+          "nodeId": "txt_poster",
+          "fxSeed": 31009
+        },
+        {
+          "nodeId": "txt_footer",
+          "fxSeed": null
+        }
+      ]
+    },
     "aRevision": 4,
     "deliverables": {
       "png": "exports/stage03/标题样张.png",
@@ -512,5 +834,6 @@
       "height": 1600,
       "pngBytes": 449340
     }
-  }
+  },
+  "status": "自动化项全部通过；含 3 项未测（见 notCovered）"
 }

@@ -20,9 +20,14 @@ import {
 } from '../shared/handoff.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_DIR = path.join(ROOT, 'portfolio');
+// 可用 COVER_STUDIO_DATA_DIR 指定作品集目录（测试在副本上重建样例，避免污染仓库里的 portfolio/）
+const DATA_DIR = process.env.COVER_STUDIO_DATA_DIR ? path.resolve(process.env.COVER_STUDIO_DATA_DIR) : path.join(ROOT, 'portfolio');
 const PROJECT_NAME = '协作交接 · 极北雪岛';
-const SAMPLES_DIR = path.join(ROOT, 'samples', 'stage05', 'returns');
+// 回稿样本跟着数据目录走：仓库基线写 samples/（与提交的样例工程 ID 一致），
+// 测试副本写到副本内，避免副本随机 ID 覆盖仓库里的固定样本
+const SAMPLES_DIR = path.resolve(DATA_DIR) === path.join(ROOT, 'portfolio')
+  ? path.join(ROOT, 'samples', 'stage05', 'returns')
+  : path.join(path.resolve(DATA_DIR), 'samples', 'stage05', 'returns');
 const W = 1200;
 const H = 1600;
 

@@ -140,6 +140,11 @@ function dataUrlToBuffer(url) {
   return Buffer.from(url.split(',')[1], 'base64');
 }
 
+function pngSize(buffer) {
+  if (buffer.slice(1, 4).toString() !== 'PNG') return null;
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
 async function api(pathname, options = {}) {
   const res = await fetch(`${BASE}${pathname}`, options);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -174,10 +179,15 @@ async function main() {
   }
   await fs.rm(OUT, { recursive: true, force: true });
   await fs.mkdir(OUT, { recursive: true });
-  // 每次实测前重建阶段 02 三稿样例，保证从「A/B/C 原文、C 锁定」的干净基线开始
-  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage02.mjs')], { cwd: ROOT, stdio: 'ignore' });
+  // 每次实测前在临时副本里重建阶段 02 三稿样例，保证从「A/B/C 原文、C 锁定」的干净基线开始，
+  // 且不改动仓库内 portfolio/ 的样例修订号
   await fs.rm(COPY_DIR, { recursive: true, force: true });
   await fs.cp(path.join(ROOT, 'portfolio'), COPY_DIR, { recursive: true });
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage02.mjs')], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, COVER_STUDIO_DATA_DIR: COPY_DIR },
+  });
 
   let server = await startServer(COPY_DIR);
   const profile = '/tmp/cover-studio-stage02-profile';
@@ -204,6 +214,7 @@ async function main() {
     await cdp.send('Page.enable');
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1720, height: 1120, deviceScaleFactor: 1, mobile: false });
 
+    evidence.userAgent = await cdp.evaluate('navigator.userAgent').catch(() => '');
     const portfolio = await api('/api/portfolio');
     const project = portfolio.projects.find((p) => p.name.includes('自由编辑'));
     assert('作品集中存在阶段 02 三稿样例项目', !!project, JSON.stringify(portfolio.projects.map((p) => p.name)));
@@ -311,6 +322,59 @@ async function main() {
     await fs.writeFile(path.join(OUT, '拆组后.png'), dataUrlToBuffer(splitDiff.afterUrl));
     assert('拆组前后导出画面差异 < 0.2%（仅抗锯齿级别，无位移跳动）', splitDiff.diff / splitDiff.total < 0.002, `diff=${splitDiff.diff}/${splitDiff.total}（${((splitDiff.diff / splitDiff.total) * 100).toFixed(3)}%）`);
     evidence.splitPixelDiff = splitDiff.diff;
+
+    // ── 2.5 重组与可见性 ──────────────────────────────────
+    await cdp.evaluate(`coverStudio.editor.selectNodes(['node_title','node_series','node_subtitle'])`);
+    await sleep(160);
+    await cdp.evaluate('coverStudio.editor.groupSelection()');
+    await sleep(260);
+    const regrouped = await cdp.evaluate(`({ layers: coverStudio.getLayers(), sel: coverStudio.editor.getSelection(), bounds: { title: coverStudio.getNodeBounds('node_title'), series: coverStudio.getNodeBounds('node_series'), subtitle: coverStudio.getNodeBounds('node_subtitle') } })`);
+    const regroupGroup = regrouped.layers.find((n) => n.type === 'group');
+    const regroupChildren = ['node_title', 'node_series', 'node_subtitle'].map((id) => regrouped.layers.find((n) => n.nodeId === id));
+    assert(
+      '重组：三个标题合并进同一分组，子项画面坐标不变',
+      !!regroupGroup &&
+        regroupChildren.every((n) => n.parentId === regroupGroup.nodeId) &&
+        approx(regrouped.bounds.title.x, boundsAfter.node_title.x, 0.2) &&
+        approx(regrouped.bounds.title.y, boundsAfter.node_title.y, 0.2) &&
+        approx(regrouped.bounds.subtitle.y, boundsAfter.node_subtitle.y, 0.2),
+      JSON.stringify({ group: regroupGroup?.nodeId, bounds: regrouped.bounds })
+    );
+    evidence.regroup = { groupId: regroupGroup?.nodeId, children: regroupChildren.map((n) => n.nodeId), bounds: regrouped.bounds };
+
+    const visBaseUrl = await cdp.evaluate('coverStudio.exportDataUrl()');
+    const visBaseHash = sha(dataUrlToBuffer(visBaseUrl));
+    const titleBeforeHide = await cdp.evaluate(`coverStudio.getNode('node_title').transform`);
+    await cdp.evaluate(`coverStudio.editor.toggleVisible('node_subtitle')`);
+    await sleep(240);
+    const hidden = await cdp.evaluate(`({ node: coverStudio.getNode('node_subtitle'), url: coverStudio.exportDataUrl(), title: coverStudio.getNode('node_title') })`);
+    assert(
+      '隐藏副标题：该图层 visible=false、画面变化且其他标题不动',
+      hidden.node.visible === false && sha(dataUrlToBuffer(hidden.url)) !== visBaseHash && JSON.stringify(hidden.title.transform) === JSON.stringify(titleBeforeHide),
+      JSON.stringify({ visible: hidden.node.visible })
+    );
+    await fs.writeFile(path.join(OUT, '隐藏副标题.png'), dataUrlToBuffer(hidden.url));
+    await cdp.evaluate(`coverStudio.editor.toggleVisible('node_subtitle')`);
+    await sleep(240);
+    const shown = await cdp.evaluate(`({ node: coverStudio.getNode('node_subtitle'), url: coverStudio.exportDataUrl() })`);
+    assert(
+      '恢复显示后导图与隐藏前逐像素一致',
+      shown.node.visible === true && sha(dataUrlToBuffer(shown.url)) === visBaseHash,
+      JSON.stringify({ visible: shown.node.visible })
+    );
+    evidence.visibility = { hidden: hidden.node.visible, restored: shown.node.visible, hiddenDiffers: sha(dataUrlToBuffer(hidden.url)) !== visBaseHash };
+
+    // 重新拆回根层级，后续用例仍以「拆组后」为基线
+    await cdp.evaluate(`coverStudio.editor.selectNodes([${JSON.stringify(regroupGroup.nodeId)}])`);
+    await sleep(150);
+    await cdp.evaluate('coverStudio.editor.ungroupSelection()');
+    await sleep(240);
+    const backToRoot = await cdp.evaluate(`coverStudio.getLayers()`);
+    assert(
+      '取消重组后三个标题回到根层级（后续基线不变）',
+      ['node_title', 'node_series', 'node_subtitle'].every((id) => backToRoot.find((n) => n.nodeId === id)?.parentId === null),
+      JSON.stringify(backToRoot.filter((n) => ['node_title', 'node_series', 'node_subtitle'].includes(n.nodeId)).map((n) => `${n.nodeId}:${n.parentId}`))
+    );
 
     // ── 3. 拆组后只移动主标题 + 画布缩放查看一致性 ─────────
     await clickLayerRow('node_title');
@@ -651,8 +715,17 @@ async function main() {
     await fs.rm(COPY_DIR, { recursive: true, force: true });
   }
 
-  // 主 portfolio 上生成交付状态：A 稿改为「极北雪岛滑翔记」并保存，B/C 保持原文并刷新缩略图
-  server = await startServer(null);
+  // 交付状态也在副本里生成（A 稿改为「极北雪岛滑翔记」并保存，B/C 保持原文并刷新缩略图），
+  // 仓库内 portfolio/ 保持基线不被改写
+  const CURATE_DIR = '/tmp/cover-studio-stage02-curate';
+  await fs.rm(CURATE_DIR, { recursive: true, force: true });
+  await fs.cp(path.join(ROOT, 'portfolio'), CURATE_DIR, { recursive: true });
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage02.mjs')], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, COVER_STUDIO_DATA_DIR: CURATE_DIR },
+  });
+  server = await startServer(CURATE_DIR);
   const chrome2 = spawn(
     chromeBin,
     ['--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--force-device-scale-factor=1', '--window-size=1720,1120', `--remote-debugging-port=${CDP_PORT + 1}`, `--user-data-dir=${profile}-curate`, 'about:blank'],
@@ -700,18 +773,76 @@ async function main() {
     await cdp2.send('Page.captureScreenshot', { format: 'png' }).then(async (shot) => {
       await fs.writeFile(path.join(OUT, 'app-deliverable-A.png'), Buffer.from(shot.data, 'base64'));
     });
+
+    // 交付三稿可编辑工程：A 稿（改标题后）、B 稿（原文）、C 稿（锁定标题）
+    const deliverableEngines = [];
+    for (const [label, variant] of [['A稿', a], ['B稿', b], ['C稿', c]]) {
+      const src = path.join(CURATE_DIR, 'projects', project.projectId, 'variants', variant.variantId, 'draft.json');
+      const dest = path.join(OUT, `${label}-工程.json`);
+      await fs.copyFile(src, dest);
+      const engine = JSON.parse(await fs.readFile(dest, 'utf8'));
+      deliverableEngines.push({
+        file: `${label}-工程.json`,
+        variantId: engine.variantId,
+        revision: engine.revision,
+        name: engine.name,
+        aspect: engine.activeAspect,
+        layers: engine.aspects[engine.activeAspect].layers.length,
+      });
+    }
+    assert(
+      '交付 A/B/C 三份可编辑工程 JSON（含 revision、图层与画幅）',
+      deliverableEngines.length === 3 && deliverableEngines.every((e) => e.revision >= 1 && e.layers >= 3 && e.aspect === '3:4'),
+      JSON.stringify(deliverableEngines)
+    );
+    evidence.deliverableEngines = deliverableEngines;
   } finally {
     try {
       cdp2?.ws.close();
     } catch {}
     chrome2.kill('SIGTERM');
     await stopServer(server);
+    await fs.rm(CURATE_DIR, { recursive: true, force: true });
   }
 
   const failed = results.filter((r) => !r.ok);
+  const deliverables = [];
+  for (const entry of (await fs.readdir(OUT, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isFile() || entry.name === 'report.json') continue;
+    const buf = await fs.readFile(path.join(OUT, entry.name));
+    const size = entry.name.endsWith('.png') ? pngSize(buf) : null;
+    deliverables.push({ file: entry.name, kind: entry.name.endsWith('.png') ? 'image/png' : 'application/json', bytes: buf.length, width: size?.width, height: size?.height });
+  }
   await fs.writeFile(
     path.join(OUT, 'report.json'),
-    `${JSON.stringify({ stage: '02 自由编辑与图层', ranAt: new Date().toISOString(), results, evidence }, null, 2)}\n`
+    `${JSON.stringify(
+      {
+        stage: '02 自由编辑与图层',
+        ranAt: new Date().toISOString(),
+        environment: {
+          node: process.version,
+          browser: evidence.userAgent || 'Chrome（无头）',
+          chromePath: chromeBin,
+          viewport: '1720×1120（Emulation 覆盖 1720×1120）',
+          dataDir: '临时副本（/tmp/cover-studio-stage02-copy 与 -curate），仓库 portfolio/ 保持基线 R1',
+          seeds: [2026],
+          seedNote: '阶段 02 样例工程 seed=2026（用于字效种子推导），三稿共用同一种子',
+          dependencies: '零第三方依赖，仅 Node 内置模块',
+        },
+        status: failed.length ? '存在未通过项' : '自动化项全部通过；含 3 项未测（见 notCovered）',
+        summary: { total: results.length, passed: results.length - failed.length, failed: failed.length },
+        notCovered: [
+          { item: 'Firefox / Safari 图层命中测试', status: 'not-tested', reason: '仅无头 Chrome 实测' },
+          { item: '触控板/触摸屏多点手势', status: 'not-tested', reason: '仅鼠标拖拽与滚轮模拟' },
+          { item: '超大图层树（>500 图层）性能', status: 'not-tested', reason: '样例为 12 图层量级' },
+        ],
+        deliverables,
+        results,
+        evidence,
+      },
+      null,
+      2
+    )}\n`
   );
   console.log(`\n阶段 02 浏览器验收：${results.length - failed.length}/${results.length} 通过`);
   if (failed.length) process.exitCode = 1;

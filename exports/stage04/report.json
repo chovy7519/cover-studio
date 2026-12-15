@@ -1,31 +1,47 @@
 {
   "stage": "04 自动设计与候选稿比较",
-  "ranAt": "2026-12-15T17:31:24.815Z",
+  "ranAt": "2026-12-15T18:19:01.676Z",
   "environment": {
     "browser": "Chrome/157.0.8103.38",
     "chromePath": "/opt/google/chrome/chrome",
-    "viewport": "1720x1120",
+    "viewport": "1720×977（Emulation 覆盖 1720×977，与交付截图同尺寸）",
     "fonts": "Noto Sans CJK SC / Noto Serif CJK SC / Noto Sans Mono CJK SC（系统字体；缺省回退由阶段 03 字体目录处理）",
     "seeds": [
       4101,
       4201,
       4202,
       4301,
-      4302,
       5101,
       5102,
       5103,
       5201,
       5202,
-      5301,
-      5302
+      5301
     ],
     "node": "v22.23.4",
     "dependencies": "零第三方依赖，仅 Node 内置模块与原生 Canvas"
   },
+  "notCovered": [
+    {
+      "item": "真实大样张（≥4K）自动设计耗时与内存",
+      "status": "not-tested",
+      "reason": "本轮仅 3:4 / 9:16 / 16:9 常用尺寸"
+    },
+    {
+      "item": "Firefox / Safari 下的候选比较页",
+      "status": "not-tested",
+      "reason": "仅无头 Chrome 实测"
+    },
+    {
+      "item": "人工审美排序权重",
+      "status": "not-tested",
+      "reason": "排序按版式定义顺序，未做 A/B 偏好实验"
+    }
+  ],
+  "status": "自动化项全部通过；含 3 项未测（见 notCovered）",
   "summary": {
-    "total": 77,
-    "passed": 77,
+    "total": 81,
+    "passed": 81,
     "failed": 0,
     "fatal": null
   },
@@ -217,6 +233,21 @@
       "detail": ""
     },
     {
+      "name": "滑翔 9:16 标题块到页脚线的下段空白 ≤260px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "滑翔 9:16 图窗下沿到眉标空档 ≤220px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "滑翔 3:4 下段空白同样 ≤260px 且图窗空档 ≤220px",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "无合格稿时保留筛选记录与可调整项并提示原因",
       "ok": true,
       "detail": ""
@@ -278,6 +309,11 @@
     },
     {
       "name": "保龄含日期与无日期两次生成都保存为运行记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "日期增删对照为同一种子/同一版式的成对运行（仅日期不同）",
       "ok": true,
       "detail": ""
     },
@@ -418,14 +454,16 @@
     }
   ],
   "evidence": {
-    "auroraCompare": {
-      "runId": "dsg_mxoza3yy81e1b1df",
+    "auroraInteractionRun": {
+      "purpose": "交互比较页 / 查看大图 / 精修 / 追加 / 横向改版实测所用的 run（种子 5101），与后面交付工程的 run（种子 4101）不是同一 run",
+      "runId": "dsg_mxp0zc6cc99ccfea",
       "inputVersion": "0f7b0b09",
       "seed": 5101,
+      "screenshot": "app-stage04-compare-aurora.png（本 run 的比较页）",
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxoza436640169af",
+          "variantId": "var_mxp0zcb84c7a7a0a",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "fullBleed",
@@ -434,7 +472,7 @@
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxoza44na8d874e4",
+          "variantId": "var_mxp0zcchf1969306",
           "axes": {
             "titleRegion": "top",
             "imageFraming": "band",
@@ -443,7 +481,7 @@
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza45ee055c5f6",
+          "variantId": "var_mxp0zcdbc8b2e8f1",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "window",
@@ -452,7 +490,7 @@
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxoza46g686aac0f",
+          "variantId": "var_mxp0zcefe1a9b568",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "band",
@@ -461,7 +499,7 @@
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxoza47p5ac4e342",
+          "variantId": "var_mxp0zcfn0f33153c",
           "axes": {
             "titleRegion": "left",
             "imageFraming": "fullBleed",
@@ -473,7 +511,7 @@
     },
     "auroraRuns": [
       {
-        "runId": "dsg_mxoza3yy81e1b1df",
+        "runId": "dsg_mxp0zc6cc99ccfea",
         "inputVersion": "0f7b0b09",
         "seed": 5101,
         "aspectKey": "3:4",
@@ -485,7 +523,7 @@
         ]
       },
       {
-        "runId": "dsg_mxoza5ihfab8004a",
+        "runId": "dsg_mxp0zdqn67adfa76",
         "inputVersion": "0f7b0b09",
         "seed": 5102,
         "aspectKey": "3:4",
@@ -497,7 +535,7 @@
         ]
       },
       {
-        "runId": "dsg_mxoza5vy846c7c60",
+        "runId": "dsg_mxp0ze1d7dee73a2",
         "inputVersion": "a3f8a3ed",
         "seed": 5103,
         "aspectKey": "9:16",
@@ -511,19 +549,19 @@
     ],
     "auroraVariantCount": 15,
     "glide34": {
-      "runId": "dsg_mxoza6cr23525190",
+      "runId": "dsg_mxp0zejm22e105fc",
       "accepted": [
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxoza6g5a96121b3"
+          "variantId": "var_mxp0zenh02e7305b"
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza6gu25d82841"
+          "variantId": "var_mxp0zeoa64669a3d"
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxoza6i1b8ca9c90"
+          "variantId": "var_mxp0zeph18a665a6"
         }
       ],
       "rejected": [
@@ -531,7 +569,7 @@
           "layoutKey": "mistScene",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：狐狸 × 主标题、狐狸 × 标题纸条"
           ]
         },
@@ -539,7 +577,7 @@
           "layoutKey": "darkHeadline",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：伞翼 × 主标题、伞翼 × 副标题、狐狸 × 副标题"
           ]
         },
@@ -552,11 +590,11 @@
       ]
     },
     "glide916": {
-      "runId": "dsg_mxoza6q6a76b97a3",
+      "runId": "dsg_mxp0zexx62456173",
       "accepted": [
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza6qv0c2452b7"
+          "variantId": "var_mxp0zeyl1ebb73fe"
         }
       ],
       "rejected": [
@@ -564,7 +602,7 @@
           "layoutKey": "mistScene",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切",
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：狐狸 × 主标题、狐狸 × 标题纸条"
           ]
         },
@@ -572,21 +610,21 @@
           "layoutKey": "topBanner",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 567×705px）；取景可见源图仅 567×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切"
           ]
         },
         {
           "layoutKey": "infoPartition",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 518×705px）；取景可见源图仅 518×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 10 源图 px），翼尖/脚掌可能被切"
           ]
         },
         {
           "layoutKey": "darkHeadline",
           "reasons": [
             "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 604×482px",
-            "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切",
+            "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：伞翼 × 主标题、伞翼 × 副标题、伞翼 × 期号"
           ]
         },
@@ -598,14 +636,32 @@
         }
       ]
     },
+    "verticalGaps": {
+      "glide916": {
+        "lowerGap": 218,
+        "upperGap": 220,
+        "watermark": {
+          "w": 413,
+          "h": 408
+        }
+      },
+      "glide34": {
+        "lowerGap": 143,
+        "upperGap": 204,
+        "watermark": {
+          "w": 999,
+          "h": 249
+        }
+      }
+    },
     "impossible": {
-      "runId": "dsg_mxoza792f6e0c013",
+      "runId": "dsg_mxp0zffr739f72d6",
       "rejected": [
         {
           "layoutKey": "mistScene",
           "reasons": [
             "主体被裁切：超大保护区 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 1588×705px",
-            "主体贴边：超大保护区 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+            "主体贴边：超大保护区 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：超大保护区 × 眉标、超大保护区 × 主标题、超大保护区 × 副标题、超大保护区 × 期号、超大保护区 × 标题纸条"
           ]
         },
@@ -613,7 +669,7 @@
           "layoutKey": "topBanner",
           "reasons": [
             "主体被裁切：超大保护区 超出取景（可见源图 755×705px）；取景可见源图仅 755×705px，放不下主体保护区 1588×705px",
-            "主体贴边：超大保护区 距取景窗边缘不足 24px，翼尖/脚掌可能被切"
+            "主体贴边：超大保护区 距取景窗边缘不足画宽 2%（约 15 源图 px），翼尖/脚掌可能被切"
           ]
         },
         {
@@ -626,7 +682,7 @@
           "layoutKey": "infoPartition",
           "reasons": [
             "主体被裁切：超大保护区 超出取景（可见源图 691×705px）；取景可见源图仅 691×705px，放不下主体保护区 1588×705px",
-            "主体贴边：超大保护区 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+            "主体贴边：超大保护区 距取景窗边缘不足画宽 2%（约 14 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：超大保护区 × 主标题、超大保护区 × 眉标、超大保护区 × 副标题、超大保护区 × 期号、超大保护区 × 扫描标"
           ]
         },
@@ -634,7 +690,7 @@
           "layoutKey": "darkHeadline",
           "reasons": [
             "主体被裁切：超大保护区 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 1588×705px",
-            "主体贴边：超大保护区 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+            "主体贴边：超大保护区 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
             "主体被遮挡：超大保护区 × 主标题、超大保护区 × 眉标、超大保护区 × 副标题、超大保护区 × 期号"
           ]
         },
@@ -654,76 +710,94 @@
         "当前输入没有合格稿：请调整画幅、保护区或标题后重新生成；下方保留了可用的筛选记录"
       ]
     },
+    "bowlPair": {
+      "dateRun": {
+        "runId": "dsg_mxp0zfne1f9bc098",
+        "inputVersion": "f32baa9e",
+        "seed": 5301
+      },
+      "noDateRun": {
+        "runId": "dsg_mxp0zgc48362f0d6",
+        "inputVersion": "8e56939a",
+        "seed": 5301
+      },
+      "layoutKey": "infoPartition",
+      "note": "两次生成除日期外输入相同（同种子），对照图与两张比较页截图取同一版式 landscapeInfo/infoPartition",
+      "screenshots": [
+        "app-stage04-compare-bowldate.png",
+        "app-stage04-compare-bowl-nodate.png"
+      ]
+    },
     "bowlingDate": {
-      "runId": "dsg_mxoza7go07d553d2",
+      "runId": "dsg_mxp0zfne1f9bc098",
       "inputVersion": "f32baa9e",
       "seed": 5301,
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxoza7ke38051f8c",
+          "variantId": "var_mxp0zfr1c1c3a4d4",
           "titleSize": 130
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxoza7lqdf64128b",
+          "variantId": "var_mxp0zfsd4d3f5732",
           "titleSize": 108
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza7mcb30119f9",
+          "variantId": "var_mxp0zfsyaf0c8497",
           "titleSize": 124
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxoza7nfe60983e4",
+          "variantId": "var_mxp0zfu351c0a615",
           "titleSize": 108
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxoza7op4b55653d",
+          "variantId": "var_mxp0zfvc521df8a7",
           "titleSize": 173
         },
         {
           "layoutKey": "landscapeInfo",
-          "variantId": "var_mxoza7p9f8d6a395",
+          "variantId": "var_mxp0zfvx956c37ce",
           "titleSize": 175
         }
       ]
     },
     "bowlingNoDate": {
-      "runId": "dsg_mxoza85kff6ab06f",
+      "runId": "dsg_mxp0zgc48362f0d6",
       "inputVersion": "8e56939a",
-      "seed": 5302,
+      "seed": 5301,
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxoza86wb75d10ce",
+          "variantId": "var_mxp0zgdk8741bc9a",
           "titleSize": 130
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxoza88d3af3dae7",
+          "variantId": "var_mxp0zget71f0824d",
           "titleSize": 108
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza892b69ea96b",
+          "variantId": "var_mxp0zgfm86e12b24",
           "titleSize": 124
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxoza8a82075492c",
+          "variantId": "var_mxp0zggnb07da67b",
           "titleSize": 108
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxoza8bj6bafad3f",
+          "variantId": "var_mxp0zghy8cbef880",
           "titleSize": 173
         },
         {
           "layoutKey": "landscapeInfo",
-          "variantId": "var_mxoza8bz7da8efab",
+          "variantId": "var_mxp0zgidf77e3acb",
           "titleSize": 175
         }
       ],
@@ -738,19 +812,20 @@
       },
       "noDate": {
         "file": "stage04-bowl-nodate-240.png",
-        "bytes": 21379,
+        "bytes": 21375,
         "width": 240,
         "height": 135
       }
     },
     "mainRemovedOldSamples": 2,
     "deliveredAurora": {
+      "purpose": "交付工程 JSON / 三构图对照图 / 原尺寸 PNG 所用的 run（种子 4101）",
       "project": "自动设计 · 极北雪岛",
-      "projectId": "prj_mxoza9tm9fbac555",
+      "projectId": "prj_mxp0zi2r86e331e2",
       "variants": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxoza9xa5666045a",
+          "variantId": "var_mxp0zi6j03fa1b3d",
           "name": "3:4 · 雾面大景 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -760,7 +835,7 @@
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxoza9ys8a9a1a50",
+          "variantId": "var_mxp0zi8326e656a1",
           "name": "3:4 · 顶部标题条 · 3fca / 4101",
           "axes": {
             "titleRegion": "top",
@@ -770,7 +845,7 @@
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxoza9zi5932bc05",
+          "variantId": "var_mxp0zi8q844273a8",
           "name": "3:4 · 横向图窗 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -780,7 +855,7 @@
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxozaa0l69e927f3",
+          "variantId": "var_mxp0zi9uf07d4b24",
           "name": "3:4 · 活动信息分区 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -790,7 +865,7 @@
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxozaa1z8a376372",
+          "variantId": "var_mxp0zib6d6d38095",
           "name": "3:4 · 深色大字 · 3fca / 4101",
           "axes": {
             "titleRegion": "left",
@@ -800,10 +875,11 @@
         }
       ],
       "run": {
-        "runId": "dsg_mxoza9t530d2c5b5",
+        "runId": "dsg_mxp0zi294c0046b7",
         "inputVersion": "3fca707f",
         "seed": 4101
       },
+      "interactionRunId": "dsg_mxp0zc6cc99ccfea",
       "files": [
         "极光3x4-三构图对照.png",
         "极光3x4-选中稿-原尺寸.png",
@@ -845,28 +921,28 @@
     },
     "deliveredGlide": {
       "3x4": {
-        "projectId": "prj_mxoza9tm9fbac555",
-        "runId": "dsg_mxozaa398dc395a1",
+        "projectId": "prj_mxp0zi2r86e331e2",
+        "runId": "dsg_mxp0ziceb4e70b28",
         "inputVersion": "1cd126ef",
         "seed": 4201,
         "variants": [
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxozaa4qdf3ade94",
+            "variantId": "var_mxp0zidz4d22b6b7",
             "name": "3:4 · 顶部标题条 · 1cd1 / 4201"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxozaa5v19ced885",
+            "variantId": "var_mxp0zif3871d555d",
             "name": "3:4 · 横向图窗 · 1cd1 / 4201"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxozaa71f5b7b921",
+            "variantId": "var_mxp0zigh90071490",
             "name": "3:4 · 活动信息分区 · 1cd1 / 4201"
           }
         ],
-        "chosenVariantId": "var_mxozaa5v19ced885",
+        "chosenVariantId": "var_mxp0zif3871d555d",
         "mappedRegions": [
           {
             "label": "伞翼",
@@ -892,13 +968,13 @@
         },
         "fullPng": {
           "file": "滑翔3x4-横向图窗.png",
-          "bytes": 948285,
+          "bytes": 949994,
           "width": 1200,
           "height": 1600
         },
         "overlay": {
           "file": "滑翔3x4-保护区校验.png",
-          "bytes": 960490,
+          "bytes": 962163,
           "width": 1200,
           "height": 1600
         },
@@ -913,7 +989,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
               "主体被遮挡：狐狸 × 主标题、狐狸 × 标题纸条"
             ],
             "checks": [
@@ -957,7 +1033,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -983,7 +1059,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切",
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切",
               "主体被遮挡：伞翼 × 主标题、伞翼 × 副标题、狐狸 × 副标题"
             ],
             "checks": [
@@ -1027,7 +1103,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 24px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -1063,18 +1139,18 @@
         }
       },
       "9x16": {
-        "projectId": "prj_mxoza9tm9fbac555",
-        "runId": "dsg_mxozaa8d16fe46c1",
+        "projectId": "prj_mxp0zi2r86e331e2",
+        "runId": "dsg_mxp0zii28210ef9f",
         "inputVersion": "d55fdf80",
         "seed": 4202,
         "variants": [
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxozaa9006bb8334",
+            "variantId": "var_mxp0ziir2b8eeade",
             "name": "9:16 · 横向图窗 · d55f / 4202"
           }
         ],
-        "chosenVariantId": "var_mxozaa9006bb8334",
+        "chosenVariantId": "var_mxp0ziir2b8eeade",
         "mappedRegions": [
           {
             "label": "伞翼",
@@ -1100,13 +1176,13 @@
         },
         "fullPng": {
           "file": "滑翔9x16-横向图窗.png",
-          "bytes": 810012,
+          "bytes": 808415,
           "width": 1080,
           "height": 1920
         },
         "overlay": {
           "file": "滑翔9x16-保护区校验.png",
-          "bytes": 825461,
+          "bytes": 824056,
           "width": 1080,
           "height": 1920
         },
@@ -1121,7 +1197,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切",
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切",
               "主体被遮挡：狐狸 × 主标题、狐狸 × 标题纸条"
             ],
             "checks": [
@@ -1165,7 +1241,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -1191,7 +1267,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 567×705px）；取景可见源图仅 567×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切"
             ],
             "checks": [
               {
@@ -1234,7 +1310,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 11 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -1260,7 +1336,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 518×705px）；取景可见源图仅 518×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 10 源图 px），翼尖/脚掌可能被切"
             ],
             "checks": [
               {
@@ -1303,7 +1379,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 10 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -1329,7 +1405,7 @@
             },
             "reasons": [
               "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 604×482px",
-              "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切",
+              "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切",
               "主体被遮挡：伞翼 × 主标题、伞翼 × 副标题、伞翼 × 期号"
             ],
             "checks": [
@@ -1373,7 +1449,7 @@
                 "id": "subjectMargin",
                 "label": "主体与取景窗留边",
                 "ok": false,
-                "detail": "主体贴边：伞翼 距取景窗边缘不足 22px，翼尖/脚掌可能被切"
+                "detail": "主体贴边：伞翼 距取景窗边缘不足画宽 2%（约 8 源图 px），翼尖/脚掌可能被切"
               },
               {
                 "id": "subjectOccluded",
@@ -1411,40 +1487,40 @@
     },
     "deliveredBowling": {
       "date": {
-        "runId": "dsg_mxozaab16c60dabf",
+        "runId": "dsg_mxp0zikr5feac080",
         "inputVersion": "f32baa9e",
         "seed": 4301,
-        "chosenVariantId": "var_mxozaai5608a2fac",
+        "chosenVariantId": "var_mxp0zisafda433bf",
         "chosenLayout": "landscapeInfo",
         "variants": [
           {
             "layoutKey": "mistScene",
-            "variantId": "var_mxozaadkbf691631",
+            "variantId": "var_mxp0zinb4f2f66bf",
             "name": "16:9 · 雾面大景 · f32b / 4301"
           },
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxozaaem798e4da7",
+            "variantId": "var_mxp0ziod57fd8587",
             "name": "16:9 · 顶部标题条 · f32b / 4301"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxozaaf4b1c92667",
+            "variantId": "var_mxp0zioy2ec7d58e",
             "name": "16:9 · 横向图窗 · f32b / 4301"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxozaag71a0152ca",
+            "variantId": "var_mxp0ziq90e989feb",
             "name": "16:9 · 活动信息分区 · f32b / 4301"
           },
           {
             "layoutKey": "darkHeadline",
-            "variantId": "var_mxozaahpf2e74c13",
+            "variantId": "var_mxp0zirq118ce684",
             "name": "16:9 · 深色大字 · f32b / 4301"
           },
           {
             "layoutKey": "landscapeInfo",
-            "variantId": "var_mxozaai5608a2fac",
+            "variantId": "var_mxp0zisafda433bf",
             "name": "16:9 · 横版信息构图 · f32b / 4301"
           }
         ],
@@ -1473,58 +1549,58 @@
         "dateValue": "2026.12.20"
       },
       "nodate": {
-        "runId": "dsg_mxozaajh4d1bdc63",
+        "runId": "dsg_mxp0ziub57079f3f",
         "inputVersion": "8e56939a",
-        "seed": 4302,
-        "chosenVariantId": "var_mxozaapa0c3018a8",
+        "seed": 4301,
+        "chosenVariantId": "var_mxp0zj0z6f090a53",
         "chosenLayout": "landscapeInfo",
         "variants": [
           {
             "layoutKey": "mistScene",
-            "variantId": "var_mxozaakra2135850",
-            "name": "16:9 · 雾面大景 · 8e56 / 4302"
+            "variantId": "var_mxp0zivq1434758c",
+            "name": "16:9 · 雾面大景 · 8e56 / 4301"
           },
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxozaalv46ac59ac",
-            "name": "16:9 · 顶部标题条 · 8e56 / 4302"
+            "variantId": "var_mxp0zix491d06615",
+            "name": "16:9 · 顶部标题条 · 8e56 / 4301"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxozaamj6722b89a",
-            "name": "16:9 · 横向图窗 · 8e56 / 4302"
+            "variantId": "var_mxp0zixt667ebf54",
+            "name": "16:9 · 横向图窗 · 8e56 / 4301"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxozaanh0033cf6f",
-            "name": "16:9 · 活动信息分区 · 8e56 / 4302"
+            "variantId": "var_mxp0ziz4d84d280e",
+            "name": "16:9 · 活动信息分区 · 8e56 / 4301"
           },
           {
             "layoutKey": "darkHeadline",
-            "variantId": "var_mxozaaor750d6540",
-            "name": "16:9 · 深色大字 · 8e56 / 4302"
+            "variantId": "var_mxp0zj0g2bea2195",
+            "name": "16:9 · 深色大字 · 8e56 / 4301"
           },
           {
             "layoutKey": "landscapeInfo",
-            "variantId": "var_mxozaapa0c3018a8",
-            "name": "16:9 · 横版信息构图 · 8e56 / 4302"
+            "variantId": "var_mxp0zj0z6f090a53",
+            "name": "16:9 · 横版信息构图 · 8e56 / 4301"
           }
         ],
         "full": {
           "file": "保龄16x9-无日期.png",
-          "bytes": 543454,
+          "bytes": 543387,
           "width": 1920,
           "height": 1080
         },
         "small": {
           "file": "保龄240px-无日期.png",
-          "bytes": 21382,
+          "bytes": 21381,
           "width": 240,
           "height": 135
         },
         "titleSize": 175,
         "titleBox": {
-          "x": 57,
+          "x": 59,
           "y": 194,
           "w": 710,
           "h": 186,
@@ -1538,12 +1614,12 @@
     "mainPortfolio": {
       "projects": [
         {
-          "projectId": "prj_mxoza9tm9fbac555",
+          "projectId": "prj_mxp0zi2r86e331e2",
           "name": "自动设计 · 极北雪岛",
           "variants": 9,
           "runs": [
             {
-              "runId": "dsg_mxoza9t530d2c5b5",
+              "runId": "dsg_mxp0zi294c0046b7",
               "inputVersion": "3fca707f",
               "seed": 4101,
               "aspectKey": "3:4",
@@ -1551,7 +1627,7 @@
               "rejected": 1
             },
             {
-              "runId": "dsg_mxozaa398dc395a1",
+              "runId": "dsg_mxp0ziceb4e70b28",
               "inputVersion": "1cd126ef",
               "seed": 4201,
               "aspectKey": "3:4",
@@ -1559,7 +1635,7 @@
               "rejected": 3
             },
             {
-              "runId": "dsg_mxozaa8d16fe46c1",
+              "runId": "dsg_mxp0zii28210ef9f",
               "inputVersion": "d55fdf80",
               "seed": 4202,
               "aspectKey": "9:16",
@@ -1569,12 +1645,12 @@
           ]
         },
         {
-          "projectId": "prj_mxozaabe9509f566",
+          "projectId": "prj_mxp0zil506bfb898",
           "name": "自动设计 · 保龄横版",
           "variants": 12,
           "runs": [
             {
-              "runId": "dsg_mxozaab16c60dabf",
+              "runId": "dsg_mxp0zikr5feac080",
               "inputVersion": "f32baa9e",
               "seed": 4301,
               "aspectKey": "16:9",
@@ -1582,9 +1658,9 @@
               "rejected": 0
             },
             {
-              "runId": "dsg_mxozaajh4d1bdc63",
+              "runId": "dsg_mxp0ziub57079f3f",
               "inputVersion": "8e56939a",
-              "seed": 4302,
+              "seed": 4301,
               "aspectKey": "16:9",
               "accepted": 6,
               "rejected": 0
@@ -1599,52 +1675,52 @@
     {
       "file": "app-stage04-compare-aurora.png",
       "kind": "browser-screenshot",
-      "bytes": 766784
+      "bytes": 762877
     },
     {
       "file": "app-stage04-large.png",
       "kind": "browser-screenshot",
-      "bytes": 741460
+      "bytes": 741366
     },
     {
       "file": "app-stage04-edit.png",
       "kind": "browser-screenshot",
-      "bytes": 703364
+      "bytes": 703537
     },
     {
       "file": "app-stage04-compare-916.png",
       "kind": "browser-screenshot",
-      "bytes": 858145
+      "bytes": 853906
     },
     {
       "file": "app-stage04-compare-glide34.png",
       "kind": "browser-screenshot",
-      "bytes": 611419
+      "bytes": 614712
     },
     {
       "file": "app-stage04-compare-glide916.png",
       "kind": "browser-screenshot",
-      "bytes": 321344
+      "bytes": 319101
     },
     {
       "file": "app-stage04-no-qualified.png",
       "kind": "browser-screenshot",
-      "bytes": 384453
+      "bytes": 394002
     },
     {
       "file": "app-stage04-compare-bowldate.png",
       "kind": "browser-screenshot",
-      "bytes": 566835
+      "bytes": 566794
     },
     {
       "file": "app-stage04-compare-bowl-nodate.png",
       "kind": "browser-screenshot",
-      "bytes": 562276
+      "bytes": 562372
     },
     {
       "file": "app-stage04-reopened.png",
       "kind": "browser-screenshot",
-      "bytes": 561110
+      "bytes": 561255
     },
     {
       "file": "极光3x4-雾面大景.png",
@@ -1663,14 +1739,14 @@
     {
       "file": "极光3x4-横向图窗.png",
       "kind": "image/png",
-      "bytes": 1390078,
+      "bytes": 1384033,
       "width": 1200,
       "height": 1600
     },
     {
       "file": "极光3x4-三构图对照.png",
       "kind": "image/png",
-      "bytes": 621260,
+      "bytes": 614635,
       "width": 988,
       "height": 580
     },
@@ -1689,42 +1765,42 @@
     {
       "file": "滑翔3x4-候选对照.png",
       "kind": "image/png",
-      "bytes": 527312,
+      "bytes": 528763,
       "width": 928,
       "height": 553
     },
     {
       "file": "滑翔3x4-横向图窗.png",
       "kind": "image/png",
-      "bytes": 948285,
+      "bytes": 949994,
       "width": 1200,
       "height": 1600
     },
     {
       "file": "滑翔3x4-保护区校验.png",
       "kind": "image/png",
-      "bytes": 960490,
+      "bytes": 962163,
       "width": 1200,
       "height": 1600
     },
     {
       "file": "滑翔9x16-候选对照.png",
       "kind": "image/png",
-      "bytes": 110565,
+      "bytes": 107577,
       "width": 288,
       "height": 600
     },
     {
       "file": "滑翔9x16-横向图窗.png",
       "kind": "image/png",
-      "bytes": 810012,
+      "bytes": 808415,
       "width": 1080,
       "height": 1920
     },
     {
       "file": "滑翔9x16-保护区校验.png",
       "kind": "image/png",
-      "bytes": 825461,
+      "bytes": 824056,
       "width": 1080,
       "height": 1920
     },
@@ -1736,7 +1812,7 @@
     {
       "file": "滑翔9x16-选中稿-工程.json",
       "kind": "application/json",
-      "bytes": 29018
+      "bytes": 29020
     },
     {
       "file": "保龄16x9-含日期-候选对照.png",
@@ -1762,21 +1838,21 @@
     {
       "file": "保龄16x9-无日期-候选对照.png",
       "kind": "image/png",
-      "bytes": 649826,
+      "bytes": 649398,
       "width": 1168,
       "height": 666
     },
     {
       "file": "保龄16x9-无日期.png",
       "kind": "image/png",
-      "bytes": 543454,
+      "bytes": 543387,
       "width": 1920,
       "height": 1080
     },
     {
       "file": "保龄240px-无日期.png",
       "kind": "image/png",
-      "bytes": 21382,
+      "bytes": 21381,
       "width": 240,
       "height": 135
     },
@@ -1788,7 +1864,7 @@
     {
       "file": "保龄16x9-日期增删对照.png",
       "kind": "image/png",
-      "bytes": 128644,
+      "bytes": 122470,
       "width": 1030,
       "height": 450
     }
@@ -1803,7 +1879,7 @@
       "比较页：同尺寸缩略图并排、取舍说明与筛选记录可读；大图与进入精修流程正常"
     ],
     "findings": [
-      "已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切；横向图窗标题块在可用区内垂直分布，图窗下划线到眉标 9:16 为 184px（要求 ≤220px）；活动信息分区面板按内容收缩到 23.5% 画高，信息列竖线贯通上下内边距，无大片空白与半截分隔线。",
+      "已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切；横向图窗标题块在可用区内垂直分布，图窗下划线到眉标 9:16 为 184px（要求 ≤220px），标题块到页脚线的下段空白 9:16 为 218px（要求 ≤260px，品牌水印折行吃满高度）；活动信息分区面板按内容收缩到 23.5% 画高，信息列竖线贯通上下内边距，无大片空白与半截分隔线。",
       "已人工查看 滑翔3x4/9x16-保护区校验.png：保护框按原图实测主体像素重标（伞翼 496,138→1100,310 含左右翼尖；狐狸 700,300→920,620 含头、身体、脚掌与雪球），两框均完整落在图窗内，距取景窗边缘按画宽 2% 留边（视觉余量约 2%–4%，伞翼左右各约 60px、狐狸下缘约 70px）；9:16 因主体过宽不再生成信息分区稿并在筛选记录中说明原因。",
       "已人工查看 保龄16x9-含日期/无日期.png 与日期增删对照：图窗比例改为贴合原图，左右边缘 HUD 圆形控件不再被裁成半圆；原尺寸下标题笔画与图像边缘干净，日期以独立行存在；去掉日期后仅少日期行、不留空框。",
       "已人工查看 240px 宽缩略图：主标题 21.9px 仍可读为「保龄粉碎」，保龄球道与狐狸主体可辨认。",

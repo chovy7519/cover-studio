@@ -1,0 +1,30 @@
+{
+  "projectId": "prj_mxozyj4de60865be",
+  "name": "标题样张 · 极北雪岛",
+  "brand": {
+    "name": "大千世界",
+    "badge": "3D",
+    "kicker": "MYRIAD // WORLD",
+    "scanTag": "MYRIAD_STAGE03_SCAN",
+    "watermark": "MYRIAD"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxozyj4jef252a5a",
+      "name": "03 专业排印样张",
+      "presetKey": "myriadArctic",
+      "note": "A 标题样张 / B 缺字体 / C 锁定短底板",
+      "createdAt": "2026-12-15T17:50:13.075Z"
+    }
+  ],
+  "designRuns": [],
+  "createdAt": "2026-12-15T17:50:13.069Z",
+  "updatedAt": "2026-12-15T18:08:23.734Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

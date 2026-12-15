@@ -152,9 +152,10 @@ const bowlWith = generateDesignCandidates(
   { ...BRAND, title: '保龄粉碎', subtitle: '圣托里尼 · 一球全中', date: '2026.12.20', accent: '#ffb703', seed: 4301, width: 1920, height: 1080, images: [BOWLING] },
   { seed: 4301 }
 );
+// 去掉日期时沿用同一 seed（4301）：除日期外输入完全一致，两稿才能构成同一 run 的成对对照
 const bowlWithout = generateDesignCandidates(
-  { ...BRAND, title: '保龄粉碎', subtitle: '圣托里尼 · 一球全中', date: '', accent: '#ffb703', seed: 4302, width: 1920, height: 1080, images: [BOWLING] },
-  { seed: 4302 }
+  { ...BRAND, title: '保龄粉碎', subtitle: '圣托里尼 · 一球全中', date: '', accent: '#ffb703', seed: 4301, width: 1920, height: 1080, images: [BOWLING] },
+  { seed: 4301 }
 );
 assert('保龄 16:9 至少三种合格构图（含日期）', bowlWith.accepted.length >= 3, `accepted=${bowlWith.accepted.length}`);
 assert('保龄 16:9 包含横版信息构图', bowlWith.accepted.some((c) => c.layoutKey === 'landscapeInfo'));
@@ -164,6 +165,7 @@ assert('日期区检查项区分有/无日期输入', bowlWith.accepted.every((c
 const infoWith = bowlWith.accepted.find((c) => c.layoutKey === 'infoPartition');
 const infoWithout = bowlWithout.accepted.find((c) => c.layoutKey === 'infoPartition');
 assert('有无日期对比：同一版式仅少一个日期节点、不留空框', infoWith && infoWithout && textNodes(infoWith.layers).length === textNodes(infoWithout.layers).length + 1);
+assert('日期增删两次生成使用同一种子与同一版式序列（仅日期不同）', bowlWith.seed === bowlWithout.seed && bowlWith.accepted.map((c) => c.layoutKey).join(',') === bowlWithout.accepted.map((c) => c.layoutKey).join(','), JSON.stringify({ with: bowlWith.accepted.map((c) => c.layoutKey), without: bowlWithout.accepted.map((c) => c.layoutKey) }));
 assert('无日期稿所有文字仍互不重叠、在画幅内', bowlWithout.accepted.every((c) => {
   const ts = textNodes(c.layers);
   for (let i = 0; i < ts.length; i += 1) for (let j = i + 1; j < ts.length; j += 1) {

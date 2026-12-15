@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoza9tm9fbac555",
-  "variantId": "var_mxoza9xa5666045a",
+  "projectId": "prj_mxp0zi2r86e331e2",
+  "variantId": "var_mxp0zi6j03fa1b3d",
   "revision": 1,
   "name": "3:4 · 雾面大景 · 3fca / 4101",
   "presetKey": null,
   "seed": 4101,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T17:31:21.406Z",
-  "updatedAt": "2026-12-15T17:31:21.406Z",
+  "createdAt": "2026-12-15T18:18:58.123Z",
+  "updatedAt": "2026-12-15T18:18:58.123Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -703,7 +703,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxoza9t530d2c5b5",
+        "runId": "dsg_mxp0zi294c0046b7",
         "inputVersion": "3fca707f",
         "seed": 4101,
         "layoutKey": "mistScene",

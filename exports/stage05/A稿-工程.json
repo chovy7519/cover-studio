@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoyr3c1a9a9f0e1",
-  "variantId": "var_mxoyr3fj7d74c8fa",
+  "projectId": "prj_mxp0vhra741995f1",
+  "variantId": "var_mxp0vhv523fbcd46",
   "revision": 14,
   "name": "A稿 · 交接样张",
   "presetKey": "myriadArctic",
   "seed": 2026,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T17:16:26.527Z",
-  "updatedAt": "2026-12-15T17:16:52.543Z",
+  "createdAt": "2026-12-15T18:15:51.089Z",
+  "updatedAt": "2026-12-15T18:16:16.874Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -53,7 +53,7 @@
       "width": 600,
       "height": 800,
       "filename": "texture05.png",
-      "createdAt": "2026-12-15T17:16:26.518Z"
+      "createdAt": "2026-12-15T18:15:51.076Z"
     },
     {
       "assetId": "ast_frame05",
@@ -64,7 +64,7 @@
       "width": 1080,
       "height": 1440,
       "filename": "frame05.png",
-      "createdAt": "2026-12-15T17:16:26.512Z"
+      "createdAt": "2026-12-15T18:15:51.067Z"
     },
     {
       "assetId": "ast_art05",
@@ -75,7 +75,7 @@
       "width": 640,
       "height": 200,
       "filename": "arttext05.png",
-      "createdAt": "2026-12-15T17:16:26.519Z"
+      "createdAt": "2026-12-15T18:15:51.078Z"
     },
     {
       "assetId": "ast_sticker05",
@@ -86,7 +86,7 @@
       "width": 240,
       "height": 240,
       "filename": "sticker05.png",
-      "createdAt": "2026-12-15T17:16:26.516Z"
+      "createdAt": "2026-12-15T18:15:51.074Z"
     },
     {
       "assetId": "logo_trae",
@@ -108,7 +108,7 @@
       "width": 640,
       "height": 200,
       "filename": "arttext-v2.png",
-      "createdAt": "2026-12-15T17:16:40.175Z"
+      "createdAt": "2026-12-15T18:16:04.483Z"
     }
   ],
   "avatar": {
@@ -455,14 +455,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -557,14 +557,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -659,14 +659,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -888,14 +888,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1321,14 +1321,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1423,14 +1423,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1525,14 +1525,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },
@@ -1754,14 +1754,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 38,
+                "size": 8,
                 "pos": 50,
-                "angle": 0
+                "angle": 32
               },
               "stroke": {
                 "on": false,
-                "color": "#f8fafc",
-                "width": 7,
+                "color": "#0b1420",
+                "width": 6,
                 "mode": "outside"
               }
             },

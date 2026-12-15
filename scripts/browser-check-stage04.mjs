@@ -213,7 +213,8 @@ const bowlBase = {
   images: [BOWL_IMG],
   protectRegions: [],
 };
-const bowlNoDate = { ...bowlBase, date: '', seed: '5302' };
+// 去掉日期的输入沿用同一 seed，交付工程与截图才是同一版式的成对对照
+const bowlNoDate = { ...bowlBase, date: '', seed: '5301' };
 
 function textNodes(layers) {
   return layers.filter((n) => n.type === 'text');
@@ -381,10 +382,14 @@ async function main() {
   let chrome = null;
   let cdp = null;
   try {
-    // 确定性样例：先重建阶段 04 样例项目，再复制到临时作品集做破坏性测试，最后回写主作品集交付物
-    execFileSync(process.execPath, ['scripts/seed-stage04.mjs'], { cwd: ROOT, stdio: 'pipe' });
+    // 确定性样例：先把主作品集复制到临时目录，再在副本里重建阶段 04 样例项目做破坏性测试
     await fs.rm(COPY_DIR, { recursive: true, force: true });
     await fs.cp(MAIN_DATA, COPY_DIR, { recursive: true });
+    execFileSync(process.execPath, ['scripts/seed-stage04.mjs'], {
+      cwd: ROOT,
+      stdio: 'pipe',
+      env: { ...process.env, COVER_STUDIO_DATA_DIR: COPY_DIR },
+    });
 
     server = await startServer(COPY_DIR);
     state.server = server;
@@ -415,6 +420,8 @@ async function main() {
     await cdp.ready;
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    // 视口固定为 1720×977（与交付截图同尺寸，报告 environment.viewport 与实测一致）
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1720, height: 977, deviceScaleFactor: 1, mobile: false });
     chromeVersion = (await cdp.send('Browser.getVersion')).product || 'unknown';
     state.cdp = cdp;
     const gotoApp = async (url) => {
@@ -518,7 +525,15 @@ async function main() {
       }
     }
     assert('极光任意两稿在标题区/图片取景/图文层次中至少两项不同', pairOk, pairDetail);
-    note('auroraCompare', { runId: auroraGen.runId, inputVersion: auroraGen.inputVersion, seed: auroraGen.seed, accepted: auroraGen.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, axes: x.axes })), meta: aDom.meta });
+    note('auroraInteractionRun', {
+      purpose: '交互比较页 / 查看大图 / 精修 / 追加 / 横向改版实测所用的 run（种子 5101），与后面交付工程的 run（种子 4101）不是同一 run',
+      runId: auroraGen.runId,
+      inputVersion: auroraGen.inputVersion,
+      seed: auroraGen.seed,
+      screenshot: 'app-stage04-compare-aurora.png（本 run 的比较页）',
+      accepted: auroraGen.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, axes: x.axes })),
+      meta: aDom.meta,
+    });
     await cdp.screenshot(path.join(OUT, 'app-stage04-compare-aurora.png'));
 
     // 查看大图
@@ -708,6 +723,27 @@ async function runTempRest(ctx) {
   note('glide916', { runId: glideGen916.runId, accepted: glideGen916.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId })), rejected: glideGen916.rejected.map((r) => ({ layoutKey: r.layoutKey, reasons: r.reasons })) });
   state.gWin34Id = gWin34.variantId;
   state.gWin916Id = gWin916.variantId;
+
+  // 竖向版式的下段留白实测：标题块底边 → 页脚线 ≤260px，图窗下沿 → 眉标 ≤220px
+  const gapOf = (layers) => {
+    const byId = Object.fromEntries(layers.map((n) => [n.nodeId, n]));
+    const rule = byId.shp_footer_rule;
+    const title = byId.grp_title;
+    const img = byId.img_main;
+    const kicker = byId.txt_kicker;
+    if (!rule || !title || !img || !kicker) return null;
+    return {
+      lowerGap: Math.round(rule.transform.y - (title.transform.y + title.transform.h)),
+      upperGap: Math.round(kicker.transform.y - (img.transform.y + img.transform.h)),
+      watermark: byId.txt_brand_watermark ? { w: Math.round(byId.txt_brand_watermark.transform.w), h: Math.round(byId.txt_brand_watermark.transform.h) } : null,
+    };
+  };
+  const gap916 = gapOf(g916Engines.find((e) => e.variantId === gWin916.variantId).aspects['9:16'].layers);
+  const gap34 = gapOf(g34Engines.find((e) => e.variantId === gWin34.variantId).aspects['3:4'].layers);
+  assert('滑翔 9:16 标题块到页脚线的下段空白 ≤260px', !!gap916 && gap916.lowerGap > 0 && gap916.lowerGap <= 260, JSON.stringify(gap916));
+  assert('滑翔 9:16 图窗下沿到眉标空档 ≤220px', !!gap916 && gap916.upperGap >= 0 && gap916.upperGap <= 220, JSON.stringify(gap916));
+  assert('滑翔 3:4 下段空白同样 ≤260px 且图窗空档 ≤220px', !!gap34 && gap34.lowerGap > 0 && gap34.lowerGap <= 260 && gap34.upperGap <= 220, JSON.stringify(gap34));
+  note('verticalGaps', { glide916: gap916, glide34: gap34 });
   state.gPng34Url = gPng34Url;
   state.gPng916Url = gPng916Url;
   state.gMapped916 = gMapped916;
@@ -761,7 +797,8 @@ async function runTempRest(ctx) {
 
   await openModal();
   await waitFor(() => cdp.evaluate(`document.getElementById('designRunMeta')?.textContent.includes('5301')`), '回到保龄项目比较页');
-  const bowlGenNoDate = await generate({ date: '', seed: '5302' }, {});
+  // 去掉日期时沿用同一 seed（5301）：除日期外输入完全一致，两稿才构成同一 run 对照
+  const bowlGenNoDate = await generate({ date: '', seed: '5301' }, {});
   await waitThumbs();
   const bowlNoDateEngines = await Promise.all(bowlGenNoDate.accepted.map((x) => getEngine(bowlPid, x.variantId)));
   const bowlNoDateDom = await cdp.evaluate(`({ meta: document.getElementById('designRunMeta')?.textContent.replace(/\\s+/g, ' ').trim(), cards: document.querySelectorAll('#designGrid .design-card').length, thumbs: [...document.querySelectorAll('#designGrid .design-card img')].map((i) => ({ w: i.naturalWidth, h: i.naturalHeight })) })`);
@@ -777,6 +814,19 @@ async function runTempRest(ctx) {
   const bDateAfterSnap = await ctx.fetchVariantSnapshots(bowlPid, [bowlInfoDate.variantId]);
   assert('无日期轮次追加后含日期稿图层哈希与 revision 未变', bDateAfterSnap[bowlInfoDate.variantId].layersHash === bDateSnap[bowlInfoDate.variantId].layersHash && bDateAfterSnap[bowlInfoDate.variantId].revision === bDateSnap[bowlInfoDate.variantId].revision);
   assert('保龄含日期与无日期两次生成都保存为运行记录', bProjectAfter.designRuns.length === 2 && bProjectAfter.designRuns[0].inputSummary.date === '2026.12.20' && bProjectAfter.designRuns[1].inputSummary.date === '');
+  assert(
+    '日期增删对照为同一种子/同一版式的成对运行（仅日期不同）',
+    bowlGenDate.seed === bowlGenNoDate.seed &&
+      bowlGenDate.accepted.map((x) => x.layoutKey).join(',') === bowlGenNoDate.accepted.map((x) => x.layoutKey).join(','),
+    JSON.stringify({ dateSeed: bowlGenDate.seed, noDateSeed: bowlGenNoDate.seed, dateKeys: bowlGenDate.accepted.map((x) => x.layoutKey), noDateKeys: bowlGenNoDate.accepted.map((x) => x.layoutKey) })
+  );
+  note('bowlPair', {
+    dateRun: { runId: bowlGenDate.runId, inputVersion: bowlGenDate.inputVersion, seed: bowlGenDate.seed },
+    noDateRun: { runId: bowlGenNoDate.runId, inputVersion: bowlGenNoDate.inputVersion, seed: bowlGenNoDate.seed },
+    layoutKey: 'infoPartition',
+    note: '两次生成除日期外输入相同（同种子），对照图与两张比较页截图取同一版式 landscapeInfo/infoPartition',
+    screenshots: ['app-stage04-compare-bowldate.png', 'app-stage04-compare-bowl-nodate.png'],
+  });
   await cdp.screenshot(path.join(OUT, 'app-stage04-compare-bowl-nodate.png'));
 
   const bowlInfoNoDateItem = bowlGenNoDate.accepted.find((x) => x.layoutKey === 'landscapeInfo');
@@ -835,7 +885,7 @@ async function runMainDelivery(ctx) {
   const inpGlide34 = { ...glideInput34, seed: '4201', images: ['myriadGlide'], protectRegions: GLIDE_PROTECT };
   const inpGlide916 = { ...glideInput916, seed: '4202', images: ['myriadGlide'], protectRegions: GLIDE_PROTECT };
   const inpBowlDate = { ...bowlBase, seed: '4301', images: ['bowling'], protectRegions: [] };
-  const inpBowlNo = { ...bowlNoDate, seed: '4302', images: ['bowling'], protectRegions: [] };
+  const inpBowlNo = { ...bowlNoDate, seed: '4301', images: ['bowling'], protectRegions: [] };
 
   const runA = await generate(inpAurora, { newProject: true, projectName: '自动设计 · 极北雪岛' });
   const runG34 = await generate(inpGlide34, {});
@@ -891,7 +941,7 @@ async function runMainDelivery(ctx) {
     if (['titleRegion', 'imageFraming', 'hierarchy'].filter((k) => a[k] !== b[k]).length < 2) aPairOk = false;
   }
   assert('交付的三张极光稿在标题区/取景/层次任意两稿至少差两项', aPairOk && chosenA.every((k) => !!aByKey[k]));
-  note('deliveredAurora', { project: proj1.name, projectId: pidArctic, variants: aVariants.map((v) => ({ layoutKey: v.design.layoutKey, variantId: v.variantId, name: v.name, axes: v.design.axes })), run: { runId: runA.runId, inputVersion: runA.inputVersion, seed: runA.seed }, files: ['极光3x4-三构图对照.png', '极光3x4-选中稿-原尺寸.png', ...chosenA.map((k) => `极光3x4-${aByKey[k].design.familyLabel}.png`), '极光3x4-选中稿-工程.json'], rejected: aRunSummary?.rejected || [] });
+  note('deliveredAurora', { purpose: '交付工程 JSON / 三构图对照图 / 原尺寸 PNG 所用的 run（种子 4101）', project: proj1.name, projectId: pidArctic, variants: aVariants.map((v) => ({ layoutKey: v.design.layoutKey, variantId: v.variantId, name: v.name, axes: v.design.axes })), run: { runId: runA.runId, inputVersion: runA.inputVersion, seed: runA.seed }, interactionRunId: (evidence.auroraInteractionRun && evidence.auroraInteractionRun.runId) || null, files: ['极光3x4-三构图对照.png', '极光3x4-选中稿-原尺寸.png', ...chosenA.map((k) => `极光3x4-${aByKey[k].design.familyLabel}.png`), '极光3x4-选中稿-工程.json'], rejected: aRunSummary?.rejected || [] });
 
   // 2) 滑翔主体保护 3:4 / 9:16 对照 + 原尺寸 + 保护区校验图
   const glideDeliver = {};
@@ -1068,12 +1118,18 @@ async function finalize(chromeVersion = 'unknown', chromePath = '') {
     environment: {
       browser: chromeVersion,
       chromePath,
-      viewport: '1720x1120',
+      viewport: '1720×977（Emulation 覆盖 1720×977，与交付截图同尺寸）',
       fonts: 'Noto Sans CJK SC / Noto Serif CJK SC / Noto Sans Mono CJK SC（系统字体；缺省回退由阶段 03 字体目录处理）',
-      seeds: [4101, 4201, 4202, 4301, 4302, 5101, 5102, 5103, 5201, 5202, 5301, 5302],
+      seeds: [4101, 4201, 4202, 4301, 5101, 5102, 5103, 5201, 5202, 5301],
       node: process.version,
       dependencies: '零第三方依赖，仅 Node 内置模块与原生 Canvas',
     },
+    notCovered: [
+      { item: '真实大样张（≥4K）自动设计耗时与内存', status: 'not-tested', reason: '本轮仅 3:4 / 9:16 / 16:9 常用尺寸' },
+      { item: 'Firefox / Safari 下的候选比较页', status: 'not-tested', reason: '仅无头 Chrome 实测' },
+      { item: '人工审美排序权重', status: 'not-tested', reason: '排序按版式定义顺序，未做 A/B 偏好实验' },
+    ],
+    status: failed.length ? '存在未通过项' : '自动化项全部通过；含 3 项未测（见 notCovered）',
     summary: {
       total: results.length,
       passed: results.length - failed.length,
@@ -1094,7 +1150,7 @@ async function finalize(chromeVersion = 'unknown', chromePath = '') {
         '比较页：同尺寸缩略图并排、取舍说明与筛选记录可读；大图与进入精修流程正常',
       ],
       findings: [
-        '已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切；横向图窗标题块在可用区内垂直分布，图窗下划线到眉标 9:16 为 184px（要求 ≤220px）；活动信息分区面板按内容收缩到 23.5% 画高，信息列竖线贯通上下内边距，无大片空白与半截分隔线。',
+        '已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切；横向图窗标题块在可用区内垂直分布，图窗下划线到眉标 9:16 为 184px（要求 ≤220px），标题块到页脚线的下段空白 9:16 为 218px（要求 ≤260px，品牌水印折行吃满高度）；活动信息分区面板按内容收缩到 23.5% 画高，信息列竖线贯通上下内边距，无大片空白与半截分隔线。',
         '已人工查看 滑翔3x4/9x16-保护区校验.png：保护框按原图实测主体像素重标（伞翼 496,138→1100,310 含左右翼尖；狐狸 700,300→920,620 含头、身体、脚掌与雪球），两框均完整落在图窗内，距取景窗边缘按画宽 2% 留边（视觉余量约 2%–4%，伞翼左右各约 60px、狐狸下缘约 70px）；9:16 因主体过宽不再生成信息分区稿并在筛选记录中说明原因。',
         '已人工查看 保龄16x9-含日期/无日期.png 与日期增删对照：图窗比例改为贴合原图，左右边缘 HUD 圆形控件不再被裁成半圆；原尺寸下标题笔画与图像边缘干净，日期以独立行存在；去掉日期后仅少日期行、不留空框。',
         '已人工查看 240px 宽缩略图：主标题 21.9px 仍可读为「保龄粉碎」，保龄球道与狐狸主体可辨认。',

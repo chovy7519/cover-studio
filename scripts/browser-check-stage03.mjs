@@ -118,6 +118,11 @@ function dataUrlToBuffer(url) {
   return Buffer.from(url.split(',')[1], 'base64');
 }
 
+function pngSize(buffer) {
+  if (buffer.slice(1, 4).toString() !== 'PNG') return null;
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
 async function api(pathname, options = {}) {
   const res = await fetch(`${BASE}${pathname}`, options);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -212,10 +217,14 @@ async function main() {
   }
   await fs.rm(OUT, { recursive: true, force: true });
   await fs.mkdir(OUT, { recursive: true });
-  // 每次实测前重建阶段 03 三稿样例（只重建同名项目，保留阶段 01/02 项目）
-  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage03.mjs')], { cwd: ROOT, stdio: 'ignore' });
+  // 每次实测前在临时副本里重建阶段 03 三稿样例（保留阶段 01/02 项目），主作品集保持基线修订号
   await rmRf(COPY_DIR);
   await fs.cp(path.join(ROOT, 'portfolio'), COPY_DIR, { recursive: true });
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage03.mjs')], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, COVER_STUDIO_DATA_DIR: COPY_DIR },
+  });
 
   let server = await startServer(COPY_DIR);
   const profile = '/tmp/cover-studio-stage03-profile';
@@ -248,6 +257,7 @@ async function main() {
       if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map((a) => a.value || a.description).join(' '));
     });
 
+    evidence.userAgent = await cdp.evaluate('navigator.userAgent').catch(() => '');
     const portfolio = await api('/api/portfolio');
     const project = portfolio.projects.find((p) => p.name.includes('标题样张'));
     assert('作品集中存在阶段 03 标题样张样例项目', !!project, JSON.stringify(portfolio.projects.map((p) => p.name)));
@@ -356,6 +366,25 @@ async function main() {
     let t = await cdp.evaluate(`({ node: coverStudio.getNode('txt_title'), layout: coverStudio.getTextLayout('txt_title'), plate: coverStudio.getNode('shp_mist') })`);
     assert('调整字距 8→10：文字与关联底板同步放大', t.node.style.letterSpacing === 10 && t.node.transform.w > baseTitle.node.transform.w && approx(t.plate.transform.w, t.node.transform.w + 184, 0.2), JSON.stringify({ w: t.node.transform.w, pw: t.plate.transform.w }));
     const afterLsWidth = t.node.transform.w;
+
+    // 字重：800 → 300 实际用于排版并改变画面，恢复后画面一致
+    const weightPngBase = await cdp.evaluate('coverStudio.exportDataUrl()');
+    await setField('style', 'weight', 300);
+    t = await cdp.evaluate(`({ node: coverStudio.getNode('txt_title'), layout: coverStudio.getTextLayout('txt_title') })`);
+    const weightPngThin = await cdp.evaluate('coverStudio.exportDataUrl()');
+    assert(
+      '字重 800→300 写入图层并实际改变排版与画面',
+      t.node.style.weight === 300 && sha(dataUrlToBuffer(weightPngThin)) !== sha(dataUrlToBuffer(weightPngBase)),
+      JSON.stringify({ weight: t.node.style.weight, layoutWeight: t.layout?.weight ?? null })
+    );
+    await setField('style', 'weight', 800);
+    const weightPngBack = await cdp.evaluate('coverStudio.exportDataUrl()');
+    assert(
+      '字重恢复 800 后画面与改动前逐像素一致',
+      sha(dataUrlToBuffer(weightPngBack)) === sha(dataUrlToBuffer(weightPngBase)),
+      `back=${sha(dataUrlToBuffer(weightPngBack)).slice(0, 10)} base=${sha(dataUrlToBuffer(weightPngBase)).slice(0, 10)}`
+    );
+    evidence.weight = { base: 800, tried: 300, restored: 800 };
 
     await setField('style', 'lineHeight', 1.3);
     t = await cdp.evaluate(`({ node: coverStudio.getNode('txt_title'), layout: coverStudio.getTextLayout('txt_title') })`);
@@ -601,15 +630,48 @@ async function main() {
     const cOverflow = await cdp.evaluate(`({ title: coverStudio.getNode('txt_locked_title'), plate: coverStudio.getNode('shp_locked'), plan: coverStudio.planOverflow('txt_locked_title'), prompt: document.getElementById('selOverflow')?.textContent || '', flag: document.querySelector('#layerList .lp-row[data-node="txt_locked_title"] [data-flag="overflow"]')?.textContent || '' })`);
     assert('输入长标题后文字标记溢出，锁定底板保持原位', cOverflow.title.overflow === true && cOverflow.title.measure.overflow === true && JSON.stringify(cOverflow.plate.transform) === JSON.stringify(lockedPlateBefore), JSON.stringify({ t: cOverflow.title.transform, p: cOverflow.plate.transform }));
     assert('属性面板显示溢出提示与原因，图层列表显示溢出标记', /文字溢出关联底板/.test(cOverflow.prompt) && /已锁定，保持原位/.test(cOverflow.prompt) && cOverflow.flag.includes('溢出'), JSON.stringify({ prompt: cOverflow.prompt.slice(0, 160), flag: cOverflow.flag }));
-    assert('溢出时给出换行 / 缩字 / 加宽底板三种方案', cOverflow.plan.options.length === 3 && cOverflow.plan.options.map((o) => o.key).join(',') === 'wrap,shrink,widen' && cOverflow.plan.options.find((o) => o.key === 'widen').allowed === false && /锁定/.test(cOverflow.plan.options.find((o) => o.key === 'widen').reason), JSON.stringify(cOverflow.plan.options));
+    assert('溢出时给出换行 / 缩字 / 加宽底板三种方案（锁定底板也允许显式加宽）', cOverflow.plan.options.length === 3 && cOverflow.plan.options.map((o) => o.key).join(',') === 'wrap,shrink,widen' && cOverflow.plan.options.find((o) => o.key === 'widen').allowed === true && /锁定/.test(cOverflow.plan.options.find((o) => o.key === 'widen').reason), JSON.stringify(cOverflow.plan.options));
     const domOptions = await cdp.evaluate(`({
       previewWrap: !!document.querySelector('[data-overflow-preview="wrap"]') && !document.querySelector('[data-overflow-preview="wrap"]').disabled,
       previewShrink: !!document.querySelector('[data-overflow-preview="shrink"]') && !document.querySelector('[data-overflow-preview="shrink"]').disabled,
-      applyWiden: !!document.querySelector('[data-overflow-apply="widen"]') && document.querySelector('[data-overflow-apply="widen"]').disabled,
-      previewWidenDisabled: document.querySelector('[data-overflow-preview="widen"]')?.disabled === true,
+      applyWiden: !!document.querySelector('[data-overflow-apply="widen"]') && !document.querySelector('[data-overflow-apply="widen"]').disabled,
       text: document.querySelector('#selOverflow')?.textContent || ''
     })`);
-    assert('三种方案的预览/应用按钮按锁定状态启用或禁用', domOptions.previewWrap && domOptions.previewShrink && domOptions.applyWiden && domOptions.previewWidenDisabled && /换行/.test(domOptions.text) && /缩字/.test(domOptions.text) && /加宽底板/.test(domOptions.text), JSON.stringify(domOptions));
+    assert('三种方案的预览/应用按钮均可用（加宽底板为显式确认）', domOptions.previewWrap && domOptions.previewShrink && domOptions.applyWiden && /换行/.test(domOptions.text) && /缩字/.test(domOptions.text) && /加宽底板/.test(domOptions.text), JSON.stringify(domOptions));
+
+    // 加宽底板实际应用：锁定短底板溢出时点「应用加宽底板」，底板按文字放大并能撤销
+    await cdp.evaluate(`coverStudio.editor.selectNodes(['txt_locked_title'])`);
+    await sleep(200);
+    const widenPlan = await cdp.evaluate(`coverStudio.planOverflow('txt_locked_title')`);
+    const widenBefore = await cdp.evaluate(`coverStudio.getNode('shp_locked').transform`);
+    const widenBtnState = await cdp.evaluate(`(() => { const el = document.querySelector('[data-overflow-apply="widen"]'); return el ? { exists: true, disabled: el.disabled } : { exists: false, disabled: true }; })()`);
+    await cdp.evaluate(`coverStudio.applyOverflow('txt_locked_title', 'widen')`);
+    await sleep(380);
+    const widenAfter = await cdp.evaluate(`({ title: coverStudio.getNode('txt_locked_title'), plate: coverStudio.getNode('shp_locked') })`);
+    assert(
+      '「加宽底板」实际生效：底板按文字放大、文字收进底板且底板仍保持锁定',
+      widenPlan.options.find((o) => o.key === 'widen').allowed === true &&
+        widenBtnState.exists && widenBtnState.disabled === false &&
+        widenAfter.plate.transform.w > widenBefore.w + 4 &&
+        widenAfter.title.overflow === false &&
+        widenAfter.plate.locked === true &&
+        widenAfter.title.style.plateId === 'shp_locked',
+      JSON.stringify({ plan: widenPlan.options.find((o) => o.key === 'widen'), before: widenBefore, after: widenAfter.plate.transform, ov: widenAfter.title.overflow })
+    );
+    evidence.widen = { before: widenBefore, after: widenAfter.plate.transform, overflowAfter: widenAfter.title.overflow };
+    // 撤销刚才的加宽（只撤一步，避免把更早的「输入长标题」也撤掉）
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(320);
+    await cdp.evaluate(`coverStudio.editor.selectNodes(['txt_locked_title'])`);
+    await sleep(200);
+    const widenUndone = await cdp.evaluate(`({ plate: coverStudio.getNode('shp_locked'), title: coverStudio.getNode('txt_locked_title') })`);
+    assert(
+      '撤销加宽后回到锁定短底板与溢出提示（后续用例基线不变）',
+      widenUndone.plate.locked === true &&
+        JSON.stringify(widenUndone.plate.transform) === JSON.stringify(lockedPlateBefore) &&
+        widenUndone.title.overflow === true,
+      JSON.stringify({ plate: widenUndone.plate.transform, locked: widenUndone.plate.locked, ov: widenUndone.title.overflow })
+    );
     const cBaselineUrl = await exportUrl();
     await cdp.evaluate(`document.querySelector('[data-overflow-preview="wrap"]').click()`);
     await sleep(320);
@@ -677,6 +739,13 @@ async function main() {
     // ── 8. 保存后重启服务，逐项重开核对 ───────────────────
     const preA = await cdp.evaluate(`({ state: coverStudio.getState(), title: coverStudio.getNode('txt_title'), poster: coverStudio.getNode('txt_poster'), plate: coverStudio.getNode('shp_mist'), layout: coverStudio.getTextLayout('txt_title') })`);
     const preAUrl = await exportUrl();
+    await fs.writeFile(path.join(OUT, '重开前-A稿.png'), dataUrlToBuffer(preAUrl));
+    evidence.seeds = {
+      engineSeed: preA.state.seed,
+      posterFxSeed: preA.poster.style.fxSeed,
+      note: '字效种子：显式 fxSeed=31009 优先，其余文字节点由 engine.seed + nodeId 稳定推导',
+      textSeeds: (preA.state.layers || []).filter((n) => n.type === 'text').map((n) => ({ nodeId: n.nodeId, fxSeed: n.style?.fxSeed ?? null })),
+    };
     evidence.aRevision = (await api(`/api/projects/${pid}/variants/${varA.variantId}`)).engine.revision;
     await stopServer(server);
     server = await startServer(COPY_DIR);
@@ -734,11 +803,20 @@ async function main() {
     } catch {}
     chrome.kill('SIGTERM');
     await stopServer(server);
-    await fs.rm(COPY_DIR, { recursive: true, force: true });
+    // /tmp 偶发 EAGAIN，交给带重试的 rmRf，避免清理失败盖掉真正的断言错误
+    await rmRf(COPY_DIR);
   }
 
-  // ── 9. 主作品集整理：贴合实测字框、保存缩略图并生成交付物 ──
-  server = await startServer(null);
+  // ── 9. 整理交付：在副本里贴合实测字框、保存缩略图并生成交付物（仓库 portfolio/ 保持基线） ──
+  const CURATE_DIR = '/tmp/cover-studio-stage03-curate';
+  await rmRf(CURATE_DIR);
+  await fs.cp(path.join(ROOT, 'portfolio'), CURATE_DIR, { recursive: true });
+  execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage03.mjs')], {
+    cwd: ROOT,
+    stdio: 'ignore',
+    env: { ...process.env, COVER_STUDIO_DATA_DIR: CURATE_DIR },
+  });
+  server = await startServer(CURATE_DIR);
   const chrome2 = spawn(
     chromeBin,
     [
@@ -805,7 +883,7 @@ async function main() {
     await fs.writeFile(path.join(OUT, '标题样张-缩略图.png'), dataUrlToBuffer(thumbUrl));
     await cdp2.screenshot(path.join(OUT, 'app-stage03-specimen.png'));
     await fs.copyFile(
-      path.join(ROOT, 'portfolio/projects', project.projectId, 'variants', a.variantId, 'draft.json'),
+      path.join(CURATE_DIR, 'projects', project.projectId, 'variants', a.variantId, 'draft.json'),
       path.join(OUT, '标题样张-工程.json')
     );
     // 另存缺字体与锁定底板两稿的截图证据
@@ -831,12 +909,47 @@ async function main() {
     } catch {}
     chrome2.kill('SIGTERM');
     await stopServer(server);
+    await rmRf(CURATE_DIR);
   }
 
   const failed = results.filter((r) => !r.ok);
+  const deliverables = [];
+  for (const entry of (await fs.readdir(OUT, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isFile() || entry.name === 'report.json') continue;
+    const buf = await fs.readFile(path.join(OUT, entry.name));
+    const size = entry.name.endsWith('.png') ? pngSize(buf) : null;
+    deliverables.push({ file: entry.name, kind: entry.name.endsWith('.png') ? 'image/png' : 'application/json', bytes: buf.length, width: size?.width, height: size?.height });
+  }
   await fs.writeFile(
     path.join(OUT, 'report.json'),
-    `${JSON.stringify({ stage: '03 专业排印与标题特效', ranAt: new Date().toISOString(), browser: 'Chrome headless', viewport: '1720x1120', fontEnv: 'Noto Sans/Serif/Mono CJK SC', results, evidence }, null, 2)}\n`
+    `${JSON.stringify(
+      {
+        stage: '03 专业排印与标题特效',
+        ranAt: new Date().toISOString(),
+        environment: {
+          node: process.version,
+          browser: evidence.userAgent || 'Chrome headless',
+          chromePath: chromeBin,
+          viewport: '1720×1120（Emulation 覆盖 1720×1120）',
+          fontEnv: 'Noto Sans/Serif/Mono CJK SC；锐字真言体缺失用于验证回退',
+          dataDir: '临时副本（/tmp/cover-studio-stage03-copy），仓库 portfolio/ 保持基线',
+          seeds: evidence.seeds || null,
+          dependencies: '零第三方依赖，仅 Node 内置模块',
+        },
+        status: failed.length ? '存在未通过项' : '自动化项全部通过；含 3 项未测（见 notCovered）',
+        summary: { total: results.length, passed: results.length - failed.length, failed: failed.length },
+        notCovered: [
+          { item: '真实商用字体文件（锐字真言体等）内的字形渲染', status: 'not-tested', reason: '仓库不含商用字体，缺字体回退路径已测' },
+          { item: 'Firefox / Safari 字体回退与 Canvas 字距差异', status: 'not-tested', reason: '仅无头 Chrome 实测' },
+          { item: 'RTL / 阿拉伯文等双向排版', status: 'not-tested', reason: '当前范围为中英混排与横竖排' },
+        ],
+        deliverables,
+        results,
+        evidence,
+      },
+      null,
+      2
+    )}\n`
   );
   console.log(`\n阶段 03 浏览器验收：${results.length - failed.length}/${results.length} 通过`);
   if (failed.length) process.exitCode = 1;

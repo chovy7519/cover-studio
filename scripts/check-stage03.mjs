@@ -142,6 +142,10 @@ function checks() {
   const nText = normalized.find((n) => n.nodeId === 'txt_title');
   assert('文字节点保留新排印与字效字段', nText.style.font === 'ruizi' && nText.style.vertical === true && nText.style.fx.gradient.on === true);
   assert('不存在的 plateId 在规范化时被清空', nText.style.plateId === null);
+  const wLight = normalizeLayers([textNode({ style: { weight: 50 } })])[0];
+  const wHeavy = normalizeLayers([textNode({ style: { weight: 1200 } })])[0];
+  const wDefault = normalizeLayers([textNode({ style: { weight: undefined } })])[0];
+  assert('字重按 100–900 归一，缺省 800', wLight.style.weight === 100 && wHeavy.style.weight === 900 && wDefault.style.weight === 800, JSON.stringify({ light: wLight.style.weight, heavy: wHeavy.style.weight, def: wDefault.style.weight }));
   const valid = normalizeLayers([textNode(), plateNode()]);
   assert('合法关联底板通过校验', validateLayers(valid, null).length === 0, validateLayers(valid, null).join('；'));
   const badRef = [textNode({ style: { plateId: 'shp_none' } })];

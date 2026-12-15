@@ -1,0 +1,146 @@
+{
+  "projectId": "prj_mxp0shoj561a1866",
+  "name": "协作交接 · 极北雪岛",
+  "brand": {
+    "name": "大千世界",
+    "badge": "3D",
+    "kicker": "MYRIAD // WORLD",
+    "scanTag": "MYRIAD_HANDOFF_SCAN",
+    "watermark": "MYRIAD"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxp0shomb93500f9",
+      "name": "05 协作交接样张",
+      "presetKey": "myriadArctic",
+      "note": "A 交接样张 / B 同步目标 / C 蒙版遮挡",
+      "createdAt": "2026-12-15T18:13:30.886Z"
+    }
+  ],
+  "designRuns": [],
+  "createdAt": "2026-12-15T18:13:30.883Z",
+  "updatedAt": "2026-12-15T18:18:03.060Z",
+  "handoffs": [
+    {
+      "handoffId": "hdo_mxp0shszc0b29d25",
+      "variantId": "var_mxp0shsg06ab6993",
+      "variantName": "A稿 · 交接样张",
+      "revision": 1,
+      "aspectKey": "3:4",
+      "packageId": "hdo_mxp0shszc0b29d25",
+      "compatible": "cover-studio.handoff",
+      "formatVersion": 1,
+      "checksum": "60ea0ec5",
+      "createdAt": "2026-12-15T18:13:31.044Z",
+      "path": "handoffs/hdo_mxp0shszc0b29d25/",
+      "permissions": {
+        "fields": [
+          "text",
+          "style",
+          "transform",
+          "asset",
+          "mask"
+        ],
+        "allowedNodeIds": [
+          "shp_post",
+          "txt_title",
+          "txt_kicker",
+          "grp_titles",
+          "txt_stamp",
+          "grp_logo",
+          "img_logo",
+          "img_art"
+        ],
+        "allowAllNodes": false,
+        "allowNewNodes": true,
+        "allowNewLayout": true,
+        "note": "只允许改邮戳与标题文案；标志已锁定，另排一稿会作为独立候选导入。"
+      },
+      "assetCount": 6,
+      "maskCount": 0,
+      "missingAssets": [],
+      "lockedNodeIds": [
+        "txt_stamp",
+        "grp_logo",
+        "img_logo",
+        "txt_logo"
+      ]
+    }
+  ],
+  "handoffReturns": [
+    {
+      "returnId": "ret_mxp0shzgf1edb889",
+      "handoffId": "hdo_mxp0shszc0b29d25",
+      "receivedAt": "2026-12-15T18:13:31.277Z",
+      "author": "外部助手 · 邮戳委托",
+      "note": "只换了雪山邮戳",
+      "sourceName": "r01-postmark-only.json",
+      "receivedFrom": "",
+      "baseRevision": 1,
+      "changes": 1,
+      "nodes": 0,
+      "layout": null,
+      "file": "handoffs/hdo_mxp0shszc0b29d25/returns/ret_mxp0shzgf1edb889.json"
+    },
+    {
+      "returnId": "ret_mxp0ybov568c3b96",
+      "handoffId": "hdo_mxp0shszc0b29d25",
+      "receivedAt": "2026-12-15T18:18:03.057Z",
+      "author": "外部助手 · 邮戳委托",
+      "note": "只换了雪山邮戳",
+      "sourceName": "r01-postmark-only.json",
+      "receivedFrom": "",
+      "baseRevision": 1,
+      "changes": 1,
+      "nodes": 0,
+      "layout": null,
+      "file": "handoffs/hdo_mxp0shszc0b29d25/returns/ret_mxp0ybov568c3b96.json"
+    }
+  ],
+  "handoffAdoptions": [
+    {
+      "adoptionId": "adp_mxp0shzk3a2802ec",
+      "handoffId": "hdo_mxp0shszc0b29d25",
+      "returnId": "ret_mxp0shzgf1edb889",
+      "variantId": "var_mxp0shsg06ab6993",
+      "revision": 1,
+      "adoptedAt": "2026-12-15T18:13:31.280Z",
+      "accepted": [
+        {
+          "key": "change:shp_post",
+          "nodeId": "shp_post",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "skipped": [],
+      "newVariantId": null,
+      "note": ""
+    },
+    {
+      "adoptionId": "adp_mxp0yboz4b6a26d5",
+      "handoffId": "hdo_mxp0shszc0b29d25",
+      "returnId": "ret_mxp0ybov568c3b96",
+      "variantId": "var_mxp0shsg06ab6993",
+      "revision": 1,
+      "adoptedAt": "2026-12-15T18:18:03.060Z",
+      "accepted": [
+        {
+          "key": "change:shp_post",
+          "nodeId": "shp_post",
+          "fields": [
+            "text"
+          ]
+        }
+      ],
+      "skipped": [],
+      "newVariantId": null,
+      "note": ""
+    }
+  ]
+}

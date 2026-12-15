@@ -1,0 +1,30 @@
+{
+  "projectId": "prj_mxozyivzcf45bc6a",
+  "name": "爪爪网球",
+  "brand": {
+    "name": "爪爪网球",
+    "badge": "3D",
+    "kicker": "STATION // DEVLOG",
+    "scanTag": "PAWCOURT_SCAN",
+    "watermark": "PAWCOURT"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxozyiw07f964c17",
+      "name": "开发日志 01",
+      "presetKey": "xhsTriptych",
+      "note": "三座球场实机截图",
+      "createdAt": "2026-12-15T17:50:12.768Z"
+    }
+  ],
+  "designRuns": [],
+  "createdAt": "2026-12-15T17:50:12.767Z",
+  "updatedAt": "2026-12-15T17:50:12.772Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

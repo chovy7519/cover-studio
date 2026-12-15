@@ -1,0 +1,17 @@
+{
+  "assetId": "ast_sticker05",
+  "kind": "upload",
+  "versions": [
+    {
+      "assetId": "ast_sticker05",
+      "kind": "upload",
+      "version": 1,
+      "path": "assets/ast_sticker05/v1.png",
+      "mime": "image/png",
+      "width": 240,
+      "height": 240,
+      "filename": "sticker05.png",
+      "createdAt": "2026-12-15T18:13:31.001Z"
+    }
+  ]
+}

@@ -258,8 +258,9 @@ function runChecks(ctx, built) {
       const box = { x: main.transform.x, y: main.transform.y, w: main.transform.w, h: main.transform.h };
       const vis = visibleSourceRect(box, primaryImg, main.style);
       const fullSource = vis.x <= 0.5 && vis.y <= 0.5 && vis.w >= primaryImg.width - 0.5 && vis.h >= primaryImg.height - 0.5;
-      // 留边按画宽 2% 计（视觉余量约 2%–4%），兼顾竖版与横版
-      const pad = Math.max(8, Math.round(W * 0.02));
+      // 留边按画宽 2% 计：先换算成源图像素，保证画布上的视觉留边真正 ≥2%
+      const scale = box.w / Math.max(1, vis.w);
+      const pad = Math.max(8, Math.round((W * 0.02) / (scale || 1)));
       const tight = fullSource
         ? []
         : regions.filter(
@@ -273,8 +274,8 @@ function runChecks(ctx, built) {
       marginDetail = marginOk
         ? fullSource
           ? '取景包含整张原图，主体四周自然留边'
-          : `${regions.map((r) => r.label).join('、')} 距取景窗边缘至少 ${pad}px`
-        : `主体贴边：${tight.map((r) => r.label).join('、')} 距取景窗边缘不足 ${pad}px，翼尖/脚掌可能被切`;
+          : `${regions.map((r) => r.label).join('、')} 距取景窗边缘至少画宽 2%（约 ${pad} 源图 px）`
+        : `主体贴边：${tight.map((r) => r.label).join('、')} 距取景窗边缘不足画宽 2%（约 ${pad} 源图 px），翼尖/脚掌可能被切`;
     }
   }
   push('subjectMargin', '主体与取景窗留边', marginOk, marginDetail);

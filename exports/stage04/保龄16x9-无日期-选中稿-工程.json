@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxozaabe9509f566",
-  "variantId": "var_mxozaapa0c3018a8",
+  "projectId": "prj_mxp0zil506bfb898",
+  "variantId": "var_mxp0zj0z6f090a53",
   "revision": 1,
-  "name": "16:9 · 横版信息构图 · 8e56 / 4302",
+  "name": "16:9 · 横版信息构图 · 8e56 / 4301",
   "presetKey": null,
-  "seed": 4302,
+  "seed": 4301,
   "activeAspect": "16:9",
-  "createdAt": "2026-12-15T17:31:22.414Z",
-  "updatedAt": "2026-12-15T17:31:22.414Z",
+  "createdAt": "2026-12-15T18:18:59.219Z",
+  "updatedAt": "2026-12-15T18:18:59.219Z",
   "assets": [
     {
       "assetId": "bowling",
@@ -161,7 +161,7 @@
           "transform": {
             "x": 847,
             "y": 786,
-            "w": 225,
+            "w": 199,
             "h": 8,
             "rotate": 0
           },
@@ -195,7 +195,7 @@
           "visible": true,
           "locked": false,
           "transform": {
-            "x": 57,
+            "x": 59,
             "y": 130,
             "w": 710,
             "h": 343,
@@ -212,7 +212,7 @@
           "visible": true,
           "locked": false,
           "transform": {
-            "x": 57,
+            "x": 59,
             "y": 194,
             "w": 710,
             "h": 186,
@@ -300,7 +300,7 @@
             "missingFont": false,
             "fontKey": "display",
             "fallbackKey": null,
-            "fxSeed": 533202,
+            "fxSeed": 36710,
             "overflow": false
           },
           "overflow": false
@@ -316,7 +316,7 @@
           "transform": {
             "x": 59,
             "y": 402,
-            "w": 213,
+            "w": 166,
             "h": 7,
             "rotate": 0
           },
@@ -438,7 +438,7 @@
             "missingFont": false,
             "fontKey": "mono",
             "fallbackKey": null,
-            "fxSeed": 9507,
+            "fxSeed": 768658,
             "overflow": false
           },
           "overflow": false
@@ -540,7 +540,7 @@
             "missingFont": false,
             "fontKey": "display",
             "fallbackKey": null,
-            "fxSeed": 880832,
+            "fxSeed": 578971,
             "overflow": false
           },
           "overflow": false
@@ -659,7 +659,7 @@
             "missingFont": false,
             "fontKey": "mono",
             "fallbackKey": null,
-            "fxSeed": 296312,
+            "fxSeed": 43854,
             "overflow": false
           },
           "overflow": false
@@ -761,7 +761,7 @@
             "missingFont": false,
             "fontKey": "mono",
             "fallbackKey": null,
-            "fxSeed": 801613,
+            "fxSeed": 468627,
             "overflow": false
           },
           "overflow": false
@@ -822,9 +822,9 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxozaajh4d1bdc63",
+        "runId": "dsg_mxp0ziub57079f3f",
         "inputVersion": "8e56939a",
-        "seed": 4302,
+        "seed": 4301,
         "layoutKey": "landscapeInfo",
         "familyLabel": "横版信息构图",
         "description": "左侧信息栏承载标题/期号/日期，右侧横幅图窗保留主体。",
@@ -913,7 +913,7 @@
         },
         "titleSize": 175,
         "titleBox": {
-          "x": 57,
+          "x": 59,
           "y": 194,
           "w": 710,
           "h": 186
@@ -937,7 +937,7 @@
           "brandKicker": "BOWLING // SANTORINI",
           "scanTag": "BOWL_2026",
           "accent": "#ffb703",
-          "seed": 4302,
+          "seed": 4301,
           "width": 1920,
           "height": 1080,
           "aspectKey": "16:9",

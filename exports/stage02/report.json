@@ -1,6 +1,141 @@
 {
   "stage": "02 自由编辑与图层",
-  "ranAt": "2026-12-15T17:14:21.283Z",
+  "ranAt": "2026-12-15T17:51:05.028Z",
+  "environment": {
+    "node": "v22.23.4",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "chromePath": "/opt/google/chrome/chrome",
+    "viewport": "1720×1120（Emulation 覆盖 1720×1120）",
+    "dataDir": "临时副本（/tmp/cover-studio-stage02-copy 与 -curate），仓库 portfolio/ 保持基线 R1",
+    "seeds": [
+      2026
+    ],
+    "seedNote": "阶段 02 样例工程 seed=2026（用于字效种子推导），三稿共用同一种子",
+    "dependencies": "零第三方依赖，仅 Node 内置模块"
+  },
+  "summary": {
+    "total": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "notCovered": [
+    {
+      "item": "Firefox / Safari 图层命中测试",
+      "status": "not-tested",
+      "reason": "仅无头 Chrome 实测"
+    },
+    {
+      "item": "触控板/触摸屏多点手势",
+      "status": "not-tested",
+      "reason": "仅鼠标拖拽与滚轮模拟"
+    },
+    {
+      "item": "超大图层树（>500 图层）性能",
+      "status": "not-tested",
+      "reason": "样例为 12 图层量级"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "拆组后.png",
+      "kind": "image/png",
+      "bytes": 1832283,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "拆组前.png",
+      "kind": "image/png",
+      "bytes": 1832092,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "同步后-A稿（源稿未变）.png",
+      "kind": "image/png",
+      "bytes": 1824692,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "同步后-B稿.png",
+      "kind": "image/png",
+      "bytes": 1805026,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "同步前-B稿.png",
+      "kind": "image/png",
+      "bytes": 1797005,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "隐藏副标题.png",
+      "kind": "image/png",
+      "bytes": 1812265,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "A稿-工程.json",
+      "kind": "application/json",
+      "bytes": 17233
+    },
+    {
+      "file": "app-A-layers.png",
+      "kind": "image/png",
+      "bytes": 877853,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-C-locked.png",
+      "kind": "image/png",
+      "bytes": 885588,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-deliverable-A.png",
+      "kind": "image/png",
+      "bytes": 767821,
+      "width": 1720,
+      "height": 977
+    },
+    {
+      "file": "app-op-align.png",
+      "kind": "image/png",
+      "bytes": 890662,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-reloaded-A.png",
+      "kind": "image/png",
+      "bytes": 897459,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "app-sync-modal.png",
+      "kind": "image/png",
+      "bytes": 540776,
+      "width": 1720,
+      "height": 1120
+    },
+    {
+      "file": "B稿-工程.json",
+      "kind": "application/json",
+      "bytes": 17213
+    },
+    {
+      "file": "C稿-工程.json",
+      "kind": "application/json",
+      "bytes": 17223
+    }
+  ],
   "results": [
     {
       "name": "作品集中存在阶段 02 三稿样例项目",
@@ -69,6 +204,26 @@
     },
     {
       "name": "拆组前后导出画面差异 < 0.2%（仅抗锯齿级别，无位移跳动）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重组：三个标题合并进同一分组，子项画面坐标不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "隐藏副标题：该图层 visible=false、画面变化且其他标题不动",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "恢复显示后导图与隐藏前逐像素一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消重组后三个标题回到根层级（后续基线不变）",
       "ok": true,
       "detail": ""
     },
@@ -346,11 +501,56 @@
       "name": "同步边界测试后 B 稿恢复原状态",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "交付 A/B/C 三份可编辑工程 JSON（含 revision、图层与画幅）",
+      "ok": true,
+      "detail": ""
     }
   ],
   "evidence": {
-    "projectId": "prj_mxoyno4k2cc85e58",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "projectId": "prj_mxozyt2h1c5bb085",
     "splitPixelDiff": 401,
+    "regroup": {
+      "groupId": "grp_mxozyxvbrsmd",
+      "children": [
+        "node_title",
+        "node_series",
+        "node_subtitle"
+      ],
+      "bounds": {
+        "title": {
+          "x": 114.15327602607823,
+          "y": 961.2835552269482,
+          "width": 526.3134479478435,
+          "height": 312.7128895461035,
+          "cx": 377.31,
+          "cy": 1117.6399999999999
+        },
+        "series": {
+          "x": 174.56267373599417,
+          "y": 915.1500509992454,
+          "width": 331.49465252801167,
+          "height": 158.03989800150907,
+          "cx": 340.31,
+          "cy": 994.17
+        },
+        "subtitle": {
+          "x": 106.22599113662726,
+          "y": 1106.8703114649209,
+          "width": 529.3680177267454,
+          "height": 226.71937707015832,
+          "cx": 370.90999999999997,
+          "cy": 1220.23
+        }
+      }
+    },
+    "visibility": {
+      "hidden": false,
+      "restored": true,
+      "hiddenDiffers": true
+    },
     "editOps": {
       "scale": {
         "before": 820,
@@ -387,10 +587,37 @@
       "after": "极北雪岛滑翔记",
       "size": 100
     },
-    "finalRevision": 7,
+    "finalRevision": 6,
     "syncEdge": {
       "ambiguous": "× B稿 · 小字号 已跳过 · 匹配不唯一 角色「title」匹配到 2 个标题，无法确定同步对象",
       "missing": "× B稿 · 小字号 已跳过 · 缺少标题 缺少角色为「title」的标题"
-    }
-  }
+    },
+    "deliverableEngines": [
+      {
+        "file": "A稿-工程.json",
+        "variantId": "var_mxozzik05935c860",
+        "revision": 2,
+        "name": "A稿 · 标准标题",
+        "aspect": "3:4",
+        "layers": 8
+      },
+      {
+        "file": "B稿-工程.json",
+        "variantId": "var_mxozzik570a3660e",
+        "revision": 2,
+        "name": "B稿 · 小字号",
+        "aspect": "3:4",
+        "layers": 8
+      },
+      {
+        "file": "C稿-工程.json",
+        "variantId": "var_mxozzik8cf410c52",
+        "revision": 2,
+        "name": "C稿 · 锁定标题",
+        "aspect": "3:4",
+        "layers": 8
+      }
+    ]
+  },
+  "status": "自动化项全部通过；含 3 项未测（见 notCovered）"
 }

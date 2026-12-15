@@ -29,6 +29,10 @@ async function resolveChrome() {
 }
 const BASE_DIR = path.join(ROOT, 'exports/baseline');
 const DATA_COPY = '/tmp/cover-studio-stage01-copy';
+// 主实测在副本上跑：仓库内 portfolio/ 只作为基线，不被测试改写修订号
+const DATA_RUN = '/tmp/cover-studio-stage01-run';
+// 越界写入测试用的目录外落点（在数据根之外，检查服务端没有把文件写出来）
+const COPY_ESCAPE_DIR = '/tmp/cover-studio-stage01-escape';
 
 const results = [];
 const evidence = {};
@@ -147,6 +151,11 @@ function dataUrlToBuffer(dataUrl) {
   return Buffer.from(dataUrl.split(',')[1], 'base64');
 }
 
+function pngSize(buffer) {
+  if (buffer.slice(1, 4).toString() !== 'PNG') return null;
+  return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+}
+
 async function main() {
   const chromeBin = await resolveChrome();
   if (!chromeBin) {
@@ -158,8 +167,10 @@ async function main() {
   await fs.mkdir(BASE_DIR, { recursive: true });
   await fs.mkdir(path.join(ROOT, 'baseline'), { recursive: true });
   await fs.rm(DATA_COPY, { recursive: true, force: true });
+  await fs.rm(DATA_RUN, { recursive: true, force: true });
+  await fs.cp(path.join(ROOT, 'portfolio'), DATA_RUN, { recursive: true });
 
-  let server = startServer();
+  let server = startServer(DATA_RUN);
   await waitFor(async () => (await fetch(`${BASE}/api/health`)).ok, '本地服务就绪');
 
   const profileDir = '/tmp/cover-studio-chrome-profile';
@@ -241,17 +252,56 @@ async function main() {
 
     // 导出命名 + 辅助线：导出文件带项目/稿件/画幅/像素名，画面有辅助线时导出仍不带辅助线
     const cleanHash = sha(dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
+    // 辅助线前后对比：先存关闭态画布，再开启辅助线截图，最后在页面内拼成对照图
+    const guidesOffUrl = await cdp.evaluate(`(() => {
+      const c = document.getElementById('posterCanvas');
+      const o = document.createElement('canvas');
+      o.width = c.width; o.height = c.height;
+      o.getContext('2d').drawImage(c, 0, 0);
+      window.__guidesOff = o;
+      return o.toDataURL('image/png');
+    })()`);
+    await fs.writeFile(path.join(OUT, '辅助线-关闭.png'), dataUrlToBuffer(guidesOffUrl));
     await cdp.evaluate(`(() => { const el = document.getElementById('safeZoneToggle'); el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
     await sleep(300);
     await cdp.screenshot(path.join(OUT, 'app-safezone-on.png'));
-    const guideScreenshotDiff = await cdp.evaluate(`(() => { const c = document.getElementById('posterCanvas'); return c ? c.width : 0; })()`);
+    const guidesOnUrl = await cdp.evaluate(`(() => { const c = document.getElementById('posterCanvas'); const o = document.createElement('canvas'); o.width = c.width; o.height = c.height; o.getContext('2d').drawImage(c, 0, 0); return o.toDataURL('image/png'); })()`);
+    await fs.writeFile(path.join(OUT, '辅助线-开启.png'), dataUrlToBuffer(guidesOnUrl));
+    const guideCompareUrl = await cdp.evaluate(`(() => {
+      const off = window.__guidesOff;
+      const on = new Image();
+      return new Promise((resolve) => {
+        on.onload = () => {
+          const cellW = 560;
+          const scale = cellW / off.width;
+          const cellH = Math.round(off.height * scale);
+          const pad = 24, labelH = 38;
+          const out = document.createElement('canvas');
+          out.width = pad * 2 + cellW * 2 + pad;
+          out.height = pad * 2 + cellH + labelH;
+          const ctx = out.getContext('2d');
+          ctx.fillStyle = '#0b1117';
+          ctx.fillRect(0, 0, out.width, out.height);
+          ctx.drawImage(off, pad, pad + labelH, cellW, cellH);
+          ctx.drawImage(on, pad * 2 + cellW, pad + labelH, cellW, cellH);
+          ctx.fillStyle = '#cbd5e1';
+          ctx.font = '600 20px "Noto Sans CJK SC", sans-serif';
+          ctx.fillText('辅助线关闭（导出基准）', pad + 4, pad + 26);
+          ctx.fillText('辅助线开启（导出仍无辅助线）', pad * 2 + cellW + 4, pad + 26);
+          resolve(out.toDataURL('image/png'));
+        };
+        on.src = '${guidesOnUrl}';
+      });
+    })()`);
+    await fs.writeFile(path.join(OUT, '辅助线-前后对比.png'), dataUrlToBuffer(guideCompareUrl));
+    const guideScreenshotDiff = sha(dataUrlToBuffer(guidesOffUrl)) !== sha(dataUrlToBuffer(guidesOnUrl)) ? 1 : 0;
     const withGuideHash = sha(dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
     await cdp.evaluate(`(() => { const el = document.getElementById('safeZoneToggle'); el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
     await sleep(200);
     assert(
       '画面显示辅助线时导出图仍无辅助线（与关闭辅助线时逐像素一致）',
-      cleanHash === withGuideHash && guideScreenshotDiff > 0,
-      `clean=${cleanHash.slice(0, 10)} guide=${withGuideHash.slice(0, 10)}`
+      cleanHash === withGuideHash && guideScreenshotDiff === 1,
+      `clean=${cleanHash.slice(0, 10)} guide=${withGuideHash.slice(0, 10)} screenDiff=${guideScreenshotDiff}`
     );
 
     const reopenUrl = await cdp.evaluate(
@@ -319,6 +369,23 @@ async function main() {
     );
     await cdp.screenshot(path.join(OUT, 'app-open-B.png'));
 
+    // 9:16 画幅：切换后导出 1080×1920，并在 B 稿保留独立 9:16 构图
+    await cdp.evaluate(`(() => { const el = document.getElementById('aspectSelect'); el.value = '1080x1920'; el.onchange({ target: el }); })()`);
+    await waitFor(async () => (await cdp.evaluate('coverStudio.getState().width')) === 1080, '切换到 9:16');
+    const portraitState = await cdp.evaluate('coverStudio.getState()');
+    const portraitBuf = dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()'));
+    const portraitSize = pngSize(portraitBuf);
+    await fs.writeFile(path.join(OUT, 'B-9x16.png'), portraitBuf);
+    await cdp.screenshot(path.join(OUT, 'app-9x16.png'));
+    assert(
+      '9:16 画幅导出为 1080×1920 的非空白 PNG',
+      portraitSize?.width === 1080 && portraitSize?.height === 1920 && portraitBuf.length > 50000,
+      JSON.stringify({ size: portraitSize, bytes: portraitBuf.length })
+    );
+    evidence.portrait916 = { size: portraitSize, bytes: portraitBuf.length, layout: portraitState.layout };
+    await cdp.evaluate(`(() => { const el = document.getElementById('aspectSelect'); el.value = '1200x1600'; el.onchange({ target: el }); })()`);
+    await waitFor(async () => (await cdp.evaluate('coverStudio.getState().width')) === 1200, '切回 3:4');
+
     const beforeUrl = await cdp.evaluate('coverStudio.exportDataUrl()');
     const beforeBuf = dataUrlToBuffer(beforeUrl);
     await fs.writeFile(path.join(OUT, 'B-before-restart.png'), beforeBuf);
@@ -341,7 +408,7 @@ async function main() {
 
     // ── 6. 重启服务后依次重开三稿 ──────────────────────────────
     await stop(server);
-    server = startServer();
+    server = startServer(DATA_RUN);
     await waitFor(async () => (await fetch(`${BASE}/api/health`)).ok, '重启后的本地服务');
     await cdp.navigate(`${BASE}/?variant=${arctic.projectId}:${variantB.variantId}`);
     await waitReady(cdp);
@@ -415,6 +482,7 @@ async function main() {
 
     // ── 8. 测试副本：缺图与空白品牌 ────────────────────────────
     await stop(server);
+    await fs.rm(DATA_COPY, { recursive: true, force: true });
     await fs.cp(path.join(ROOT, 'portfolio'), DATA_COPY, { recursive: true });
     const bEngineRaw = JSON.parse(await fs.readFile(path.join(DATA_COPY, 'projects', arctic.projectId, 'variants', variantB.variantId, 'draft.json'), 'utf8'));
     const uploadRef = bEngineRaw.assets.find((asset) => asset.kind === 'upload');
@@ -472,16 +540,58 @@ async function main() {
 
     // 保存失败与重试（测试副本锁定修订目录）
     const copyRevisionDir = path.join(DATA_COPY, 'projects', arctic.projectId, 'variants', variantB.variantId, 'revisions');
+    const draftPath = path.join(DATA_COPY, 'projects', arctic.projectId, 'variants', variantB.variantId, 'draft.json');
+    const draftBefore = await fs.readFile(draftPath, 'utf8');
+    const revisionsBefore = (await fs.readdir(copyRevisionDir)).sort().join(',');
     await fs.chmod(copyRevisionDir, 0o500);
     const failedSave = await cdp.evaluate('(async () => { await coverStudio.save(); return coverStudio.getStatus(); })()');
     assert('保存失败时界面状态为失败', failedSave.state === 'error', JSON.stringify(failedSave));
     const chip = await cdp.evaluate('({ text: document.getElementById("saveChip").textContent, state: document.getElementById("saveChip").dataset.state })');
     assert('保存失败在界面显示并可点击重试', chip.state === 'error' && chip.text.includes('保存失败'), JSON.stringify(chip));
     await cdp.screenshot(path.join(OUT, 'app-save-failed.png'));
+    const draftAfter = await fs.readFile(draftPath, 'utf8');
+    const revisionsAfter = (await fs.readdir(copyRevisionDir)).sort().join(',');
+    assert(
+      '保存失败时磁盘上保留上一版工程（草稿与修订目录不变）',
+      draftBefore === draftAfter && revisionsBefore === revisionsAfter,
+      JSON.stringify({ revisionsBefore, revisionsAfter, sameDraft: draftBefore === draftAfter })
+    );
+    evidence.saveFailure = { revisionsBefore, revisionsAfter, status: failedSave, chip };
     await fs.chmod(copyRevisionDir, 0o700);
     await cdp.evaluate('document.getElementById("saveChip").click()');
     await waitFor(async () => (await cdp.evaluate('coverStudio.getStatus().state')) === 'saved', '重试保存成功');
     assert('点击状态条重试后保存成功', true);
+
+    // 越界写入/读取：非法 id 与 .. 路径必须被服务端拒绝，且不产生落盘文件
+    const escapeMarker = path.join(COPY_ESCAPE_DIR, 'escape.json');
+    await fs.rm(COPY_ESCAPE_DIR, { recursive: true, force: true });
+    await fs.mkdir(COPY_ESCAPE_DIR, { recursive: true });
+    const traversalSave = await fetch(`${BASE}/api/projects/${encodeURIComponent('../' + path.basename(COPY_ESCAPE_DIR))}/variants/var_escape`, {
+      method: 'PUT',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ engine: { name: '越界' }, baseRevision: 0 }),
+    });
+    const traversalCreate = await fetch(`${BASE}/api/projects`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ name: '../../..' + path.basename(COPY_ESCAPE_DIR), presetKey: 'myriadArctic' }),
+    });
+    const traversalMedia = await fetch(`${BASE}/media/${arctic.projectId}/${encodeURIComponent('../project.json')}`);
+    const escapeExists = await fs.stat(escapeMarker).then(() => true).catch(() => false);
+    const createdBody = await traversalCreate.json().catch(() => ({}));
+    const createdDirName = createdBody.project?.projectId || '';
+    assert(
+      '越界写入被拒绝：非法 projectId 保存返回 400，且不会有文件落到数据目录外',
+      traversalSave.status === 400 && !escapeExists,
+      JSON.stringify({ save: traversalSave.status, escapeExists })
+    );
+    assert(
+      '新建项目名里的 ../ 不会逃出数据目录（目录名用安全 ID，仅显示名保留原文）',
+      traversalCreate.status === 201 && !escapeExists && /^prj_[a-z0-9]+$/.test(createdDirName),
+      JSON.stringify({ create: traversalCreate.status, createdDirName, escapeExists })
+    );
+    assert('越界读取被拒绝：/media 中的 .. 路径返回 4xx', traversalMedia.status >= 400 && traversalMedia.status < 500, `status=${traversalMedia.status}`);
+    evidence.traversal = { save: traversalSave.status, create: traversalCreate.status, media: traversalMedia.status, escapeExists };
 
     // 侧栏交互：复制、重命名、新增发布记录、换项目再回来（测试副本内执行）
     await cdp.evaluate(`window.prompt = (msg, def) => (window.__promptAnswer || def)`);
@@ -574,11 +684,12 @@ async function main() {
     await fs.writeFile(path.join(OUT, 'blank-brand-draft.png'), dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
 
     // ── 10. 作品集数据快照：项目 / 发布记录 / 稿件 / 素材版本 ─────
-    const mainProjectsRoot = path.join(ROOT, 'portfolio/projects');
-    const projectDirs = (await fs.readdir(mainProjectsRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
+    // 快照读实测副本（含本轮的素材 v2 追加），同时记录仓库基线修订号用于对照
+    const dataProjectsRoot = path.join(DATA_COPY, 'projects');
+    const projectDirs = (await fs.readdir(dataProjectsRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
     const portfolioDump = [];
     for (const dirEntry of projectDirs) {
-      const dir = path.join(mainProjectsRoot, dirEntry.name);
+      const dir = path.join(dataProjectsRoot, dirEntry.name);
       const project = JSON.parse(await fs.readFile(path.join(dir, 'project.json'), 'utf8'));
       const variants = [];
       const variantRoot = path.join(dir, 'variants');
@@ -598,17 +709,38 @@ async function main() {
       for (const assetEntry of await fs.readdir(assetRoot, { withFileTypes: true }).catch(() => [])) {
         if (!assetEntry.isDirectory()) continue;
         const meta = JSON.parse(await fs.readFile(path.join(assetRoot, assetEntry.name, 'meta.json'), 'utf8'));
-        assets.push({ assetId: meta.assetId, kind: meta.kind, versions: meta.versions.map((v) => ({ version: v.version, path: v.path })) });
+        assets.push({ assetId: meta.assetId, kind: meta.kind, versions: meta.versions.map((v) => ({ version: v.version, path: v.path, width: v.width, height: v.height })) });
       }
       portfolioDump.push({ projectId: project.projectId, name: project.name, releases: (project.releases || []).map((r) => r.name), variants, assets });
     }
-    await fs.writeFile(path.join(OUT, '作品集-数据.json'), `${JSON.stringify({ generatedAt: new Date().toISOString(), projects: portfolioDump }, null, 2)}\n`);
+    // 仓库基线（只读）：样例修订号不应被测试改写
+    const baselineRoot = path.join(ROOT, 'portfolio/projects');
+    const baselineRevisions = [];
+    for (const dirEntry of (await fs.readdir(baselineRoot, { withFileTypes: true })).filter((e) => e.isDirectory())) {
+      const project = JSON.parse(await fs.readFile(path.join(baselineRoot, dirEntry.name, 'project.json'), 'utf8'));
+      for (const variantEntry of (await fs.readdir(path.join(baselineRoot, dirEntry.name, 'variants'), { withFileTypes: true })).filter((e) => e.isDirectory())) {
+        const draft = JSON.parse(await fs.readFile(path.join(baselineRoot, dirEntry.name, 'variants', variantEntry.name, 'draft.json'), 'utf8'));
+        baselineRevisions.push({ project: project.name, variant: draft.name, revision: draft.revision });
+      }
+    }
+    await fs.writeFile(
+      path.join(OUT, '作品集-数据.json'),
+      `${JSON.stringify({ generatedAt: new Date().toISOString(), source: '实测副本（含素材 v2）', projects: portfolioDump, baselineRevisions }, null, 2)}\n`
+    );
     assert(
-      '作品集数据快照包含项目/发布记录/稿件修订/素材版本',
-      portfolioDump.length >= 2 && portfolioDump.every((p) => p.variants.length >= 1 && p.variants.every((v) => v.revision >= 1 && v.aspects.length >= 1)) && portfolioDump.some((p) => p.assets.some((a) => a.versions.length >= 1)),
-      JSON.stringify(portfolioDump.map((p) => ({ name: p.name, variants: p.variants.length, assets: p.assets.length })))
+      '作品集数据快照包含项目/发布记录/稿件修订/素材版本（含 v2）',
+      portfolioDump.filter((p) => p.variants.length >= 1).length >= 2 &&
+        portfolioDump.filter((p) => p.variants.length >= 1).every((p) => p.variants.every((v) => v.revision >= 1 && v.aspects.length >= 1)) &&
+        portfolioDump.some((p) => p.assets.some((a) => a.versions.length >= 2)),
+      JSON.stringify(portfolioDump.map((p) => ({ name: p.name, variants: p.variants.length, assets: p.assets.length, versions: p.assets.map((a) => a.versions.length) })))
+    );
+    assert(
+      '仓库基线样例修订号未被测试改写（全部 R1/R2）',
+      baselineRevisions.length >= 3 && baselineRevisions.every((v) => v.revision <= 2),
+      JSON.stringify(baselineRevisions)
     );
     evidence.portfolioData = portfolioDump.map((p) => ({ name: p.name, variants: p.variants.map((v) => `${v.name} R${v.revision}`), assets: p.assets.length, releases: p.releases }));
+    evidence.baselineRevisions = baselineRevisions;
 
     evidence.userAgent = await cdp.evaluate('navigator.userAgent');
   } finally {
@@ -620,16 +752,42 @@ async function main() {
     chrome.kill('SIGTERM');
     await stop(server);
     await fs.rm(DATA_COPY, { recursive: true, force: true });
+    await fs.rm(DATA_RUN, { recursive: true, force: true });
+    await fs.rm(COPY_ESCAPE_DIR, { recursive: true, force: true });
   }
 
   const failed = results.filter((r) => !r.ok);
+  const deliverables = [];
+  for (const entry of (await fs.readdir(OUT, { withFileTypes: true })).sort((a, b) => a.name.localeCompare(b.name))) {
+    if (!entry.isFile() || entry.name === 'report.json') continue;
+    const buf = await fs.readFile(path.join(OUT, entry.name));
+    const size = entry.name.endsWith('.png') ? pngSize(buf) : null;
+    deliverables.push({ file: entry.name, kind: entry.name.endsWith('.png') ? 'image/png' : 'data', bytes: buf.length, width: size?.width, height: size?.height });
+  }
   await fs.writeFile(
     path.join(OUT, 'report.json'),
     `${JSON.stringify(
       {
         stage: '01 工作台与工程管理',
         ranAt: new Date().toISOString(),
-        environment: { node: process.version, browser: evidence.userAgent, port: PORT },
+        environment: {
+          node: process.version,
+          browser: evidence.userAgent,
+          chromePath: chromeBin,
+          viewport: '1680×1100',
+          port: PORT,
+          dataDir: '临时副本（/tmp/cover-studio-stage01-run），仓库 portfolio/ 保持基线',
+          dependencies: '零第三方依赖，仅 Node 内置模块',
+        },
+        status: failed.length ? '存在未通过项' : '自动化项全部通过；含 4 项未测（见 notCovered）',
+        summary: { total: results.length, passed: results.length - failed.length, failed: failed.length },
+        notCovered: [
+          { item: 'Firefox / Safari 渲染与 IndexedDB 差异', status: 'not-tested', reason: '本轮仅在无头 Chrome 实测' },
+          { item: '真实移动端触控与手势', status: 'not-tested', reason: '无真机，仅桌面视口模拟' },
+          { item: '4K 导出性能与显存占用', status: 'not-tested', reason: '仅验证 1080×1920 / 1200×1600 / 1920×1080 导出' },
+          { item: '断网/离线缓存行为', status: 'not-tested', reason: '本地服务场景，未模拟离线' },
+        ],
+        deliverables,
         results,
         evidence,
       },

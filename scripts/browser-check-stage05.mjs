@@ -5,7 +5,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { maskAtPoint, maskBounds } from '../shared/mask.mjs';
+import { maskAtPoint, maskBounds, maskCoverage, validateMaskForImage } from '../shared/mask.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = Number(process.env.COVER_STUDIO_BROWSER_PORT) || 4406;
@@ -15,6 +15,9 @@ const OUT = path.join(ROOT, 'exports/stage05');
 const MAIN_DATA = path.join(ROOT, 'portfolio');
 const COPY_DIR = '/tmp/cover-studio-stage05-copy';
 const SAMPLES = path.join(ROOT, 'samples', 'stage05', 'returns');
+// 实测在副本上跑：副本种子会把回稿样本写到副本内，这里在种子后切到副本样本，
+// 保证「交接包 handoffId ↔ 回稿样本」对得上；仓库 samples/ 只留给基线
+let sampleDir = SAMPLES;
 const CHROME_CANDIDATES = [
   process.env.CHROME_PATH,
   '/opt/google/chrome/chrome',
@@ -384,10 +387,16 @@ async function rmRf(dir) {
 
 async function main() {
   await fs.mkdir(OUT, { recursive: true });
-  // 1. 重建阶段 05 样例（固定交接包与固定回稿）
-  execFileSync(process.execPath, ['scripts/seed-stage05.mjs'], { cwd: ROOT, stdio: 'inherit' });
+  // 1. 在临时副本里重建阶段 05 样例（固定交接包与固定回稿），主作品集保持基线
   await rmRf(COPY_DIR);
   await fs.cp(MAIN_DATA, COPY_DIR, { recursive: true });
+  execFileSync(process.execPath, ['scripts/seed-stage05.mjs'], {
+    cwd: ROOT,
+    stdio: 'inherit',
+    env: { ...process.env, COVER_STUDIO_DATA_DIR: COPY_DIR },
+  });
+  const copySampleDir = path.join(COPY_DIR, 'samples', 'stage05', 'returns');
+  sampleDir = await fs.readdir(copySampleDir).then(() => copySampleDir).catch(() => SAMPLES);
 
   const chromePath = await resolveChrome();
   if (!chromePath) throw new Error('未找到 Chrome/Chromium，无法执行浏览器实测');
@@ -420,6 +429,8 @@ async function main() {
     await cdp.ready;
     await cdp.send('Page.enable');
     await cdp.send('Runtime.enable');
+    // 视口固定为 1720×977（与交付截图同尺寸，报告 environment.viewport 与实测一致）
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width: 1720, height: 977, deviceScaleFactor: 1, mobile: false });
     await cdp.send('Page.navigate', { url: `${BASE}/?preset=myriadArctic` });
     await waitFor(() => cdp.evaluate('window.__coverStudioReady === true'), '工作台就绪');
     await injectHelpers(cdp);
@@ -478,7 +489,7 @@ async function main() {
 
     /* ── 05.4 用例 1：只换雪山邮戳（对照样例交接包） ── */
     await selectHandoff(cdp, seededHandoff.handoffId);
-    const r01 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r01-postmark-only.json'), 'utf8'));
+    const r01 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r01-postmark-only.json'), 'utf8'));
     const d01 = await importReturn(cdp, r01, 'r01-postmark-only.json');
     assert('用例 1 差异可计算且只有一处可采纳', d01.diff.ok && d01.diff.summary.applicable === 1, JSON.stringify(d01.diff?.summary));
     const bBefore = await getEngine(pid, varB.variantId);
@@ -549,7 +560,7 @@ async function main() {
 
     /* ── 用例 2：还挪了锁定标志的父组或替换标志文件 ── */
     await selectHandoff(cdp, seededHandoff.handoffId);
-    const r02 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r02-locked-logo.json'), 'utf8'));
+    const r02 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r02-locked-logo.json'), 'utf8'));
     const d02 = await importReturn(cdp, r02, 'r02-locked-logo.json');
     const logoItems = d02.diff.items.filter((item) => ['grp_logo', 'img_logo'].includes(item.nodeId));
     assert('用例 2 指明冲突对象（锁定标志）', logoItems.length === 2 && logoItems.every((item) => ['locked', 'indirect-lock'].includes(item.status)), JSON.stringify(logoItems));
@@ -563,7 +574,7 @@ async function main() {
     assert('用例 2 锁定项保持原位与旧素材', logo02.transform.x === 96 && logoImg02.assetId === 'logo_trae');
 
     /* ── 用例 3：本地与助手都换了邮戳 ── */
-    const r03 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r03-postmark-conflict.json'), 'utf8'));
+    const r03 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r03-postmark-conflict.json'), 'utf8'));
     const d03 = await importReturn(cdp, r03, 'r03-postmark-conflict.json');
     const conflictItem = d03.diff.items.find((item) => item.nodeId === 'shp_post');
     assert('用例 3 显示两个版本', conflictItem.status === 'conflict' && conflictItem.fields.includes('text'));
@@ -590,7 +601,7 @@ async function main() {
     await sleep(200);
     await cdp.evaluate(`window.__typeText('极北雪岛 · 夜航')`);
     await sleep(350);
-    const r04 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r04-title-group.json'), 'utf8'));
+    const r04 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r04-title-group.json'), 'utf8'));
     const d04 = await importReturn(cdp, r04, 'r04-title-group.json');
     const title04 = d04.diff.items.find((item) => item.nodeId === 'txt_title');
     const stamp04 = d04.diff.items.find((item) => item.nodeId === 'txt_stamp');
@@ -608,7 +619,7 @@ async function main() {
 
     /* ── 用例 5：另排一稿 ── */
     const variantCountBefore = (await getProject(pid)).variants.length;
-    const r05 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r05-new-layout.json'), 'utf8'));
+    const r05 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r05-new-layout.json'), 'utf8'));
     const d05 = await importReturn(cdp, r05, 'r05-new-layout.json');
     assert('用例 5 识别为独立候选稿', d05.diff.items.some((item) => item.kind === 'layout' && item.status === 'new-layout'));
     await cdp.screenshot(path.join(OUT, 'app-stage05-new-layout.png'));
@@ -620,17 +631,17 @@ async function main() {
     assert('用例 5 原稿图层未变', aAfter05.aspects['3:4'].layers.length === a04.aspects['3:4'].layers.length);
 
     /* ── 用例 6：缺素材 / 错误回稿 ── */
-    const r06 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r06-missing-asset.json'), 'utf8'));
+    const r06 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r06-missing-asset.json'), 'utf8'));
     const d06 = await importReturn(cdp, r06, 'r06-missing-asset.json');
     assert('用例 6 缺素材被跳过并说明', d06.diff.items.some((item) => item.nodeId === 'img_art' && item.status === 'missing-asset'));
     const revBeforeError = (await getEngine(pid, varA.variantId)).revision;
-    const r07 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r07-out-of-scope-path.json'), 'utf8'));
+    const r07 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r07-out-of-scope-path.json'), 'utf8'));
     const d07 = await importReturn(cdp, r07, 'r07-out-of-scope-path.json');
     assert('范围外路径被拒绝并说明', d07.diff.ok === false && d07.diff.errors.some((msg) => /相对路径/.test(msg)), JSON.stringify(d07.diff.errors));
     const errorUi = await cdp.evaluate(`document.querySelector('#hdDiffError') ? document.querySelector('#hdDiffError').textContent.replace(/\\s+/g,' ').trim() : ''`);
     assert('界面显示回稿被拒绝原因', /未被接受/.test(errorUi), errorUi);
     await cdp.screenshot(path.join(OUT, 'app-stage05-return-rejected.png'));
-    const r08 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r08-bad-version.json'), 'utf8'));
+    const r08 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r08-bad-version.json'), 'utf8'));
     const d08 = await importReturn(cdp, r08, 'r08-bad-version.json');
     assert('不支持的格式版本被拒绝', d08.diff.ok === false && d08.diff.errors.some((msg) => /格式版本/.test(msg)), JSON.stringify(d08.diff.errors));
     const revAfterError = (await getEngine(pid, varA.variantId)).revision;
@@ -659,7 +670,7 @@ async function main() {
     await sleep(300);
     assert('导入素材可像普通图层一样删除', !(await cdp.evaluate(`coverStudio.getNode(${JSON.stringify(importedSticker.nodeId)})`)));
     const before09 = await getEngine(pid, varA.variantId);
-    const r09 = JSON.parse(await fs.readFile(path.join(SAMPLES, 'r09-arttext-replace.json'), 'utf8'));
+    const r09 = JSON.parse(await fs.readFile(path.join(sampleDir, 'r09-arttext-replace.json'), 'utf8'));
     const d09 = await importReturn(cdp, r09, 'r09-arttext-replace.json');
     assert('艺术字替换可单独采纳', d09.diff.items.some((item) => item.nodeId === 'img_art' && item.status === 'applicable'));
     await cdp.evaluate('coverStudio.handoff.adopt()');
@@ -987,34 +998,90 @@ async function main() {
     const engineFile = path.join(OUT, 'A稿-工程.json');
     await fs.writeFile(engineFile, `${JSON.stringify(after, null, 2)}\n`, 'utf8');
     deliverables.push({ file: 'A稿-工程.json', kind: 'application/json', bytes: (await fs.stat(engineFile)).size });
+    // A 稿本身不用蒙版：交付工程里 masks 为空且没有 maskId 引用，与「蒙版写回」证据分开说明
+    assert(
+      'A稿-工程.json 与 A 稿实际状态一致：masks 为空且无图层引用蒙版',
+      (after.masks || []).length === 0 && !after.aspects['3:4'].layers.some((n) => n.maskId),
+      JSON.stringify({ masks: (after.masks || []).length, maskedLayers: after.aspects['3:4'].layers.filter((n) => n.maskId).map((n) => n.nodeId) })
+    );
+    note('engineA', { revision: after.revision, masks: (after.masks || []).length, maskIdRefs: 0 });
+
+    // C 稿工程：蒙版注册表 + 图层 maskId 与「蒙版写回、重启仍在」必须对得上
+    const cEngineFile = path.join(OUT, 'C稿-工程.json');
+    await fs.writeFile(cEngineFile, `${JSON.stringify(afterMask, null, 2)}\n`, 'utf8');
+    deliverables.push({ file: 'C稿-工程.json', kind: 'application/json', bytes: (await fs.stat(cEngineFile)).size });
+    const maskIds = new Set((afterMask.masks || []).map((m) => m.maskId));
+    const maskedLayers = afterMask.aspects['3:4'].layers.filter((n) => n.maskId);
+    const missingMaskRefs = maskedLayers.filter((n) => !maskIds.has(n.maskId)).map((n) => `${n.nodeId}:${n.maskId}`);
+    assert(
+      'C稿-工程.json：每个图层的 maskId 都能在 masks 注册表里找到',
+      maskedLayers.length >= 1 && missingMaskRefs.length === 0,
+      JSON.stringify({ maskedLayers: maskedLayers.map((n) => n.nodeId), missingMaskRefs, masks: [...maskIds] })
+    );
+    const maskAssets = afterMask.assets || [];
+    const maskReports = (afterMask.masks || []).map((mask) => {
+      const asset = maskAssets.find((a) => a.assetId === mask.assetId) || maskAssets.find((a) => a.kind !== 'upload');
+      const check = asset ? validateMaskForImage(mask, asset) : { ok: false, issues: ['缺少对应素材'] };
+      return {
+        maskId: mask.maskId,
+        assetId: mask.assetId,
+        size: `${mask.width}×${mask.height}`,
+        grid: `${mask.gridWidth}×${mask.gridHeight}`,
+        coverage: Math.round(maskCoverage(mask) * 10000) / 10000,
+        usedBy: maskedLayers.filter((n) => n.maskId === mask.maskId).map((n) => n.nodeId),
+        ok: check.ok,
+        issues: check.issues,
+      };
+    });
+    assert(
+      'C稿-工程.json：蒙版与目标原图（素材 ID/版本/尺寸/方向）一致且覆盖非空',
+      maskReports.length >= 1 && maskReports.every((m) => m.ok && m.coverage > 0 && m.coverage < 1 && m.usedBy.length >= 1),
+      JSON.stringify(maskReports)
+    );
+    note('engineC', { revision: afterMask.revision, masks: maskReports });
     const formatDoc = await fs.readFile(path.join(ROOT, 'docs', 'handoff-format.md'), 'utf8');
     await saveText(formatDoc, '交接包格式说明.md');
-    const sampleFiles = (await fs.readdir(SAMPLES)).filter((name) => name.endsWith('.json')).sort();
+    // 回稿样本取本副本种子生成的版本，保证 r01–r09 的 handoffId 与交付的交接包样本一致
+    const sampleSource = sampleDir;
+    const sampleFiles = (await fs.readdir(sampleSource)).filter((name) => name.endsWith('.json')).sort();
     await fs.mkdir(path.join(OUT, '回稿样本'), { recursive: true });
     for (const name of sampleFiles) {
-      const content = await fs.readFile(path.join(SAMPLES, name), 'utf8');
+      const content = await fs.readFile(path.join(sampleSource, name), 'utf8');
       await fs.writeFile(path.join(OUT, '回稿样本', name), content, 'utf8');
       deliverables.push({ file: `回稿样本/${name}`, kind: 'application/json', bytes: Buffer.byteLength(content) });
     }
     const pkgCopy = path.join(OUT, '交接包样本');
+    // 先清空旧目录，避免上一次运行的回稿残留混进本次交付
+    await fs.rm(pkgCopy, { recursive: true, force: true });
     await fs.cp(pkgDir, pkgCopy, { recursive: true });
     const pkgFileCount = (await fs.readdir(pkgCopy, { recursive: true })).length;
     deliverables.push({ file: '交接包样本/', kind: 'directory', bytes: 0, items: pkgFileCount });
 
     /* ── 报告 ── */
+    note('userAgent', await cdp.evaluate('navigator.userAgent').catch(() => ''));
     const failed = results.filter((r) => !r.ok);
     const report = {
       stage: '05',
       title: '阶段 05 通用工程与外部 AI 协作 · 浏览器实测',
       runAt: new Date().toISOString(),
       environment: {
+        node: process.version,
         browser: chromePath,
-        viewport: '1720×1120',
+        userAgent: evidence.userAgent || '',
+        viewport: '1720×977（Emulation 覆盖 1720×977，与交付截图同尺寸）',
         dataDir: COPY_DIR,
-        samples: 'samples/stage05/returns',
+        samples: '副本内种子生成的 samples/stage05/returns（与交付交接包同 ID）',
         formatDoc: 'docs/handoff-format.md',
+        dependencies: '零第三方依赖，仅 Node 内置 http/fs/path/url/zlib',
       },
+      status: failed.length ? '存在未通过项' : '自动化项全部通过；含 4 项未测（见 notCovered）',
       summary: { total: results.length, passed: results.length - failed.length, failed: failed.length },
+      notCovered: [
+        { item: '外部 AI 助手真实产出（自动分割模型 / 生成式素材）', status: 'not-tested', reason: '仅验证交接包与回稿的文件协议、差异判定与采纳规则，未接模型 API' },
+        { item: 'Firefox / Safari 下的回稿导入与蒙版编辑', status: 'not-tested', reason: '本轮仅在无头 Chrome 实测' },
+        { item: '大文件（>50MB PSD/视频帧）交接包', status: 'not-tested', reason: '样本为 PNG 截图，未做超大工程压力测试' },
+        { item: '多人同时回稿的并发冲突', status: 'not-tested', reason: '单机串行验证，未模拟并发写入' },
+      ],
       results,
       evidence,
       deliverables,

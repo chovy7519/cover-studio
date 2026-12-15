@@ -8,7 +8,8 @@ import { BUILTIN_IMAGES } from '../src/presets.js';
 import { engineFromPreset, registerBuiltinAssets } from '../src/engine.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA_DIR = path.join(ROOT, 'portfolio');
+// 可用 COVER_STUDIO_DATA_DIR 指定作品集目录（测试在副本上重建样例，避免污染仓库里的 portfolio/）
+const DATA_DIR = process.env.COVER_STUDIO_DATA_DIR ? path.resolve(process.env.COVER_STUDIO_DATA_DIR) : path.join(ROOT, 'portfolio');
 
 const nowIso = () => new Date().toISOString();
 

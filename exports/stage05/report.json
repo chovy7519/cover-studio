@@ -1,19 +1,45 @@
 {
   "stage": "05",
   "title": "阶段 05 通用工程与外部 AI 协作 · 浏览器实测",
-  "runAt": "2026-12-15T17:17:02.363Z",
+  "runAt": "2026-12-15T18:16:26.747Z",
   "environment": {
+    "node": "v22.23.4",
     "browser": "/opt/google/chrome/chrome",
-    "viewport": "1720×1120",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "viewport": "1720×977（Emulation 覆盖 1720×977，与交付截图同尺寸）",
     "dataDir": "/tmp/cover-studio-stage05-copy",
-    "samples": "samples/stage05/returns",
-    "formatDoc": "docs/handoff-format.md"
+    "samples": "副本内种子生成的 samples/stage05/returns（与交付交接包同 ID）",
+    "formatDoc": "docs/handoff-format.md",
+    "dependencies": "零第三方依赖，仅 Node 内置 http/fs/path/url/zlib"
   },
+  "status": "自动化项全部通过；含 4 项未测（见 notCovered）",
   "summary": {
-    "total": 90,
-    "passed": 90,
+    "total": 93,
+    "passed": 93,
     "failed": 0
   },
+  "notCovered": [
+    {
+      "item": "外部 AI 助手真实产出（自动分割模型 / 生成式素材）",
+      "status": "not-tested",
+      "reason": "仅验证交接包与回稿的文件协议、差异判定与采纳规则，未接模型 API"
+    },
+    {
+      "item": "Firefox / Safari 下的回稿导入与蒙版编辑",
+      "status": "not-tested",
+      "reason": "本轮仅在无头 Chrome 实测"
+    },
+    {
+      "item": "大文件（>50MB PSD/视频帧）交接包",
+      "status": "not-tested",
+      "reason": "样本为 PNG 截图，未做超大工程压力测试"
+    },
+    {
+      "item": "多人同时回稿的并发冲突",
+      "status": "not-tested",
+      "reason": "单机串行验证，未模拟并发写入"
+    }
+  ],
   "results": [
     {
       "name": "工作台加载且无脚本错误",
@@ -464,11 +490,26 @@
       "name": "重开后手调仍在（标题 / 邮戳 / 艺术字）",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "A稿-工程.json 与 A 稿实际状态一致：masks 为空且无图层引用蒙版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C稿-工程.json：每个图层的 maskId 都能在 masks 注册表里找到",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C稿-工程.json：蒙版与目标原图（素材 ID/版本/尺寸/方向）一致且覆盖非空",
+      "ok": true,
+      "detail": ""
     }
   ],
   "evidence": {
     "handoffPackage": {
-      "handoffId": "hdo_mxoyr68se2822611",
+      "handoffId": "hdo_mxp0vkeqb91aa6aa",
       "files": 8,
       "assets": 6,
       "layers": 14,
@@ -614,13 +655,36 @@
         "stateW": 1920,
         "stateH": 1080
       }
-    ]
+    ],
+    "engineA": {
+      "revision": 14,
+      "masks": 0,
+      "maskIdRefs": 0
+    },
+    "engineC": {
+      "revision": 3,
+      "masks": [
+        {
+          "maskId": "msk_mxp0vhuv56eeb7b3",
+          "assetId": "myriadGlide",
+          "size": "1588×705",
+          "grid": "96×43",
+          "coverage": 0.1502,
+          "usedBy": [
+            "img_c_mask"
+          ],
+          "ok": true,
+          "issues": []
+        }
+      ]
+    },
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
   },
   "deliverables": [
     {
       "file": "app-stage05-a-doc.png",
       "kind": "browser-screenshot",
-      "bytes": 472855
+      "bytes": 472870
     },
     {
       "file": "A稿-交接前.png",
@@ -632,7 +696,7 @@
     {
       "file": "app-stage05-handoff-export.png",
       "kind": "browser-screenshot",
-      "bytes": 305162
+      "bytes": 305248
     },
     {
       "file": "A稿-采纳后.png",
@@ -644,37 +708,37 @@
     {
       "file": "app-stage05-sync-before-handoff.png",
       "kind": "browser-screenshot",
-      "bytes": 286835
+      "bytes": 286725
     },
     {
       "file": "app-stage05-diff-locked.png",
       "kind": "browser-screenshot",
-      "bytes": 332952
+      "bytes": 333275
     },
     {
       "file": "app-stage05-conflict.png",
       "kind": "browser-screenshot",
-      "bytes": 341752
+      "bytes": 341936
     },
     {
       "file": "app-stage05-new-layout.png",
       "kind": "browser-screenshot",
-      "bytes": 352811
+      "bytes": 353129
     },
     {
       "file": "app-stage05-return-rejected.png",
       "kind": "browser-screenshot",
-      "bytes": 341185
+      "bytes": 341808
     },
     {
       "file": "app-stage05-external-package.png",
       "kind": "browser-screenshot",
-      "bytes": 336285
+      "bytes": 336943
     },
     {
       "file": "app-stage05-arttext-stale.png",
       "kind": "browser-screenshot",
-      "bytes": 468665
+      "bytes": 468703
     },
     {
       "file": "蒙版遮挡-对照.png",
@@ -686,7 +750,7 @@
     {
       "file": "app-stage05-mask-editor.png",
       "kind": "browser-screenshot",
-      "bytes": 493252
+      "bytes": 493134
     },
     {
       "file": "C稿-蒙版原样.png",
@@ -719,14 +783,14 @@
     {
       "file": "爪爪网球-无串味.png",
       "kind": "image/png",
-      "bytes": 1983160,
+      "bytes": 1981855,
       "width": 1080,
       "height": 1440
     },
     {
       "file": "app-stage05-after-restart.png",
       "kind": "browser-screenshot",
-      "bytes": 478578
+      "bytes": 478585
     },
     {
       "file": "A稿-最终稿.png",
@@ -753,6 +817,11 @@
       "file": "A稿-工程.json",
       "kind": "application/json",
       "bytes": 48867
+    },
+    {
+      "file": "C稿-工程.json",
+      "kind": "application/json",
+      "bytes": 14142
     },
     {
       "file": "交接包格式说明.md",
@@ -808,7 +877,7 @@
       "file": "交接包样本/",
       "kind": "directory",
       "bytes": 0,
-      "items": 28
+      "items": 18
     }
   ],
   "manualReview": {

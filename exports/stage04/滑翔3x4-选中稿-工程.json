@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxoza9tm9fbac555",
-  "variantId": "var_mxozaa5v19ced885",
+  "projectId": "prj_mxp0zi2r86e331e2",
+  "variantId": "var_mxp0zif3871d555d",
   "revision": 1,
   "name": "3:4 · 横向图窗 · 1cd1 / 4201",
   "presetKey": null,
   "seed": 4201,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T17:31:21.715Z",
-  "updatedAt": "2026-12-15T17:31:21.715Z",
+  "createdAt": "2026-12-15T18:18:58.431Z",
+  "updatedAt": "2026-12-15T18:18:58.431Z",
   "assets": [
     {
       "assetId": "myriadGlide",
@@ -196,7 +196,7 @@
           "locked": false,
           "transform": {
             "x": 68,
-            "y": 854,
+            "y": 838,
             "w": 1066,
             "h": 255.7,
             "rotate": 0
@@ -213,7 +213,7 @@
           "locked": false,
           "transform": {
             "x": 69,
-            "y": 902.8,
+            "y": 886.8,
             "w": 565,
             "h": 148.9,
             "rotate": 0
@@ -315,7 +315,7 @@
           "locked": false,
           "transform": {
             "x": 68,
-            "y": 854,
+            "y": 838,
             "w": 212,
             "h": 32.8,
             "rotate": 0
@@ -417,7 +417,7 @@
           "locked": false,
           "transform": {
             "x": 68,
-            "y": 1065.7,
+            "y": 1049.7,
             "w": 440.72,
             "h": 44,
             "rotate": 0
@@ -519,7 +519,7 @@
           "locked": false,
           "transform": {
             "x": 1054,
-            "y": 856,
+            "y": 840,
             "w": 80,
             "h": 30.4,
             "rotate": 0
@@ -621,9 +621,9 @@
           "locked": false,
           "transform": {
             "x": 66,
-            "y": 1277.6,
+            "y": 1236.6,
             "w": 1068,
-            "h": 256.4,
+            "h": 297.4,
             "rotate": 0
           },
           "style": {}
@@ -638,7 +638,7 @@
           "locked": false,
           "transform": {
             "x": 66,
-            "y": 1277.6,
+            "y": 1236.6,
             "w": 1068,
             "h": 2,
             "rotate": 0
@@ -674,7 +674,7 @@
           "locked": false,
           "transform": {
             "x": 66,
-            "y": 1291.6,
+            "y": 1250.6,
             "w": 117.5,
             "h": 24.4,
             "rotate": 0
@@ -776,9 +776,9 @@
           "locked": false,
           "transform": {
             "x": 66,
-            "y": 1326,
-            "w": 835,
-            "h": 208,
+            "y": 1285,
+            "w": 999,
+            "h": 249,
             "rotate": 0
           },
           "text": "大千世界",
@@ -833,7 +833,7 @@
                 "mode": "outside"
               }
             },
-            "size": 204,
+            "size": 245,
             "weight": 900,
             "color": "#d8ff2b",
             "colorRef": null,
@@ -853,8 +853,8 @@
             "opacity": 0.12
           },
           "measure": {
-            "width": 835,
-            "height": 208,
+            "width": 999,
+            "height": 249,
             "lines": 1,
             "manualBreaks": 0,
             "wrapped": false,
@@ -924,7 +924,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxozaa398dc395a1",
+        "runId": "dsg_mxp0ziceb4e70b28",
         "inputVersion": "1cd126ef",
         "seed": 4201,
         "layoutKey": "landscapeWindow",
@@ -1016,7 +1016,7 @@
         "titleSize": 138,
         "titleBox": {
           "x": 69,
-          "y": 902.8,
+          "y": 886.8,
           "w": 565,
           "h": 148.9
         },

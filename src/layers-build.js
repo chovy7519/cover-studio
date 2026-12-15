@@ -457,19 +457,19 @@ export function planOverflowOptions(ctx, layers, textId, options = {}) {
     reason: shrinkFit ? null : '已缩到最小字号仍放不下，请改换行或调整底板',
   });
 
-  // 3) 加宽底板：底板锁定时保持原位
-  const widenAllowed = !info.locked;
+  // 3) 加宽底板：这是用户在溢出面板里的显式选择，锁定的底板也可以按确认放大，
+  //    只改动这一块底板的尺寸/位置，不触发其它锁定项的自动同步
   const targetW = Math.max(info.plateW, Math.round((info.neededW + 0.5) * 100) / 100);
   const targetH = Math.max(info.plateH, Math.round((info.neededH + 0.5) * 100) / 100);
   out.push({
     key: 'widen',
     label: '加宽底板',
-    summary: widenAllowed
-      ? `底板 ${info.plateW}×${info.plateH} → ${targetW}×${targetH}`
-      : `底板「${info.plateName}」已锁定，保持 ${info.plateW}×${info.plateH} 原位`,
-    fit: widenAllowed,
-    allowed: widenAllowed,
-    reason: widenAllowed ? null : '底板已锁定，保持原位，无法加宽',
+    summary: info.locked
+      ? `底板「${info.plateName}」已锁定，确认后按文字放大到 ${targetW}×${targetH}（仅改这一块底板）`
+      : `底板 ${info.plateW}×${info.plateH} → ${targetW}×${targetH}`,
+    fit: true,
+    allowed: true,
+    reason: info.locked ? '底板已锁定：加宽属于用户显式确认，只改这一块底板，不做其它同步' : null,
   });
   return { info, options: out };
 }
@@ -501,7 +501,8 @@ export function applyOverflowOption(ctx, layers, textId, key, options = {}) {
     return syncLinkedPlates(list, list.map((n) => (n.nodeId === textId ? shrinkNode : n)));
   }
   if (key === 'widen') {
-    if (info.locked) return list;
+    // 锁定的底板也允许按用户确认加宽；后续 syncLinkedPlates 会因尺寸正好等于
+    // 文字 + 边距而保留关联，不会把底板判成「被单独拖动」而解除关联
     const plate = list.find((n) => n.nodeId === info.plateId);
     if (!plate) return list;
     const rect = plateRectForText(node, plate);

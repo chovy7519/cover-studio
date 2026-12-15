@@ -1,73 +1,286 @@
 {
-  "generatedAt": "2026-12-15T17:14:59.806Z",
+  "generatedAt": "2026-12-15T17:53:02.626Z",
+  "source": "实测副本（含素材 v2）",
   "projects": [
     {
-      "projectId": "prj_mxosf2mld7804cd5",
-      "name": "极北雪岛",
+      "projectId": "prj_mxozyiv2b2808d6c",
+      "name": "极北雪岛（侧栏验收改名）",
       "releases": [
         "首曝 · 极光雪岛",
-        "圣诞广场更新"
+        "圣诞广场更新",
+        "侧栏验收发布记录"
       ],
       "variants": [
         {
-          "variantId": "var_mxosf2mv73dfaea8",
+          "variantId": "var_mxozyivd57174a72",
           "name": "A稿 · 预设基准",
-          "revision": 13,
+          "revision": 1,
           "activeAspect": "3:4",
           "aspects": [
             "3:4"
           ],
-          "layers": 12
+          "layers": 0
         },
         {
-          "variantId": "var_mxosf2n7c6333d2d",
+          "variantId": "var_mxozyivr14272e75",
           "name": "B稿 · 换图改字",
-          "revision": 26,
+          "revision": 3,
           "activeAspect": "3:4",
           "aspects": [
             "3:4",
             "16:9"
           ],
           "layers": 12
+        },
+        {
+          "variantId": "var_mxp023qjcbe39d07",
+          "name": "B稿 副本（侧栏验收）",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4",
+            "16:9"
+          ],
+          "layers": 12
+        },
+        {
+          "variantId": "var_mxp024dgb37bafa8",
+          "name": "D稿",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 0
         }
       ],
       "assets": [
         {
-          "assetId": "ast_mxosf2n0e433b6fd",
+          "assetId": "ast_mxozyivj892f3061",
           "kind": "upload",
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_mxosf2n0e433b6fd/v1.png"
+              "path": "assets/ast_mxozyivj892f3061/v1.png",
+              "width": 1600,
+              "height": 720
+            },
+            {
+              "version": 2,
+              "path": "assets/ast_mxozyivj892f3061/v2.png",
+              "width": 1920,
+              "height": 1080
             }
           ]
         },
         {
-          "assetId": "ast_mxosf2n38cbaa9cf",
+          "assetId": "ast_mxozyivn6e1c4387",
           "kind": "avatar",
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_mxosf2n38cbaa9cf/v1.png"
+              "path": "assets/ast_mxozyivn6e1c4387/v1.png",
+              "width": 1153,
+              "height": 1364
             }
           ]
         }
       ]
     },
     {
-      "projectId": "prj_mxosf2nde4453348",
+      "projectId": "prj_mxozyivzcf45bc6a",
       "name": "爪爪网球",
       "releases": [
         "开发日志 01"
       ],
       "variants": [
         {
-          "variantId": "var_mxosf2nf3ee955f7",
+          "variantId": "var_mxozyiw1cb7f137f",
           "name": "A稿 · 开发日志",
-          "revision": 13,
+          "revision": 1,
           "activeAspect": "3:4",
           "aspects": [
             "3:4"
+          ],
+          "layers": 0
+        }
+      ],
+      "assets": []
+    },
+    {
+      "projectId": "prj_mxozyj08171f2c92",
+      "name": "极北雪岛 · 自由编辑",
+      "releases": [
+        "02 自由编辑三稿"
+      ],
+      "variants": [
+        {
+          "variantId": "var_mxozyj0fabb0988b",
+          "name": "A稿 · 标准标题",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 8
+        },
+        {
+          "variantId": "var_mxozyj0m3e8f2063",
+          "name": "B稿 · 小字号",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 8
+        },
+        {
+          "variantId": "var_mxozyj0q827c90ef",
+          "name": "C稿 · 锁定标题",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 8
+        }
+      ],
+      "assets": []
+    },
+    {
+      "projectId": "prj_mxozyj4de60865be",
+      "name": "标题样张 · 极北雪岛",
+      "releases": [
+        "03 专业排印样张"
+      ],
+      "variants": [
+        {
+          "variantId": "var_mxozyj4pbc60c61e",
+          "name": "A稿 · 标题样张",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 19
+        },
+        {
+          "variantId": "var_mxozyj525862b683",
+          "name": "B稿 · 缺字体样张",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 6
+        },
+        {
+          "variantId": "var_mxozyj56111cef29",
+          "name": "C稿 · 锁定短底板",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 5
+        }
+      ],
+      "assets": []
+    },
+    {
+      "projectId": "prj_mxozyj9oef0dd86c",
+      "name": "自动设计 · 极北雪岛",
+      "releases": [
+        "04 自动设计候选稿"
+      ],
+      "variants": [
+        {
+          "variantId": "var_mxozyja308b18ee8",
+          "name": "1200×1600 极光 3:4 · 雾面大景",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 9
+        },
+        {
+          "variantId": "var_mxozyja7494626a3",
+          "name": "1200×1600 极光 3:4 · 顶部标题条",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 7
+        },
+        {
+          "variantId": "var_mxozyjac807bb57c",
+          "name": "1200×1600 极光 3:4 · 横向图窗",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 12
+        },
+        {
+          "variantId": "var_mxozyjaf2c53d7bd",
+          "name": "1200×1600 极光 3:4 · 活动信息分区",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 11
+        },
+        {
+          "variantId": "var_mxozyjaja8c7c4ac",
+          "name": "1200×1600 极光 3:4 · 深色大字",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 9
+        },
+        {
+          "variantId": "var_mxozyjaybca05551",
+          "name": "1200×1600 滑翔 3:4 主体保护 · 顶部标题条",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 7
+        },
+        {
+          "variantId": "var_mxozyjb2ab079509",
+          "name": "1200×1600 滑翔 3:4 主体保护 · 横向图窗",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 12
+        },
+        {
+          "variantId": "var_mxozyjb55ef63cd2",
+          "name": "1200×1600 滑翔 3:4 主体保护 · 活动信息分区",
+          "revision": 1,
+          "activeAspect": "3:4",
+          "aspects": [
+            "3:4"
+          ],
+          "layers": 11
+        },
+        {
+          "variantId": "var_mxozyjbl4be8d84e",
+          "name": "1080×1920 滑翔 9:16 主体保护 · 横向图窗",
+          "revision": 1,
+          "activeAspect": "9:16",
+          "aspects": [
+            "9:16"
           ],
           "layers": 12
         }
@@ -75,16 +288,146 @@
       "assets": []
     },
     {
-      "projectId": "prj_mxowzuqq414059b5",
+      "projectId": "prj_mxozyjbw7cd7fdab",
+      "name": "自动设计 · 保龄横版",
+      "releases": [
+        "04 自动设计候选稿"
+      ],
+      "variants": [
+        {
+          "variantId": "var_mxozyjc0378e49cc",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 雾面大景",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 10
+        },
+        {
+          "variantId": "var_mxozyjc480f0218b",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 顶部标题条",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 8
+        },
+        {
+          "variantId": "var_mxozyjc7afdfc670",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 横向图窗",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 9
+        },
+        {
+          "variantId": "var_mxozyjca6ffae129",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 活动信息分区",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 12
+        },
+        {
+          "variantId": "var_mxozyjcd362080af",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 深色大字",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 10
+        },
+        {
+          "variantId": "var_mxozyjch2b099e1a",
+          "name": "1920×1080 保龄 16:9 含测试日期 · 横版信息构图",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 12
+        },
+        {
+          "variantId": "var_mxozyjcqc03b723f",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 雾面大景",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 9
+        },
+        {
+          "variantId": "var_mxozyjcu798ddbd5",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 顶部标题条",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 7
+        },
+        {
+          "variantId": "var_mxozyjcx6257944a",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 横向图窗",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 8
+        },
+        {
+          "variantId": "var_mxozyjd1fb34a3af",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 活动信息分区",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 11
+        },
+        {
+          "variantId": "var_mxozyjd4626fb943",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 深色大字",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 9
+        },
+        {
+          "variantId": "var_mxozyjd822689220",
+          "name": "1920×1080 保龄 16:9 去掉日期 · 横版信息构图",
+          "revision": 1,
+          "activeAspect": "16:9",
+          "aspects": [
+            "16:9"
+          ],
+          "layers": 11
+        }
+      ],
+      "assets": []
+    },
+    {
+      "projectId": "prj_mxozyjhx6bc99672",
       "name": "协作交接 · 极北雪岛",
       "releases": [
         "05 协作交接样张"
       ],
       "variants": [
         {
-          "variantId": "var_mxowzuu6969bb394",
+          "variantId": "var_mxozyjlh43599115",
           "name": "A稿 · 交接样张",
-          "revision": 6,
+          "revision": 1,
           "activeAspect": "3:4",
           "aspects": [
             "3:4"
@@ -92,9 +435,9 @@
           "layers": 14
         },
         {
-          "variantId": "var_mxowzuuec961acc3",
+          "variantId": "var_mxozyjloedc68867",
           "name": "B稿 · 同步目标",
-          "revision": 6,
+          "revision": 1,
           "activeAspect": "3:4",
           "aspects": [
             "3:4"
@@ -102,9 +445,9 @@
           "layers": 4
         },
         {
-          "variantId": "var_mxowzuujc1e9bf0c",
+          "variantId": "var_mxozyjlt19ade3fe",
           "name": "C稿 · 蒙版遮挡",
-          "revision": 6,
+          "revision": 1,
           "activeAspect": "3:4",
           "aspects": [
             "3:4"
@@ -119,7 +462,9 @@
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_art05/v1.png"
+              "path": "assets/ast_art05/v1.png",
+              "width": 640,
+              "height": 200
             }
           ]
         },
@@ -129,7 +474,9 @@
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_frame05/v1.png"
+              "path": "assets/ast_frame05/v1.png",
+              "width": 1080,
+              "height": 1440
             }
           ]
         },
@@ -139,7 +486,9 @@
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_seal05/v1.png"
+              "path": "assets/ast_seal05/v1.png",
+              "width": 240,
+              "height": 240
             }
           ]
         },
@@ -149,7 +498,9 @@
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_sticker05/v1.png"
+              "path": "assets/ast_sticker05/v1.png",
+              "width": 240,
+              "height": 240
             }
           ]
         },
@@ -159,321 +510,207 @@
           "versions": [
             {
               "version": 1,
-              "path": "assets/ast_texture05/v1.png"
+              "path": "assets/ast_texture05/v1.png",
+              "width": 600,
+              "height": 800
             }
           ]
         }
       ]
     },
     {
-      "projectId": "prj_mxoy9pcx56829f93",
-      "name": "自动设计 · 极北雪岛",
-      "releases": [
-        "自动设计起稿"
-      ],
-      "variants": [
-        {
-          "variantId": "var_mxoy9ph52bc52f99",
-          "name": "3:4 · 雾面大景 · 3fca / 4101",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 9
-        },
-        {
-          "variantId": "var_mxoy9piu21edc776",
-          "name": "3:4 · 顶部标题条 · 3fca / 4101",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 7
-        },
-        {
-          "variantId": "var_mxoy9pjlce927135",
-          "name": "3:4 · 横向图窗 · 3fca / 4101",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 12
-        },
-        {
-          "variantId": "var_mxoy9pkt7c5a12db",
-          "name": "3:4 · 活动信息分区 · 3fca / 4101",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 11
-        },
-        {
-          "variantId": "var_mxoy9pmddbd9e5e4",
-          "name": "3:4 · 深色大字 · 3fca / 4101",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 9
-        },
-        {
-          "variantId": "var_mxoy9pq113cff118",
-          "name": "3:4 · 顶部标题条 · 1cd1 / 4201",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 7
-        },
-        {
-          "variantId": "var_mxoy9pqwe3c84c27",
-          "name": "3:4 · 横向图窗 · 1cd1 / 4201",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 12
-        },
-        {
-          "variantId": "var_mxoy9pry13dd047d",
-          "name": "3:4 · 活动信息分区 · 1cd1 / 4201",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 11
-        },
-        {
-          "variantId": "var_mxoy9pui9c9c4949",
-          "name": "9:16 · 横向图窗 · d55f / 4202",
-          "revision": 3,
-          "activeAspect": "9:16",
-          "aspects": [
-            "9:16"
-          ],
-          "layers": 12
-        }
-      ],
+      "projectId": "prj_mxp023iz6ae7ade7",
+      "name": "../../..cover-studio-stage01-escape",
+      "releases": [],
+      "variants": [],
       "assets": []
     },
     {
-      "projectId": "prj_mxoy9pwta32db1f0",
-      "name": "自动设计 · 保龄横版",
+      "projectId": "prj_mxp024rw93678d91",
+      "name": "空白品牌测试",
       "releases": [
-        "自动设计起稿"
+        "首版"
       ],
       "variants": [
         {
-          "variantId": "var_mxoy9pz936d61064",
-          "name": "16:9 · 雾面大景 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
+          "variantId": "var_mxp025fz075324ad",
+          "name": "A稿",
+          "revision": 1,
+          "activeAspect": "3:4",
           "aspects": [
-            "16:9"
+            "3:4"
           ],
-          "layers": 10
-        },
-        {
-          "variantId": "var_mxoy9q0kf5dcf93b",
-          "name": "16:9 · 顶部标题条 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 8
-        },
-        {
-          "variantId": "var_mxoy9q125ba45346",
-          "name": "16:9 · 横向图窗 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 9
-        },
-        {
-          "variantId": "var_mxoy9q24c0810ea7",
-          "name": "16:9 · 活动信息分区 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 12
-        },
-        {
-          "variantId": "var_mxoy9q3e6fd84e56",
-          "name": "16:9 · 深色大字 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 10
-        },
-        {
-          "variantId": "var_mxoy9q3x2cff9738",
-          "name": "16:9 · 横版信息构图 · f32b / 4301",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 12
-        },
-        {
-          "variantId": "var_mxoy9q6zd2107c28",
-          "name": "16:9 · 雾面大景 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 9
-        },
-        {
-          "variantId": "var_mxoy9q8b24dafabd",
-          "name": "16:9 · 顶部标题条 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 7
-        },
-        {
-          "variantId": "var_mxoy9q92fd7137ae",
-          "name": "16:9 · 横向图窗 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 8
-        },
-        {
-          "variantId": "var_mxoy9qac07f4fe07",
-          "name": "16:9 · 活动信息分区 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 11
-        },
-        {
-          "variantId": "var_mxoy9qbo4b307d49",
-          "name": "16:9 · 深色大字 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 9
-        },
-        {
-          "variantId": "var_mxoy9qcae3a2ff6e",
-          "name": "16:9 · 横版信息构图 · 8e56 / 4302",
-          "revision": 3,
-          "activeAspect": "16:9",
-          "aspects": [
-            "16:9"
-          ],
-          "layers": 11
+          "layers": 0
         }
       ],
       "assets": []
+    }
+  ],
+  "baselineRevisions": [
+    {
+      "project": "极北雪岛",
+      "variant": "A稿 · 预设基准",
+      "revision": 1
     },
     {
-      "projectId": "prj_mxoykmk4e2f6d12d",
-      "name": "标题样张 · 极北雪岛",
-      "releases": [
-        "03 专业排印样张"
-      ],
-      "variants": [
-        {
-          "variantId": "var_mxoykmkdb7491527",
-          "name": "A稿 · 标题样张",
-          "revision": 4,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 19
-        },
-        {
-          "variantId": "var_mxoykmki3f2ea22e",
-          "name": "B稿 · 缺字体样张",
-          "revision": 4,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 6
-        },
-        {
-          "variantId": "var_mxoykmkm786ccb5f",
-          "name": "C稿 · 锁定短底板",
-          "revision": 4,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 5
-        }
-      ],
-      "assets": []
+      "project": "极北雪岛",
+      "variant": "B稿 · 换图改字",
+      "revision": 2
     },
     {
-      "projectId": "prj_mxoyno4k2cc85e58",
-      "name": "极北雪岛 · 自由编辑",
-      "releases": [
-        "02 自由编辑三稿"
-      ],
-      "variants": [
-        {
-          "variantId": "var_mxoyno4r0432ea83",
-          "name": "A稿 · 标准标题",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 8
-        },
-        {
-          "variantId": "var_mxoyno4w1c9d4a08",
-          "name": "B稿 · 小字号",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 8
-        },
-        {
-          "variantId": "var_mxoyno5045269ae1",
-          "name": "C稿 · 锁定标题",
-          "revision": 3,
-          "activeAspect": "3:4",
-          "aspects": [
-            "3:4"
-          ],
-          "layers": 8
-        }
-      ],
-      "assets": []
+      "project": "爪爪网球",
+      "variant": "A稿 · 开发日志",
+      "revision": 1
+    },
+    {
+      "project": "极北雪岛 · 自由编辑",
+      "variant": "A稿 · 标准标题",
+      "revision": 1
+    },
+    {
+      "project": "极北雪岛 · 自由编辑",
+      "variant": "B稿 · 小字号",
+      "revision": 1
+    },
+    {
+      "project": "极北雪岛 · 自由编辑",
+      "variant": "C稿 · 锁定标题",
+      "revision": 1
+    },
+    {
+      "project": "标题样张 · 极北雪岛",
+      "variant": "A稿 · 标题样张",
+      "revision": 1
+    },
+    {
+      "project": "标题样张 · 极北雪岛",
+      "variant": "B稿 · 缺字体样张",
+      "revision": 1
+    },
+    {
+      "project": "标题样张 · 极北雪岛",
+      "variant": "C稿 · 锁定短底板",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 极光 3:4 · 雾面大景",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 极光 3:4 · 顶部标题条",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 极光 3:4 · 横向图窗",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 极光 3:4 · 活动信息分区",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 极光 3:4 · 深色大字",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 滑翔 3:4 主体保护 · 顶部标题条",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 滑翔 3:4 主体保护 · 横向图窗",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1200×1600 滑翔 3:4 主体保护 · 活动信息分区",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 极北雪岛",
+      "variant": "1080×1920 滑翔 9:16 主体保护 · 横向图窗",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 雾面大景",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 顶部标题条",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 横向图窗",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 活动信息分区",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 深色大字",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 含测试日期 · 横版信息构图",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 雾面大景",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 顶部标题条",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 横向图窗",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 活动信息分区",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 深色大字",
+      "revision": 1
+    },
+    {
+      "project": "自动设计 · 保龄横版",
+      "variant": "1920×1080 保龄 16:9 去掉日期 · 横版信息构图",
+      "revision": 1
+    },
+    {
+      "project": "协作交接 · 极北雪岛",
+      "variant": "A稿 · 交接样张",
+      "revision": 1
+    },
+    {
+      "project": "协作交接 · 极北雪岛",
+      "variant": "B稿 · 同步目标",
+      "revision": 1
+    },
+    {
+      "project": "协作交接 · 极北雪岛",
+      "variant": "C稿 · 蒙版遮挡",
+      "revision": 1
     }
   ]
 }

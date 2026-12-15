@@ -446,7 +446,7 @@ function buildLandscapeWindow(ctx) {
     const wmFit = ctx.fitText(
       wmText,
       { ...titleBase(accent), letterSpacing: 5, lineHeight: 1.0 },
-      { maxW: W - M * 2, maxH: Math.round(H * 0.13), startSize: Math.round(W * 0.22), minSize: 48, allowWrap: false }
+      { maxW: W - M * 2, maxH: Math.round(H * 0.22), startSize: Math.round(W * 0.26), minSize: 48, allowWrap: false }
     );
     const wmY = H - M - wmFit.box.height;
     const noteText = (bits.scanTag || [bits.brandKicker, bits.issue].filter(Boolean).join('  ·  ') || 'COVER STUDIO // AUTO').slice(0, 36);
@@ -454,7 +454,7 @@ function buildLandscapeWindow(ctx) {
     const noteBox = measure(noteText, noteStyle);
     const noteY = wmY - 10 - noteBox.height;
     const ruleY = noteY - 14;
-    footer = { accent, wmText, wmFit, wmY, noteText, noteStyle, noteY, ruleY, reservedTop: ruleY - 18 };
+    footer = { accent, wmText, wmFit, wmY, noteText, noteStyle, noteBox, noteY, ruleY, reservedTop: ruleY - 18 };
   }
   const titleMaxH = Math.max(80, (footer ? footer.reservedTop : H - M) - titleTop - subBlock);
   const placed = placeTitle(ctx, {
@@ -516,14 +516,46 @@ function buildLandscapeWindow(ctx) {
   }
   // 标题块在可用区里垂直居中：避免底部留出一整块空白
   const availableBottom = footer ? footer.reservedTop : H - M;
-  const blockBottom = groupChildren.reduce((max, node) => Math.max(max, node.transform.y + node.transform.h), contentTop);
-  const slack = availableBottom - blockBottom;
+  const blockBottomRaw = groupChildren.reduce((max, node) => Math.max(max, node.transform.y + node.transform.h), contentTop);
+  const slack = availableBottom - blockBottomRaw;
   // 图窗下沿到眉标的空档压在 220px 以内，避免竖版出现大块悬浮留白
   const maxShift = Math.max(0, 220 - (contentTop - (winY + winH)));
   const shift = slack > 24 ? Math.min(Math.round(slack / 2), maxShift) : 0;
   if (shift) {
     for (const node of groupChildren) node.transform.y = r2(node.transform.y + shift);
     if (dateRect) dateRect.y = r2(dateRect.y + shift);
+  }
+  const blockBottom = blockBottomRaw + shift;
+  // 标题块落位后按剩余高度重按页脚：把下段空白压到 260px 以内（水印吸掉多余留白）
+  if (footer) {
+    const remaining = H - M - blockBottom;
+    const gapTarget = Math.round(clamp(remaining * 0.32, 96, 240, 240));
+    const overhead = 2 + 14 + footer.noteBox.height + 10;
+    const wmMaxH = Math.max(120, remaining - gapTarget - overhead);
+    const wmBase = { ...titleBase(footer.accent), letterSpacing: 5, lineHeight: 1.0 };
+    const chars = Array.from(footer.wmText);
+    // 单行受画宽限制填不满竖版下段时按 2–3 行折行，让水印吃满可用高度
+    let bestWm = null;
+    for (const lineCount of [1, 2, 3]) {
+      if (lineCount > chars.length) break;
+      const per = Math.ceil(chars.length / lineCount);
+      const text = lineCount === 1
+        ? footer.wmText
+        : Array.from({ length: Math.ceil(chars.length / per) }, (_, i) => chars.slice(i * per, (i + 1) * per).join('')).join('\n');
+      const fit = ctx.fitText(text, wmBase, {
+        maxW: W - M * 2,
+        maxH: wmMaxH,
+        startSize: Math.round(W * 0.26),
+        minSize: 48,
+        allowWrap: false,
+      });
+      if (!bestWm || fit.box.height > bestWm.fit.box.height) bestWm = { text, fit };
+    }
+    footer.wmText = bestWm.text;
+    footer.wmFit = bestWm.fit;
+    footer.wmY = H - M - bestWm.fit.box.height;
+    footer.noteY = footer.wmY - 10 - footer.noteBox.height;
+    footer.ruleY = footer.noteY - 14;
   }
   layers.push(...makeGroup('grp_title', '标题组 · 图窗下方独立标题区', groupChildren));
 

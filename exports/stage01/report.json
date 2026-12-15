@@ -1,11 +1,161 @@
 {
   "stage": "01 工作台与工程管理",
-  "ranAt": "2026-12-15T17:14:59.864Z",
+  "ranAt": "2026-12-15T17:53:02.731Z",
   "environment": {
     "node": "v22.23.4",
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
-    "port": 4390
+    "chromePath": "/opt/google/chrome/chrome",
+    "viewport": "1680×1100",
+    "port": 4390,
+    "dataDir": "临时副本（/tmp/cover-studio-stage01-run），仓库 portfolio/ 保持基线",
+    "dependencies": "零第三方依赖，仅 Node 内置模块"
   },
+  "summary": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "notCovered": [
+    {
+      "item": "Firefox / Safari 渲染与 IndexedDB 差异",
+      "status": "not-tested",
+      "reason": "本轮仅在无头 Chrome 实测"
+    },
+    {
+      "item": "真实移动端触控与手势",
+      "status": "not-tested",
+      "reason": "无真机，仅桌面视口模拟"
+    },
+    {
+      "item": "4K 导出性能与显存占用",
+      "status": "not-tested",
+      "reason": "仅验证 1080×1920 / 1200×1600 / 1920×1080 导出"
+    },
+    {
+      "item": "断网/离线缓存行为",
+      "status": "not-tested",
+      "reason": "本地服务场景，未模拟离线"
+    }
+  ],
+  "deliverables": [
+    {
+      "file": "辅助线-关闭.png",
+      "kind": "image/png",
+      "bytes": 1864300,
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "辅助线-开启.png",
+      "kind": "image/png",
+      "bytes": 1869670,
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "辅助线-前后对比.png",
+      "kind": "image/png",
+      "bytes": 778167,
+      "width": 1192,
+      "height": 833
+    },
+    {
+      "file": "作品集-数据.json",
+      "kind": "data",
+      "bytes": 18394
+    },
+    {
+      "file": "A-draft.png",
+      "kind": "image/png",
+      "bytes": 3385819,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "app-9x16.png",
+      "kind": "image/png",
+      "bytes": 998131,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "app-missing-asset.png",
+      "kind": "image/png",
+      "bytes": 1000205,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "app-open-B.png",
+      "kind": "image/png",
+      "bytes": 1126743,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "app-portfolio.png",
+      "kind": "image/png",
+      "bytes": 1026604,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "app-safezone-on.png",
+      "kind": "image/png",
+      "bytes": 918901,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "app-save-failed.png",
+      "kind": "image/png",
+      "bytes": 1221349,
+      "width": 1680,
+      "height": 1100
+    },
+    {
+      "file": "B-9x16.png",
+      "kind": "image/png",
+      "bytes": 2835172,
+      "width": 1080,
+      "height": 1920
+    },
+    {
+      "file": "B-after-restart.png",
+      "kind": "image/png",
+      "bytes": 2757760,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "B-before-restart.png",
+      "kind": "image/png",
+      "bytes": 2757760,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "blank-brand-draft.png",
+      "kind": "image/png",
+      "bytes": 3370535,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "pawcourt-draft.png",
+      "kind": "image/png",
+      "bytes": 1981855,
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "xhsTriptych-重开.png",
+      "kind": "image/png",
+      "bytes": 1981855,
+      "width": 1080,
+      "height": 1440
+    }
+  ],
   "results": [
     {
       "name": "?preset= 直达仍为未入作品集的预设副本",
@@ -94,6 +244,11 @@
     },
     {
       "name": "切回 3:4 回到上次的竖版构图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "9:16 画幅导出为 1080×1920 的非空白 PNG",
       "ok": true,
       "detail": ""
     },
@@ -193,7 +348,27 @@
       "detail": ""
     },
     {
+      "name": "保存失败时磁盘上保留上一版工程（草稿与修订目录不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "点击状态条重试后保存成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "越界写入被拒绝：非法 projectId 保存返回 400，且不会有文件落到数据目录外",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "新建项目名里的 ../ 不会逃出数据目录（目录名用安全 ID，仅显示名保留原文）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "越界读取被拒绝：/media 中的 .. 路径返回 4xx",
       "ok": true,
       "detail": ""
     },
@@ -233,19 +408,24 @@
       "detail": ""
     },
     {
-      "name": "作品集数据快照包含项目/发布记录/稿件修订/素材版本",
+      "name": "作品集数据快照包含项目/发布记录/稿件修订/素材版本（含 v2）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "仓库基线样例修订号未被测试改写（全部 R1/R2）",
       "ok": true,
       "detail": ""
     }
   ],
   "evidence": {
     "projects": [
+      "协作交接 · 极北雪岛",
+      "自动设计 · 保龄横版",
+      "自动设计 · 极北雪岛",
+      "标题样张 · 极北雪岛",
       "极北雪岛 · 自由编辑",
       "爪爪网球",
-      "自动设计 · 极北雪岛",
-      "自动设计 · 保龄横版",
-      "标题样张 · 极北雪岛",
-      "协作交接 · 极北雪岛",
       "极北雪岛"
     ],
     "presetBaseline": {
@@ -283,26 +463,34 @@
       "douyinTech": "1080x1440"
     },
     "ids": {
-      "arctic": "prj_mxosf2mld7804cd5",
-      "paw": "prj_mxosf2nde4453348",
-      "A": "var_mxosf2mv73dfaea8",
-      "B": "var_mxosf2n7c6333d2d",
-      "pawV": "var_mxosf2nf3ee955f7"
+      "arctic": "prj_mxozyiv2b2808d6c",
+      "paw": "prj_mxozyivzcf45bc6a",
+      "A": "var_mxozyivd57174a72",
+      "B": "var_mxozyivr14272e75",
+      "pawV": "var_mxozyiw1cb7f137f"
     },
     "exportName": "极北雪岛-B稿-换图改字-3-4-1200x1600.png",
-    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797354874462.1008",
+    "portrait916": {
+      "size": {
+        "width": 1080,
+        "height": 1920
+      },
+      "bytes": 2835172,
+      "layout": "triptych"
+    },
+    "thumbUrl": "/media/prj_mxozyiv2b2808d6c/variants/var_mxozyivr14272e75/thumb.jpg?t=1797357156660.9814",
     "xhsTriptych": {
       "preset": "xhsTriptych",
       "slots": 3,
       "size": "1080x1440",
-      "exportHash": "889c818f79d5"
+      "exportHash": "9f8c21ab1e0e"
     },
     "assetVersions": {
-      "assetId": "ast_mxosf2n0e433b6fd",
+      "assetId": "ast_mxozyivj892f3061",
       "versions": [
         {
           "version": 1,
-          "path": "assets/ast_mxosf2n0e433b6fd/v1.png",
+          "path": "assets/ast_mxozyivj892f3061/v1.png",
           "bytes": "1600x720"
         }
       ],
@@ -311,23 +499,44 @@
         2
       ]
     },
+    "saveFailure": {
+      "revisionsBefore": "r0001.json,r0002.json",
+      "revisionsAfter": "r0001.json,r0002.json",
+      "status": {
+        "state": "error",
+        "message": "保存失败：服务端处理失败（上次成功版本仍保留）"
+      },
+      "chip": {
+        "text": "保存失败：服务端处理失败（上次成功版本仍保留）",
+        "state": "error"
+      }
+    },
+    "traversal": {
+      "save": 400,
+      "create": 201,
+      "media": 404,
+      "escapeExists": false
+    },
     "portfolioData": [
       {
-        "name": "极北雪岛",
+        "name": "极北雪岛（侧栏验收改名）",
         "variants": [
-          "A稿 · 预设基准 R13",
-          "B稿 · 换图改字 R26"
+          "A稿 · 预设基准 R1",
+          "B稿 · 换图改字 R3",
+          "B稿 副本（侧栏验收） R1",
+          "D稿 R1"
         ],
         "assets": 2,
         "releases": [
           "首曝 · 极光雪岛",
-          "圣诞广场更新"
+          "圣诞广场更新",
+          "侧栏验收发布记录"
         ]
       },
       {
         "name": "爪爪网球",
         "variants": [
-          "A稿 · 开发日志 R13"
+          "A稿 · 开发日志 R1"
         ],
         "assets": 0,
         "releases": [
@@ -335,62 +544,23 @@
         ]
       },
       {
-        "name": "协作交接 · 极北雪岛",
+        "name": "极北雪岛 · 自由编辑",
         "variants": [
-          "A稿 · 交接样张 R6",
-          "B稿 · 同步目标 R6",
-          "C稿 · 蒙版遮挡 R6"
-        ],
-        "assets": 5,
-        "releases": [
-          "05 协作交接样张"
-        ]
-      },
-      {
-        "name": "自动设计 · 极北雪岛",
-        "variants": [
-          "3:4 · 雾面大景 · 3fca / 4101 R3",
-          "3:4 · 顶部标题条 · 3fca / 4101 R3",
-          "3:4 · 横向图窗 · 3fca / 4101 R3",
-          "3:4 · 活动信息分区 · 3fca / 4101 R3",
-          "3:4 · 深色大字 · 3fca / 4101 R3",
-          "3:4 · 顶部标题条 · 1cd1 / 4201 R3",
-          "3:4 · 横向图窗 · 1cd1 / 4201 R3",
-          "3:4 · 活动信息分区 · 1cd1 / 4201 R3",
-          "9:16 · 横向图窗 · d55f / 4202 R3"
+          "A稿 · 标准标题 R1",
+          "B稿 · 小字号 R1",
+          "C稿 · 锁定标题 R1"
         ],
         "assets": 0,
         "releases": [
-          "自动设计起稿"
-        ]
-      },
-      {
-        "name": "自动设计 · 保龄横版",
-        "variants": [
-          "16:9 · 雾面大景 · f32b / 4301 R3",
-          "16:9 · 顶部标题条 · f32b / 4301 R3",
-          "16:9 · 横向图窗 · f32b / 4301 R3",
-          "16:9 · 活动信息分区 · f32b / 4301 R3",
-          "16:9 · 深色大字 · f32b / 4301 R3",
-          "16:9 · 横版信息构图 · f32b / 4301 R3",
-          "16:9 · 雾面大景 · 8e56 / 4302 R3",
-          "16:9 · 顶部标题条 · 8e56 / 4302 R3",
-          "16:9 · 横向图窗 · 8e56 / 4302 R3",
-          "16:9 · 活动信息分区 · 8e56 / 4302 R3",
-          "16:9 · 深色大字 · 8e56 / 4302 R3",
-          "16:9 · 横版信息构图 · 8e56 / 4302 R3"
-        ],
-        "assets": 0,
-        "releases": [
-          "自动设计起稿"
+          "02 自由编辑三稿"
         ]
       },
       {
         "name": "标题样张 · 极北雪岛",
         "variants": [
-          "A稿 · 标题样张 R4",
-          "B稿 · 缺字体样张 R4",
-          "C稿 · 锁定短底板 R4"
+          "A稿 · 标题样张 R1",
+          "B稿 · 缺字体样张 R1",
+          "C稿 · 锁定短底板 R1"
         ],
         "assets": 0,
         "releases": [
@@ -398,18 +568,241 @@
         ]
       },
       {
-        "name": "极北雪岛 · 自由编辑",
+        "name": "自动设计 · 极北雪岛",
         "variants": [
-          "A稿 · 标准标题 R3",
-          "B稿 · 小字号 R3",
-          "C稿 · 锁定标题 R3"
+          "1200×1600 极光 3:4 · 雾面大景 R1",
+          "1200×1600 极光 3:4 · 顶部标题条 R1",
+          "1200×1600 极光 3:4 · 横向图窗 R1",
+          "1200×1600 极光 3:4 · 活动信息分区 R1",
+          "1200×1600 极光 3:4 · 深色大字 R1",
+          "1200×1600 滑翔 3:4 主体保护 · 顶部标题条 R1",
+          "1200×1600 滑翔 3:4 主体保护 · 横向图窗 R1",
+          "1200×1600 滑翔 3:4 主体保护 · 活动信息分区 R1",
+          "1080×1920 滑翔 9:16 主体保护 · 横向图窗 R1"
         ],
         "assets": 0,
         "releases": [
-          "02 自由编辑三稿"
+          "04 自动设计候选稿"
+        ]
+      },
+      {
+        "name": "自动设计 · 保龄横版",
+        "variants": [
+          "1920×1080 保龄 16:9 含测试日期 · 雾面大景 R1",
+          "1920×1080 保龄 16:9 含测试日期 · 顶部标题条 R1",
+          "1920×1080 保龄 16:9 含测试日期 · 横向图窗 R1",
+          "1920×1080 保龄 16:9 含测试日期 · 活动信息分区 R1",
+          "1920×1080 保龄 16:9 含测试日期 · 深色大字 R1",
+          "1920×1080 保龄 16:9 含测试日期 · 横版信息构图 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 雾面大景 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 顶部标题条 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 横向图窗 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 活动信息分区 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 深色大字 R1",
+          "1920×1080 保龄 16:9 去掉日期 · 横版信息构图 R1"
+        ],
+        "assets": 0,
+        "releases": [
+          "04 自动设计候选稿"
+        ]
+      },
+      {
+        "name": "协作交接 · 极北雪岛",
+        "variants": [
+          "A稿 · 交接样张 R1",
+          "B稿 · 同步目标 R1",
+          "C稿 · 蒙版遮挡 R1"
+        ],
+        "assets": 5,
+        "releases": [
+          "05 协作交接样张"
+        ]
+      },
+      {
+        "name": "../../..cover-studio-stage01-escape",
+        "variants": [],
+        "assets": 0,
+        "releases": []
+      },
+      {
+        "name": "空白品牌测试",
+        "variants": [
+          "A稿 R1"
+        ],
+        "assets": 0,
+        "releases": [
+          "首版"
         ]
       }
     ],
+    "baselineRevisions": [
+      {
+        "project": "极北雪岛",
+        "variant": "A稿 · 预设基准",
+        "revision": 1
+      },
+      {
+        "project": "极北雪岛",
+        "variant": "B稿 · 换图改字",
+        "revision": 2
+      },
+      {
+        "project": "爪爪网球",
+        "variant": "A稿 · 开发日志",
+        "revision": 1
+      },
+      {
+        "project": "极北雪岛 · 自由编辑",
+        "variant": "A稿 · 标准标题",
+        "revision": 1
+      },
+      {
+        "project": "极北雪岛 · 自由编辑",
+        "variant": "B稿 · 小字号",
+        "revision": 1
+      },
+      {
+        "project": "极北雪岛 · 自由编辑",
+        "variant": "C稿 · 锁定标题",
+        "revision": 1
+      },
+      {
+        "project": "标题样张 · 极北雪岛",
+        "variant": "A稿 · 标题样张",
+        "revision": 1
+      },
+      {
+        "project": "标题样张 · 极北雪岛",
+        "variant": "B稿 · 缺字体样张",
+        "revision": 1
+      },
+      {
+        "project": "标题样张 · 极北雪岛",
+        "variant": "C稿 · 锁定短底板",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 极光 3:4 · 雾面大景",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 极光 3:4 · 顶部标题条",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 极光 3:4 · 横向图窗",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 极光 3:4 · 活动信息分区",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 极光 3:4 · 深色大字",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 滑翔 3:4 主体保护 · 顶部标题条",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 滑翔 3:4 主体保护 · 横向图窗",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1200×1600 滑翔 3:4 主体保护 · 活动信息分区",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 极北雪岛",
+        "variant": "1080×1920 滑翔 9:16 主体保护 · 横向图窗",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 雾面大景",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 顶部标题条",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 横向图窗",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 活动信息分区",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 深色大字",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 含测试日期 · 横版信息构图",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 雾面大景",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 顶部标题条",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 横向图窗",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 活动信息分区",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 深色大字",
+        "revision": 1
+      },
+      {
+        "project": "自动设计 · 保龄横版",
+        "variant": "1920×1080 保龄 16:9 去掉日期 · 横版信息构图",
+        "revision": 1
+      },
+      {
+        "project": "协作交接 · 极北雪岛",
+        "variant": "A稿 · 交接样张",
+        "revision": 1
+      },
+      {
+        "project": "协作交接 · 极北雪岛",
+        "variant": "B稿 · 同步目标",
+        "revision": 1
+      },
+      {
+        "project": "协作交接 · 极北雪岛",
+        "variant": "C稿 · 蒙版遮挡",
+        "revision": 1
+      }
+    ],
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
-  }
+  },
+  "status": "自动化项全部通过；含 4 项未测（见 notCovered）"
 }
