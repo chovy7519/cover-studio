@@ -7,7 +7,10 @@
   "scripts": {
     "dev": "node server.mjs",
     "start": "node server.mjs",
-    "check": "node --check server.mjs && node --check src/app.js && node --check src/presets.js && node --check src/renderer.js && node --check src/fx.js && node --check src/noise.js"
+    "check": "node --check server.mjs && node --check server/store.mjs && node --check shared/engine-format.mjs && node --check src/app.js && node --check src/presets.js && node --check src/renderer.js && node --check src/fx.js && node --check src/noise.js && node --check src/engine.js && node --check src/persistence.js && node --check src/portfolio.js && node --check scripts/check-stage01.mjs && node --check scripts/browser-check-stage01.mjs && node scripts/check-stage01.mjs",
+    "test:stage01": "node scripts/check-stage01.mjs",
+    "test:browser": "node scripts/browser-check-stage01.mjs",
+    "seed:stage01": "node scripts/seed-stage01.mjs"
   },
   "engines": {
     "node": ">=18"

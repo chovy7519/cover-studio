@@ -1,0 +1,474 @@
+// 作品集持久化仓储：项目 / 发布记录 / 稿件 / 素材版本 / 修订快照
+// 仅使用 Node 内置模块，所有读写限定在作品集数据目录内。
+
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { normalizeEngine, validateEngine, isSafeId, newId } from '../shared/engine-format.mjs';
+
+const REVISION_KEEP = 20;
+const EXT_BY_MIME = {
+  'image/png': '.png',
+  'image/jpeg': '.jpg',
+  'image/webp': '.webp',
+  'image/svg+xml': '.svg',
+  'image/gif': '.gif',
+};
+const MIME_BY_EXT = {
+  '.png': 'image/png',
+  '.jpg': 'image/jpeg',
+  '.jpeg': 'image/jpeg',
+  '.webp': 'image/webp',
+  '.svg': 'image/svg+xml',
+  '.gif': 'image/gif',
+};
+
+export class StoreError extends Error {
+  constructor(status, message) {
+    super(message);
+    this.status = status;
+  }
+}
+
+const nowIso = () => new Date().toISOString();
+const text = (value, fallback = '') =>
+  typeof value === 'string' ? value.trim().slice(0, 200) : fallback;
+
+async function writeFileAtomic(file, data) {
+  const tmp = `${file}.${process.pid}.${Date.now().toString(36)}.tmp`;
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(tmp, data);
+  try {
+    await fs.rename(tmp, file);
+  } catch (err) {
+    await fs.rm(tmp, { force: true });
+    throw err;
+  }
+}
+
+async function writeJsonAtomic(file, value) {
+  await writeFileAtomic(file, `${JSON.stringify(value, null, 2)}\n`);
+}
+
+async function readJson(file) {
+  try {
+    const raw = await fs.readFile(file, 'utf8');
+    return JSON.parse(raw);
+  } catch (err) {
+    if (err.code === 'ENOENT') return null;
+    throw err;
+  }
+}
+
+/** 从图片文件头解析像素尺寸（PNG / JPEG / WebP / GIF），无法识别时返回 null。 */
+export function readImageSize(buffer) {
+  if (!Buffer.isBuffer(buffer) || buffer.length < 16) return null;
+  // PNG
+  if (buffer.readUInt32BE(0) === 0x89504e47) {
+    return { width: buffer.readUInt32BE(16), height: buffer.readUInt32BE(20) };
+  }
+  // GIF
+  if (buffer.toString('ascii', 0, 3) === 'GIF') {
+    return { width: buffer.readUInt16LE(6), height: buffer.readUInt16LE(8) };
+  }
+  // JPEG
+  if (buffer[0] === 0xff && buffer[1] === 0xd8) {
+    let offset = 2;
+    while (offset + 9 < buffer.length) {
+      if (buffer[offset] !== 0xff) {
+        offset += 1;
+        continue;
+      }
+      const marker = buffer[offset + 1];
+      const isSof = marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker);
+      if (isSof) {
+        return {
+          height: buffer.readUInt16BE(offset + 5),
+          width: buffer.readUInt16BE(offset + 7),
+        };
+      }
+      if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+        offset += 2;
+        continue;
+      }
+      const length = buffer.readUInt16BE(offset + 2);
+      if (length < 2) return null;
+      offset += 2 + length;
+    }
+    return null;
+  }
+  // WebP
+  if (buffer.toString('ascii', 0, 4) === 'RIFF' && buffer.toString('ascii', 8, 12) === 'WEBP') {
+    const chunk = buffer.toString('ascii', 12, 16);
+    if (chunk === 'VP8X' && buffer.length >= 30) {
+      const width = 1 + buffer.readUIntLE(24, 3);
+      const height = 1 + buffer.readUIntLE(27, 3);
+      return { width, height };
+    }
+    if (chunk === 'VP8L' && buffer.length >= 25) {
+      const bits = buffer.readUInt32LE(21);
+      return { width: (bits & 0x3fff) + 1, height: ((bits >> 14) & 0x3fff) + 1 };
+    }
+    if (chunk === 'VP8 ' && buffer.length >= 30) {
+      return { width: buffer.readUInt16LE(26) & 0x3fff, height: buffer.readUInt16LE(28) & 0x3fff };
+    }
+  }
+  return null;
+}
+
+/**
+ * 解析参考路径，确保结果仍位于 base 目录内部；不合法时抛 400。
+ */
+function resolveInside(base, relPath) {
+  if (typeof relPath !== 'string' || !relPath || relPath.includes('\0') || relPath.includes('\\')) {
+    throw new StoreError(400, '路径不合法');
+  }
+  const segments = relPath.split('/').filter((seg) => seg !== '');
+  if (segments.some((seg) => seg === '.' || seg === '..' || seg.includes(':'))) {
+    throw new StoreError(400, '路径不合法');
+  }
+  const target = path.resolve(base, ...segments);
+  const prefix = path.resolve(base) + path.sep;
+  if (!target.startsWith(prefix)) throw new StoreError(403, '越界路径被拒绝');
+  return target;
+}
+
+const sanitizeBrand = (brand) => {
+  const src = brand && typeof brand === 'object' ? brand : {};
+  return {
+    name: text(src.name),
+    badge: text(src.badge),
+    kicker: text(src.kicker),
+    scanTag: text(src.scanTag),
+    watermark: text(src.watermark),
+  };
+};
+
+const sanitizePersonal = (personal) => {
+  const src = personal && typeof personal === 'object' ? personal : {};
+  return { author: text(src.author), authorRole: text(src.authorRole) };
+};
+
+const sanitizeRelease = (release) => ({
+  releaseId: isSafeId(release?.releaseId) ? release.releaseId : newId('rel'),
+  name: text(release?.name) || '未命名发布记录',
+  presetKey: text(release?.presetKey),
+  note: text(release?.note),
+  createdAt: release?.createdAt || nowIso(),
+});
+
+export class PortfolioStore {
+  constructor(dataDir) {
+    this.dataDir = path.resolve(dataDir);
+    this.projectsDir = path.join(this.dataDir, 'projects');
+  }
+
+  async init() {
+    await fs.mkdir(this.projectsDir, { recursive: true });
+  }
+
+  projectDir(projectId) {
+    if (!isSafeId(projectId)) throw new StoreError(400, 'projectId 不合法');
+    return path.join(this.projectsDir, projectId);
+  }
+
+  variantDir(projectId, variantId) {
+    if (!isSafeId(variantId)) throw new StoreError(400, 'variantId 不合法');
+    return path.join(this.projectDir(projectId), 'variants', variantId);
+  }
+
+  async requireProject(projectId) {
+    const dir = this.projectDir(projectId);
+    const project = await readJson(path.join(dir, 'project.json'));
+    if (!project) throw new StoreError(404, '项目不存在');
+    project.projectId = projectId;
+    project.releases = Array.isArray(project.releases) ? project.releases : [];
+    return project;
+  }
+
+  async getProject(projectId) {
+    const project = await this.requireProject(projectId);
+    return { ...project, variants: await this.listVariants(projectId) };
+  }
+
+  async listProjects() {
+    let entries = [];
+    try {
+      entries = await fs.readdir(this.projectsDir, { withFileTypes: true });
+    } catch (err) {
+      if (err.code === 'ENOENT') return [];
+      throw err;
+    }
+    const projects = [];
+    for (const entry of entries) {
+      if (!entry.isDirectory() || !isSafeId(entry.name)) continue;
+      try {
+        projects.push(await this.getProject(entry.name));
+      } catch {
+        // 损坏的项目目录跳过，不影响其余作品集的浏览
+      }
+    }
+    projects.sort((a, b) => String(b.updatedAt || '').localeCompare(String(a.updatedAt || '')));
+    return projects;
+  }
+
+  async createProject({ name, brand, personal } = {}) {
+    const projectId = newId('prj');
+    const now = nowIso();
+    const project = {
+      projectId,
+      name: text(name) || '未命名项目',
+      brand: sanitizeBrand(brand),
+      personal: sanitizePersonal(personal),
+      releases: [],
+      createdAt: now,
+      updatedAt: now,
+    };
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { ...project, variants: [] };
+  }
+
+  async updateProject(projectId, patch = {}) {
+    const project = await this.requireProject(projectId);
+    if (patch.name !== undefined) project.name = text(patch.name) || project.name;
+    if (patch.brand !== undefined) project.brand = sanitizeBrand(patch.brand);
+    if (patch.personal !== undefined) project.personal = sanitizePersonal(patch.personal);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { ...project, variants: await this.listVariants(projectId) };
+  }
+
+  async addRelease(projectId, release = {}) {
+    const project = await this.requireProject(projectId);
+    const record = sanitizeRelease(release);
+    project.releases.push(record);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { release: record, project: { ...project, variants: await this.listVariants(projectId) } };
+  }
+
+  async listVariants(projectId) {
+    const dir = path.join(this.projectDir(projectId), 'variants');
+    let entries = [];
+    try {
+      entries = await fs.readdir(dir, { withFileTypes: true });
+    } catch (err) {
+      if (err.code === 'ENOENT') return [];
+      throw err;
+    }
+    const variants = [];
+    for (const entry of entries) {
+      if (!entry.isDirectory() || !isSafeId(entry.name)) continue;
+      const engine = await readJson(path.join(dir, entry.name, 'draft.json')).catch(() => null);
+      if (!engine) continue;
+      const thumb = await this.findThumb(projectId, entry.name);
+      variants.push({
+        variantId: entry.name,
+        name: engine.name || '未命名稿件',
+        revision: engine.revision || 1,
+        activeAspect: engine.activeAspect || null,
+        presetKey: engine.presetKey || null,
+        seed: engine.seed ?? null,
+        aspects: Object.keys(engine.aspects || {}),
+        width: engine.aspects?.[engine.activeAspect]?.width ?? null,
+        height: engine.aspects?.[engine.activeAspect]?.height ?? null,
+        updatedAt: engine.updatedAt || null,
+        createdAt: engine.createdAt || null,
+        thumbUrl: thumb ? `/media/${projectId}/variants/${entry.name}/${thumb.name}?t=${thumb.mtime}` : null,
+      });
+    }
+    variants.sort((a, b) => String(a.createdAt || '').localeCompare(String(b.createdAt || '')));
+    return variants;
+  }
+
+  async findThumb(projectId, variantId) {
+    const dir = this.variantDir(projectId, variantId);
+    for (const name of ['thumb.png', 'thumb.jpg', 'thumb.webp']) {
+      try {
+        const stat = await fs.stat(path.join(dir, name));
+        if (stat.isFile()) return { name, mtime: stat.mtimeMs };
+      } catch {
+        // 继续尝试下一个扩展名
+      }
+    }
+    return null;
+  }
+
+  async getVariant(projectId, variantId) {
+    const file = path.join(this.variantDir(projectId, variantId), 'draft.json');
+    const engine = await readJson(file);
+    if (!engine) throw new StoreError(404, '稿件不存在');
+    engine.projectId = projectId;
+    engine.variantId = variantId;
+    return engine;
+  }
+
+  async createVariant(projectId, { engine, name } = {}) {
+    const project = await this.requireProject(projectId);
+    const variantId = newId('var');
+    const now = nowIso();
+    const normalized = normalizeEngine({
+      ...engine,
+      projectId,
+      variantId,
+      revision: 1,
+      name: text(name) || engine?.name || '未命名稿件',
+      createdAt: now,
+      updatedAt: now,
+    });
+    if (!normalized) throw new StoreError(400, '工程内容无法解析');
+    normalized.projectId = projectId;
+    normalized.variantId = variantId;
+    const errors = validateEngine(normalized);
+    if (errors.length) throw new StoreError(422, errors.join('；'));
+    const dir = this.variantDir(projectId, variantId);
+    await fs.mkdir(path.join(dir, 'revisions'), { recursive: true });
+    await writeJsonAtomic(path.join(dir, 'revisions', 'r0001.json'), normalized);
+    await writeJsonAtomic(path.join(dir, 'draft.json'), normalized);
+    await this.touchProject(project);
+    return normalized;
+  }
+
+  async duplicateVariant(projectId, variantId, { name } = {}) {
+    const source = await this.getVariant(projectId, variantId);
+    return this.createVariant(projectId, {
+      engine: source,
+      name: text(name) || `${source.name || '未命名稿件'} 副本`,
+    });
+  }
+
+  async renameVariant(projectId, variantId, name) {
+    const engine = await this.getVariant(projectId, variantId);
+    engine.name = text(name) || engine.name;
+    engine.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.variantDir(projectId, variantId), 'draft.json'), engine);
+    await this.touchProject(await this.requireProject(projectId));
+    return engine;
+  }
+
+  async saveVariant(projectId, variantId, { engine, baseRevision, thumbnail } = {}) {
+    const current = await this.getVariant(projectId, variantId);
+    const normalized = normalizeEngine({
+      ...engine,
+      projectId,
+      variantId,
+      revision: current.revision + 1,
+      createdAt: current.createdAt || engine?.createdAt,
+      updatedAt: nowIso(),
+    });
+    if (!normalized) throw new StoreError(400, '工程内容无法解析');
+    const errors = validateEngine(normalized);
+    if (errors.length) throw new StoreError(422, errors.join('；'));
+
+    const dir = this.variantDir(projectId, variantId);
+
+    // 先写修订快照与缩略图，再原子替换 draft.json：替换失败时旧的 draft.json 仍然可用。
+    const revisionFile = path.join(dir, 'revisions', `r${String(normalized.revision).padStart(4, '0')}.json`);
+    await writeJsonAtomic(revisionFile, normalized);
+    if (thumbnail) await this.writeThumbnail(projectId, variantId, thumbnail);
+    await writeJsonAtomic(path.join(dir, 'draft.json'), normalized);
+    await this.pruneRevisions(dir);
+    await this.touchProject(await this.requireProject(projectId));
+
+    const thumb = await this.findThumb(projectId, variantId);
+    return {
+      revision: normalized.revision,
+      updatedAt: normalized.updatedAt,
+      baseRevision: Number(baseRevision) || null,
+      thumbUrl: thumb ? `/media/${projectId}/variants/${variantId}/${thumb.name}?t=${thumb.mtime}` : null,
+    };
+  }
+
+  async pruneRevisions(dir) {
+    const revisionDir = path.join(dir, 'revisions');
+    let names = [];
+    try {
+      names = (await fs.readdir(revisionDir)).filter((n) => /^r\d{4,}\.json$/.test(n)).sort();
+    } catch {
+      return;
+    }
+    const overflow = names.slice(0, Math.max(0, names.length - REVISION_KEEP));
+    for (const name of overflow) {
+      await fs.rm(path.join(revisionDir, name), { force: true });
+    }
+  }
+
+  async writeThumbnail(projectId, variantId, dataUrl) {
+    const match = /^data:(image\/(png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/.exec(dataUrl || '');
+    if (!match) throw new StoreError(400, '缩略图必须是 PNG/JPEG/WebP 的 data URL');
+    const buffer = Buffer.from(match[3], 'base64');
+    if (buffer.length > 4 * 1024 * 1024) throw new StoreError(413, '缩略图过大');
+    const ext = EXT_BY_MIME[`image/${match[2]}`];
+    const dir = this.variantDir(projectId, variantId);
+    for (const old of ['thumb.png', 'thumb.jpg', 'thumb.webp']) {
+      if (`thumb${ext}` !== old) await fs.rm(path.join(dir, old), { force: true });
+    }
+    await writeFileAtomic(path.join(dir, `thumb${ext}`), buffer);
+  }
+
+  async addAsset(projectId, { kind = 'upload', filename = '', buffer, mime = '', assetId, width, height }) {
+    await this.requireProject(projectId);
+    if (!Buffer.isBuffer(buffer) || buffer.length === 0) throw new StoreError(400, '上传内容为空');
+    const ext = EXT_BY_MIME[mime];
+    if (!ext) throw new StoreError(415, `不支持的图片类型：${mime || '未知'}`);
+    const safeKind = kind === 'avatar' ? 'avatar' : 'upload';
+    const id = isSafeId(assetId) ? assetId : newId('ast');
+    const dir = path.join(this.projectDir(projectId), 'assets', id);
+    const metaFile = path.join(dir, 'meta.json');
+    const meta = (await readJson(metaFile)) || { assetId: id, kind: safeKind, versions: [] };
+    if (!Array.isArray(meta.versions)) meta.versions = [];
+    const version = meta.versions.length + 1;
+    const file = `v${version}${ext}`;
+    const measured = readImageSize(buffer);
+    const record = {
+      assetId: id,
+      kind: meta.kind || safeKind,
+      version,
+      path: `assets/${id}/${file}`,
+      mime,
+      width: measured?.width || Math.round(Number(width) || 0),
+      height: measured?.height || Math.round(Number(height) || 0),
+      filename: text(filename) || file,
+      createdAt: nowIso(),
+    };
+    await writeFileAtomic(path.join(dir, file), buffer);
+    meta.kind = record.kind;
+    meta.versions.push(record);
+    try {
+      await writeJsonAtomic(metaFile, meta);
+    } catch (err) {
+      await fs.rm(path.join(dir, file), { force: true });
+      throw err;
+    }
+    return { ...record, url: `/media/${projectId}/${record.path}?v=${version}` };
+  }
+
+  /** /media 读取：只允许素材文件与稿件缩略图，杜绝读取工程 JSON。 */
+  async readMedia(projectId, relPath) {
+    const projectDir = this.projectDir(projectId);
+    await this.requireProject(projectId);
+    const segments = relPath.split('/').filter(Boolean);
+    let allowed = false;
+    if (segments.length === 3 && segments[0] === 'assets' && isSafeId(segments[1])) {
+      allowed = true;
+    } else if (
+      segments.length === 3 &&
+      segments[0] === 'variants' &&
+      isSafeId(segments[1]) &&
+      /^thumb\.(png|jpg|webp)$/.test(segments[2])
+    ) {
+      allowed = true;
+    }
+    if (!allowed) throw new StoreError(404, '媒体文件不存在');
+    const target = resolveInside(projectDir, segments.join('/'));
+    const mime = MIME_BY_EXT[path.extname(target).toLowerCase()];
+    if (!mime) throw new StoreError(404, '媒体文件不存在');
+    const stat = await fs.stat(target).catch(() => null);
+    if (!stat?.isFile()) throw new StoreError(404, '媒体文件不存在');
+    return { file: target, mime, size: stat.size };
+  }
+
+  async touchProject(project) {
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(project.projectId), 'project.json'), project);
+  }
+}

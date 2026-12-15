@@ -1,0 +1,228 @@
+{
+  "stage": "01 工作台与工程管理",
+  "ranAt": "2026-12-15T14:21:57.503Z",
+  "environment": {
+    "node": "v22.23.4",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+    "port": 4390
+  },
+  "results": [
+    {
+      "name": "?preset= 直达仍为未入作品集的预设副本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "作品集侧栏列出两个样例项目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 myriadArctic 导出基准图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 xhsTriptych 导出基准图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 endfieldHero 导出基准图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 xhsHeroSlices 导出基准图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 douyinTech 导出基准图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "再次打开同一预设与基准一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿带入上传的新首图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿带入新头像素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿标题为改稿文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿打开后没有缺图提示",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "16:9 使用保存过的横版构图与文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切换画幅后显示未保存",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切回 3:4 回到上次的竖版构图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿导出图非空白",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存后 revision 递增",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "稿件缩略图已生成",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "刷新页面自动回到上次打开的稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 B 稿标题/素材/头像仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启前后导出图一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿仍是预设基准（未被 B 稿改动）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "换项目后没有继承雪岛的图与品牌",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "所有样例稿都有缩略图入口",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 稿保存了横竖两个画幅版本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "测试副本缺图：标记缺失并定位到具体画面槽",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缺图提示显示在画面槽内并可重新指定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重新指定文件后缺图标记消失并指向新素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重新指定后缺图提示消失",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存失败时界面状态为失败",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "保存失败在界面显示并可点击重试",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "点击状态条重试后保存成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏复制稿件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏重命名稿件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏重命名项目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "侧栏新增发布记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "从发布记录新建并打开稿件",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "换项目再回来仍能看到刚才的稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "空白品牌项目的新稿不出现历史项目文字",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "evidence": {
+    "projects": [
+      "爪爪网球",
+      "极北雪岛"
+    ],
+    "baselineBytes": {
+      "myriadArctic": "1200x1600",
+      "xhsTriptych": "1080x1440",
+      "endfieldHero": "1080x1440",
+      "xhsHeroSlices": "1080x1440",
+      "douyinTech": "1080x1440"
+    },
+    "ids": {
+      "arctic": "prj_mxosf2mld7804cd5",
+      "paw": "prj_mxosf2nde4453348",
+      "A": "var_mxosf2mv73dfaea8",
+      "B": "var_mxosf2n7c6333d2d",
+      "pawV": "var_mxosf2nf3ee955f7"
+    },
+    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797344507038.5923",
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
+  }
+}

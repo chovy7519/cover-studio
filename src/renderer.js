@@ -245,10 +245,10 @@ function renderWatermark(ctx, W, H, text, accentHex, titleTheme) {
 function renderTopChrome(ctx, W, H, state) {
   if (state.showTopChrome === false) return;
   const accent = state.accent;
-  const topLeftTitle = state.topLeftTitle ?? '爪爪网球';
-  const topLeftBadge = state.topLeftBadge ?? '3D';
-  const topRightKicker = state.topRightKicker ?? 'STATION // DEVLOG';
-  const topRightTitle = state.topRightTitle ?? 'VOL.01';
+  const topLeftTitle = state.topLeftTitle ?? '';
+  const topLeftBadge = state.topLeftBadge ?? '';
+  const topRightKicker = state.topRightKicker ?? '';
+  const topRightTitle = state.topRightTitle ?? '';
   const leftEyebrow = [state.author, state.authorRole].filter(Boolean).join(' // ');
 
   ctx.save();
@@ -707,7 +707,7 @@ function renderTypographyAndAvatar(ctx, W, H, state, avatarImg, logoMap) {
     ctx.fillStyle = accent;
     ctx.font = `900 16px ${FONT_MONO}`;
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${state.author} · 独立开发`, bx + 16, by + 17);
+    ctx.fillText([state.author, state.authorRole].filter(Boolean).join(' · '), bx + 16, by + 17);
   } else if (state.avatar.style === 'hudCircle' && avatarImg && avatarImg.naturalWidth) {
     // Tactical Radar Circular HUD Badge
     const r = Math.round(108 * state.avatar.scale);
@@ -782,7 +782,7 @@ export function renderPoster(canvas, state, resources) {
   renderFlowField(ctx, W, H, state.fx.flow, state.accent, state.seed);
 
   // 8. ASCII / Character Raster Grid
-  const scanTag = state.scanTag !== undefined ? state.scanTag : `${(state.watermark || 'PAWCOURT').toUpperCase()}_SCAN`;
+  const scanTag = state.scanTag !== undefined ? state.scanTag : `${(state.watermark || '').toUpperCase()}_SCAN`;
   renderAsciiMatrix(ctx, W, H, state.fx.ascii, state.accent, state.seed, scanTag);
 
   // 9. CV Target Detection HUD + Rulers + Barcodes

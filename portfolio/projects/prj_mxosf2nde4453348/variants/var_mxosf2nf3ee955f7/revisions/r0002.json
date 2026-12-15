@@ -1,0 +1,171 @@
+{
+  "format": "cover-studio.engine",
+  "formatVersion": 1,
+  "projectId": "prj_mxosf2nde4453348",
+  "variantId": "var_mxosf2nf3ee955f7",
+  "revision": 2,
+  "name": "A稿 · 开发日志",
+  "presetKey": "xhsTriptych",
+  "seed": 2026,
+  "activeAspect": "3:4",
+  "createdAt": "2026-12-15T14:19:07.947Z",
+  "updatedAt": "2026-12-15T14:19:18.518Z",
+  "assets": [
+    {
+      "assetId": "aurora",
+      "kind": "builtin",
+      "version": 1,
+      "path": "assets/stills/aurora.png",
+      "mime": "image/png",
+      "width": 1600,
+      "height": 720,
+      "filename": "aurora.png",
+      "createdAt": null
+    },
+    {
+      "assetId": "sakura",
+      "kind": "builtin",
+      "version": 1,
+      "path": "assets/stills/sakura.png",
+      "mime": "image/png",
+      "width": 1600,
+      "height": 720,
+      "filename": "sakura.png",
+      "createdAt": null
+    },
+    {
+      "assetId": "santorini",
+      "kind": "builtin",
+      "version": 1,
+      "path": "assets/stills/santorini.png",
+      "mime": "image/png",
+      "width": 1600,
+      "height": 720,
+      "filename": "santorini.png",
+      "createdAt": null
+    }
+  ],
+  "avatar": {
+    "nodeId": "node_avatar",
+    "assetId": null,
+    "version": null,
+    "style": "sticker",
+    "scale": 0.92,
+    "offsetX": 0,
+    "offsetY": 0,
+    "showTicks": true
+  },
+  "aspects": {
+    "3:4": {
+      "width": 1080,
+      "height": 1440,
+      "layout": "triptych",
+      "accent": "#D8FF2B",
+      "titleTheme": "darkScrim",
+      "titlePos": "bottom",
+      "showTopChrome": true,
+      "text": {
+        "topLeftTitle": "爪爪网球",
+        "topLeftBadge": "3D",
+        "authorRole": "INDIE DEV",
+        "topRightKicker": "STATION // DEVLOG",
+        "topRightTitle": "VOL.01",
+        "scanTag": "PAWCOURT_SCAN",
+        "kicker": "[ 独立游戏开发日志 · DEVLOG 01 ]",
+        "titleLine1": "一个人做的",
+        "titleLine2": "3D 猫猫网球",
+        "subtitle": "三座度假球场 · 3D 实时换装 · 120Hz 弹道物理",
+        "sealText": "实机",
+        "watermark": "PAWCOURT",
+        "author": "风之",
+        "commentText": "把脑海里的极光雪村、樱花红土和海崖，一个人做成了能真手打的 3D 网球世界。"
+      },
+      "badges": {
+        "showAiBadges": false,
+        "aiBadges": [
+          "openai",
+          "glm",
+          "deepseek",
+          "seed",
+          "kimi"
+        ]
+      },
+      "slots": [
+        {
+          "nodeId": "node_slot_1",
+          "parentId": null,
+          "role": "slot",
+          "assetId": "aurora",
+          "version": 1,
+          "builtinId": "aurora",
+          "zoom": 1.2,
+          "offsetY": 0.68,
+          "label": "01 // AURORA_MIST_VALLEY · 极光雪村"
+        },
+        {
+          "nodeId": "node_slot_2",
+          "parentId": null,
+          "role": "slot",
+          "assetId": "sakura",
+          "version": 1,
+          "builtinId": "sakura",
+          "zoom": 1.2,
+          "offsetY": 0.66,
+          "label": "02 // SAKURAGAWA_ONSEN · 樱川红土"
+        },
+        {
+          "nodeId": "node_slot_3",
+          "parentId": null,
+          "role": "slot",
+          "assetId": "santorini",
+          "version": 1,
+          "builtinId": "santorini",
+          "zoom": 1.2,
+          "offsetY": 0.66,
+          "label": "03 // SANTORINI_CLIFFS · 海崖硬地"
+        }
+      ],
+      "fx": {
+        "pixelSort": {
+          "enabled": true,
+          "intensity": 0.52,
+          "threshold": 0.44,
+          "direction": "horizontal",
+          "zone": "edges"
+        },
+        "ascii": {
+          "enabled": true,
+          "opacity": 0.72,
+          "style": "binary",
+          "cell": 14
+        },
+        "topo": {
+          "enabled": true,
+          "opacity": 0.46,
+          "levels": 8,
+          "lineWidth": 1.4,
+          "scale": 0.0028
+        },
+        "lidar": {
+          "enabled": true,
+          "opacity": 0.58,
+          "density": 0.55,
+          "radar": true
+        },
+        "flow": {
+          "enabled": true,
+          "opacity": 0.42,
+          "count": 60,
+          "curvature": 0.0025
+        },
+        "hud": {
+          "enabled": true,
+          "opacity": 0.92,
+          "showBoxes": true,
+          "showRuler": true,
+          "showBarcode": true
+        }
+      }
+    }
+  }
+}

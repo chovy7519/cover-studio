@@ -1,13 +1,33 @@
 import { ACCENT_SWATCHES, AI_BADGE_CATALOG, BUILTIN_IMAGES, PRESETS } from './presets.js';
 import { renderPoster } from './renderer.js';
-
-const clone = (obj) => JSON.parse(JSON.stringify(obj));
+import { aspectKeyFor, assetRuntimeKey } from '../shared/engine-format.mjs';
+import { getAsset, presetDefaults, presetLabel, registerBuiltinAssets } from './engine.js';
+import {
+  boot,
+  getActiveDraft,
+  getPortfolioData,
+  getStatus,
+  hasDraft,
+  initPersistence,
+  markDirty,
+  openScratch,
+  openVariant,
+  saveNow,
+  switchAspect,
+  uploadAsset,
+} from './persistence.js';
+import { initPortfolioPanel } from './portfolio.js';
 
 const canvas = document.getElementById('posterCanvas');
 const stageMeta = document.getElementById('stageMeta');
 const presetBar = document.getElementById('presetBar');
 const slotControls = document.getElementById('slotControls');
 const paneFx = document.getElementById('pane-fx');
+const saveChip = document.getElementById('saveChip');
+const draftChip = document.getElementById('draftChip');
+const appRoot = document.querySelector('.app');
+const portfolioPanel = document.getElementById('portfolioPanel');
+const noticeBox = document.getElementById('notice');
 
 const resources = {
   images: {},
@@ -15,23 +35,70 @@ const resources = {
   logos: {},
 };
 
-let activePresetKey = 'myriadArctic';
-let state = clone(PRESETS[activePresetKey]);
+let panel = null;
+let suppressDirty = true;
+
+let state = presetDefaults('myriadArctic');
 state.showSafeZone = false;
+state.aspectKey = aspectKeyFor(state.width, state.height);
 
 let rafPending = false;
 function scheduleRender() {
+  if (!suppressDirty) markDirty();
   if (rafPending) return;
   rafPending = true;
   requestAnimationFrame(() => {
     rafPending = false;
-    renderPoster(canvas, state, resources);
-    stageMeta.textContent = `${state.width} × ${state.height} · ${state.layout.toUpperCase()} · SEED ${state.seed}`;
+    renderNow();
   });
+}
+
+function renderNow() {
+  renderPoster(canvas, state, resources);
+  stageMeta.textContent = `${state.width} × ${state.height} · ${state.layout.toUpperCase()} · SEED ${state.seed}`;
+  updateDraftChip();
+  const avatarNote = document.getElementById('avatarMissing');
+  if (avatarNote) avatarNote.classList.toggle('hidden', !state.avatar?.missing);
+}
+
+function updateDraftChip() {
+  const info = getActiveDraft();
+  if (info.hasDraft) {
+    draftChip.textContent = `${info.projectName || '作品集'} / ${info.variantName} · R${info.revision} · ${info.aspectKey}`;
+  } else {
+    draftChip.textContent = `预设副本 · ${presetLabel(state.presetKey)} · 未入作品集`;
+  }
+}
+
+let noticeTimer = null;
+function showNotice(message, type = 'info') {
+  if (!noticeBox) return;
+  noticeBox.textContent = message;
+  noticeBox.className = `notice ${type}`;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => noticeBox.classList.add('hidden'), 5000);
+}
+
+function updateSaveChip(status) {
+  if (!saveChip) return;
+  const labels = {
+    scratch: `未入作品集`,
+    dirty: '未保存',
+    saving: '保存中…',
+    saved: status.message || '已保存',
+    error: status.message || '保存失败，点此重试',
+  };
+  saveChip.textContent = labels[status.state] || status.message;
+  saveChip.dataset.state = status.state;
+  saveChip.title = status.message || '';
 }
 
 function loadImage(url) {
   return new Promise((resolve) => {
+    if (!url) {
+      resolve(null);
+      return;
+    }
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => resolve(img);
@@ -62,15 +129,17 @@ function buildPresetButtons() {
   presetBar.innerHTML = '';
   Object.entries(PRESETS).forEach(([key, preset]) => {
     const btn = document.createElement('button');
-    btn.className = `preset-btn ${key === activePresetKey ? 'active' : ''}`;
+    btn.className = `preset-btn ${key === state.presetKey ? 'active' : ''}`;
     btn.textContent = preset.name;
-    btn.onclick = () => {
-      activePresetKey = key;
-      const keepSafe = state.showSafeZone;
-      state = clone(PRESETS[key]);
-      state.showSafeZone = keepSafe;
-      syncAllUI();
-      scheduleRender();
+    btn.onclick = async () => {
+      if (getStatus().state === 'dirty') {
+        const saved = await saveNow({ auto: true });
+        if (!saved) {
+          showNotice('当前稿件保存失败，已保留未保存状态；请重试保存后再切换预设。', 'error');
+          return;
+        }
+      }
+      openScratch(key);
     };
     presetBar.append(btn);
   });
@@ -93,6 +162,18 @@ function buildSwatches() {
   });
 }
 
+function slotImageOptions(slot) {
+  const options = BUILTIN_IMAGES.map(
+    (it) => `<option value="${it.id}" ${slot.imageId === it.id ? 'selected' : ''}>${it.label}</option>`
+  );
+  if (slot.kind !== 'builtin' && slot.assetId) {
+    const asset = getAsset(slot.assetId, slot.version);
+    const label = asset ? `本稿上传 · ${asset.filename}` : `本稿上传 · 素材 v${slot.version}`;
+    options.push(`<option value="${slot.imageId}" selected>${label}</option>`);
+  }
+  return options.join('');
+}
+
 function buildSlotControls() {
   slotControls.innerHTML = '';
   const slotNames = ['主画面 / 顶层横图', '中层横图 / 左切片', '底层横图 / 右切片'];
@@ -100,18 +181,15 @@ function buildSlotControls() {
     const sec = document.createElement('div');
     sec.className = 'section';
 
-    const optsHtml = BUILTIN_IMAGES.map(
-      (it) => `<option value="${it.id}" ${slot.imageId === it.id ? 'selected' : ''}>${it.label}</option>`
-    ).join('');
-
     sec.innerHTML = `
       <div class="section-head">
-        <span>画面槽 ${idx + 1} · ${slotNames[idx]}</span>
-        <label class="upload-label">上传本地图<input type="file" accept="image/*" data-upload="${idx}" /></label>
+        <span>画面槽 ${idx + 1} · ${slotNames[idx] || '附加画面'}</span>
+        <label class="upload-label">${slot.missing ? '重新指定图片' : '上传本地图'}<input type="file" accept="image/*" data-upload="${idx}" /></label>
       </div>
+      ${slot.missing ? '<div class="missing-note">缺图：该素材版本已不在磁盘，画面暂以占位色显示。请重新指定本地图片。</div>' : ''}
       <div class="row">
         <label>素材图</label>
-        <select data-img="${idx}">${optsHtml}</select>
+        <select data-img="${idx}">${slotImageOptions(slot)}</select>
       </div>
       <div class="row">
         <label>缝线标注</label>
@@ -120,7 +198,7 @@ function buildSlotControls() {
       <div class="row">
         <label>缩放裁切</label>
         <input type="range" min="1.0" max="1.65" step="0.02" value="${slot.zoom}" data-zoom="${idx}" />
-        <span class="val" data-zoom-val="${idx}">${slot.zoom.toFixed(2)}×</span>
+        <span class="val" data-zoom-val="${idx}">${Number(slot.zoom).toFixed(2)}×</span>
       </div>
       <div class="row">
         <label>上下焦点</label>
@@ -130,7 +208,20 @@ function buildSlotControls() {
     `;
 
     sec.querySelector(`[data-img="${idx}"]`).onchange = (e) => {
-      state.slots[idx].imageId = e.target.value;
+      const value = e.target.value;
+      const builtin = BUILTIN_IMAGES.find((it) => it.id === value);
+      if (builtin) {
+        Object.assign(state.slots[idx], {
+          imageId: value,
+          assetId: value,
+          version: 1,
+          kind: 'builtin',
+          builtinId: value,
+          missing: false,
+        });
+      } else {
+        state.slots[idx].imageId = value;
+      }
       scheduleRender();
     };
     sec.querySelector(`[data-lbl="${idx}"]`).oninput = (e) => {
@@ -149,19 +240,30 @@ function buildSlotControls() {
       sec.querySelector(`[data-oy-val="${idx}"]`).textContent = `${Math.round(v * 100)}%`;
       scheduleRender();
     };
-    sec.querySelector(`[data-upload="${idx}"]`).onchange = (e) => {
+    sec.querySelector(`[data-upload="${idx}"]`).onchange = async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const customId = `custom_${idx}_${Date.now()}`;
-      const url = URL.createObjectURL(file);
-      loadImage(url).then((img) => {
-        if (!img) return;
-        resources.images[customId] = img;
-        BUILTIN_IMAGES.push({ id: customId, label: `本地: ${file.name}`, url });
-        state.slots[idx].imageId = customId;
+      try {
+        const existing = state.slots[idx].kind === 'upload' ? state.slots[idx].assetId : undefined;
+        const asset = await uploadAsset(file, { kind: 'upload', assetId: existing });
+        const img = await loadImage(asset.url);
+        if (!img) throw new Error('图片解码失败');
+        const runKey = assetRuntimeKey(asset.assetId, asset.version);
+        resources.images[runKey] = img;
+        Object.assign(state.slots[idx], {
+          imageId: runKey,
+          assetId: asset.assetId,
+          version: asset.version,
+          kind: 'upload',
+          builtinId: null,
+          missing: false,
+        });
         buildSlotControls();
         scheduleRender();
-      });
+        showNotice(`已上传 ${file.name} 为素材 ${asset.assetId} v${asset.version}`, 'info');
+      } catch (err) {
+        showNotice(`上传失败：${err.message}`, 'error');
+      }
     };
 
     slotControls.append(sec);
@@ -338,7 +440,7 @@ function syncTypoControls() {
   document.getElementById('avatarStyleSelect').value = state.avatar.style;
   document.getElementById('inComment').value = state.commentText;
   document.getElementById('avScale').value = state.avatar.scale;
-  document.getElementById('avScaleVal').textContent = `${state.avatar.scale.toFixed(2)}×`;
+  document.getElementById('avScaleVal').textContent = `${Number(state.avatar.scale).toFixed(2)}×`;
   document.getElementById('avX').value = state.avatar.offsetX;
   document.getElementById('avXVal').textContent = `${state.avatar.offsetX}px`;
   document.getElementById('avY').value = state.avatar.offsetY;
@@ -367,11 +469,28 @@ function wireStaticEvents() {
     };
   });
 
-  document.getElementById('aspectSelect').onchange = (e) => {
+  document.getElementById('portfolioToggle').onclick = () => {
+    appRoot.classList.toggle('pf-open');
+  };
+  document.getElementById('saveBtn').onclick = () => {
+    saveNow();
+  };
+  saveChip.onclick = () => {
+    if (getStatus().state === 'error') saveNow();
+  };
+
+  document.getElementById('aspectSelect').onchange = async (e) => {
     const [w, h] = e.target.value.split('x').map(Number);
-    state.width = w;
-    state.height = h;
-    scheduleRender();
+    if (!hasDraft()) {
+      state.width = w;
+      state.height = h;
+      state.aspectKey = aspectKeyFor(w, h);
+      scheduleRender();
+      return;
+    }
+    suppressDirty = true;
+    await switchAspect(w, h);
+    suppressDirty = false;
   };
   document.getElementById('layoutSelect').onchange = (e) => { state.layout = e.target.value; scheduleRender(); };
   document.getElementById('titleThemeSelect').onchange = (e) => { state.titleTheme = e.target.value; scheduleRender(); };
@@ -415,14 +534,29 @@ function wireStaticEvents() {
     document.getElementById('avYVal').textContent = `${state.avatar.offsetY}px`;
     scheduleRender();
   };
-  document.getElementById('avatarUpload').onchange = (e) => {
+  document.getElementById('avatarUpload').onchange = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    loadImage(URL.createObjectURL(file)).then((img) => {
-      if (!img) return;
+    try {
+      const asset = await uploadAsset(file, {
+        kind: 'avatar',
+        assetId: state.avatar.assetId || undefined,
+      });
+      const img = await loadImage(asset.url);
+      if (!img) throw new Error('图片解码失败');
       resources.avatar = img;
+      const runKey = assetRuntimeKey(asset.assetId, asset.version);
+      resources.images[runKey] = img;
+      Object.assign(state.avatar, {
+        assetId: asset.assetId,
+        version: asset.version,
+        missing: false,
+      });
       scheduleRender();
-    });
+      showNotice(`已换头像：${file.name}（素材 ${asset.assetId} v${asset.version}）`, 'info');
+    } catch (err) {
+      showNotice(`头像上传失败：${err.message}`, 'error');
+    }
   };
 
   document.getElementById('safeZoneToggle').onchange = (e) => { state.showSafeZone = e.target.checked; scheduleRender(); };
@@ -435,45 +569,96 @@ function wireStaticEvents() {
     const prevSafe = state.showSafeZone;
     state.showSafeZone = false;
     renderPoster(canvas, state, resources);
+    const info = getActiveDraft();
+    const project = info.projectName || state.topLeftTitle || 'Cover';
+    const variant = info.variantName || presetLabel(state.presetKey);
+    const ratio = (state.aspectKey || aspectKeyFor(state.width, state.height)).replace(':', '-');
+    const prefix = `${project}-${variant}-${ratio}-${state.width}x${state.height}`.replace(
+      /[^a-zA-Z0-9\u4e00-\u9fa5_-]+/g,
+      '-'
+    );
     const link = document.createElement('a');
-    const prefix = (state.watermark || state.topLeftTitle || 'Cover').replace(/[^a-zA-Z0-9\u4e00-\u9fa5_-]+/g, '');
-    link.download = `${prefix || 'Cover'}-${activePresetKey}-${state.width}x${state.height}.png`;
+    link.download = `${prefix || 'Cover'}.png`;
     link.href = canvas.toDataURL('image/png');
     link.click();
     state.showSafeZone = prevSafe;
-    scheduleRender();
+    renderNow();
   };
 }
 
-// Programmatic API for instant preset switching & lossless dataURL export
+// Programmatic API for preset switching, saving & lossless dataURL export
 window.coverStudio = {
   setPreset(key) {
     if (!PRESETS[key]) return false;
-    activePresetKey = key;
-    state = clone(PRESETS[key]);
-    state.showSafeZone = false;
-    syncAllUI();
-    renderPoster(canvas, state, resources);
+    openScratch(key);
     return true;
   },
+  openVariant(projectId, variantId) {
+    return openVariant(projectId, variantId);
+  },
+  save() {
+    return saveNow();
+  },
+  getDraftInfo() {
+    return getActiveDraft();
+  },
+  getStatus() {
+    return getStatus();
+  },
+  getPortfolio() {
+    return getPortfolioData();
+  },
+  getState() {
+    return JSON.parse(JSON.stringify(state));
+  },
   exportDataUrl() {
+    const prevSafe = state.showSafeZone;
     state.showSafeZone = false;
     renderPoster(canvas, state, resources);
-    return canvas.toDataURL('image/png');
+    const dataUrl = canvas.toDataURL('image/png');
+    state.showSafeZone = prevSafe;
+    return dataUrl;
   },
 };
 
 (async function init() {
-  const params = new URLSearchParams(location.search);
-  const p = params.get('preset');
-  if (p && PRESETS[p]) {
-    activePresetKey = p;
-    state = clone(PRESETS[p]);
-    state.showSafeZone = false;
-  }
   await preloadAll();
+  registerBuiltinAssets(resources.images);
+
+  const hooks = {
+    getFlatState: () => state,
+    applyFlatState(flat) {
+      suppressDirty = true;
+      const keepSafeZone = state.showSafeZone;
+      state = flat;
+      state.showSafeZone = keepSafeZone;
+      syncAllUI();
+      renderNow();
+      suppressDirty = false;
+    },
+    renderNow,
+    canvas,
+    resources,
+    loadImage,
+    defaultAvatar: resources.avatar,
+    onStatus: updateSaveChip,
+    onPortfolioChange: (data) => panel?.update(data),
+    onDraftChange: () => updateDraftChip(),
+  };
+  initPersistence(hooks);
+
   wireStaticEvents();
   syncAllUI();
-  renderPoster(canvas, state, resources);
+
+  panel = initPortfolioPanel({ root: portfolioPanel });
+  appRoot.classList.add('pf-open');
+
+  const params = new URLSearchParams(location.search);
+  await boot({
+    presetKey: params.get('preset') || 'myriadArctic',
+    variant: params.get('variant'),
+  });
+
+  updateSaveChip(getStatus());
   window.__coverStudioReady = true;
 })();

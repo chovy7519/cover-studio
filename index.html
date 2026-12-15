@@ -25,8 +25,12 @@
     .app {
       display: grid;
       grid-template-rows: 58px 1fr;
-      grid-template-columns: 1fr 410px;
+      grid-template-columns: 0 1fr 410px;
       height: 100vh;
+      transition: grid-template-columns 0.18s ease;
+    }
+    .app.pf-open {
+      grid-template-columns: 306px 1fr 410px;
     }
     /* Top Header */
     .topbar {
@@ -309,6 +313,210 @@
       padding: 2px;
     }
     .hidden { display: none !important; }
+
+    .btn-sm {
+      padding: 5px 8px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
+    /* Portfolio sidebar */
+    .portfolio {
+      display: none;
+      min-width: 0;
+      background: #0e1420;
+      border-right: 1px solid var(--border);
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .app.pf-open .portfolio { display: flex; }
+    .pf-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 12px 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .pf-list {
+      max-height: 30vh;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .pf-project {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .pf-project:hover { color: var(--text); }
+    .pf-project.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(216, 255, 43, 0.08);
+    }
+    .pf-project-name {
+      font-weight: 700;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pf-project-count {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .pf-detail {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pf-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .pf-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #dbe4f3;
+      gap: 8px;
+    }
+    .pf-field { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); }
+    .pf-field label { white-space: nowrap; min-width: 56px; }
+    .pf-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .pf-field-row input, .pf-field input { padding: 6px 8px; font-size: 12px; }
+    .pf-hint { font-size: 11px; color: #6b7a93; line-height: 1.5; }
+    .pf-empty { font-size: 11.5px; color: #6b7a93; padding: 4px 2px; }
+    .pf-release {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #0e1420;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 8px;
+    }
+    .pf-release-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .pf-release-name { font-size: 12px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf-release-preset { font-size: 10.5px; color: #6b7a93; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf-release-form { display: flex; flex-direction: column; gap: 6px; }
+    .pf-variant {
+      display: grid;
+      grid-template-columns: 60px 1fr;
+      gap: 8px;
+      background: #0e1420;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px;
+    }
+    .pf-variant.active { border-color: var(--accent); }
+    .pf-thumb {
+      width: 60px;
+      height: 80px;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #070b12;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pf-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pf-thumb-empty { font-size: 9.5px; color: #4d5c74; text-align: center; line-height: 1.3; padding: 4px; }
+    .pf-variant-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .pf-variant-name { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .pf-variant-sub { font-size: 10.5px; color: #6b7a93; font-family: "SF Mono", Menlo, monospace; }
+    .pf-variant-actions { grid-column: 1 / -1; display: flex; gap: 6px; }
+    .pf-variant-actions .btn { flex: 1; }
+    .pf-form {
+      border-top: 1px solid var(--border);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #0b111c;
+    }
+    .pf-form-title { font-size: 12.5px; font-weight: 800; }
+    .pf-form-actions { display: flex; gap: 8px; }
+
+    /* Save status & draft identity */
+    .save-chip {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11px;
+      padding: 6px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+      max-width: 230px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background: #0e1420;
+    }
+    .save-chip[data-state="saved"] { color: #7ee787; border-color: rgba(46, 160, 67, 0.45); }
+    .save-chip[data-state="dirty"] { color: #ffd166; border-color: rgba(181, 139, 0, 0.45); }
+    .save-chip[data-state="saving"] { color: #8ab4ff; border-color: rgba(56, 139, 253, 0.45); }
+    .save-chip[data-state="error"] { color: #ff9a92; border-color: rgba(248, 81, 73, 0.55); cursor: pointer; }
+    .draft-chip {
+      font-family: "SF Mono", Menlo, monospace;
+      font-size: 11.5px;
+      color: var(--accent);
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stage-meta .divider { width: 1px; height: 12px; background: var(--border); }
+    .notice {
+      position: absolute;
+      right: 20px;
+      bottom: 16px;
+      max-width: 460px;
+      background: #1b2334;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .notice.error { border-color: #f85149; color: #ffb4ad; }
+    .notice.info { border-color: #38bdf8; color: #bae6fd; }
+    .missing-note {
+      font-size: 11.5px;
+      color: #ff9a92;
+      border: 1px dashed rgba(248, 81, 73, 0.55);
+      border-radius: 7px;
+      padding: 6px 8px;
+      line-height: 1.5;
+    }
   </style>
 </head>
 <body>
@@ -320,6 +528,9 @@
       </div>
       <div class="preset-bar" id="presetBar"></div>
       <div class="actions">
+        <button class="btn" id="portfolioToggle" title="打开作品集">▤ 作品集</button>
+        <span class="save-chip" id="saveChip" data-state="scratch">未入作品集</span>
+        <button class="btn" id="saveBtn" title="保存当前稿件">保存</button>
         <button class="btn" id="seedBtn" title="重新生成所有程序化噪点与特效种子">🎲 随机纹理</button>
         <label class="toggle" style="color:#cbd5e1;font-size:12px;">
           <input type="checkbox" id="safeZoneToggle" /> 安全区
@@ -328,11 +539,18 @@
       </div>
     </header>
 
+    <aside class="portfolio" id="portfolioPanel"></aside>
+
     <main class="stage">
       <div class="canvas-shell">
         <canvas id="posterCanvas" width="1080" height="1440"></canvas>
       </div>
-      <div class="stage-meta" id="stageMeta">1080 × 1440 · 3:4 · SEED 2026</div>
+      <div class="stage-meta" id="stageMetaBar">
+        <span class="draft-chip" id="draftChip">预设副本 · 未入作品集</span>
+        <span class="divider"></span>
+        <span id="stageMeta">1080 × 1440 · 3:4 · SEED 2026</span>
+      </div>
+      <div class="notice hidden" id="notice"></div>
     </main>
 
     <aside class="inspector">
@@ -424,6 +642,7 @@
             <span>左下角独立开发者小人</span>
             <label class="upload-label">换头像<input type="file" id="avatarUpload" accept="image/*" /></label>
           </div>
+          <div class="missing-note hidden" id="avatarMissing">头像素材缺失（素材版本已不在磁盘），请重新指定本地图片。</div>
           <div class="row"><label>呈现样式</label>
             <select id="avatarStyleSelect">
               <option value="sticker">白边贴纸小人 (终末地风格 · 推荐)</option>
