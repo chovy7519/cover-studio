@@ -445,10 +445,10 @@ function buildSpecimenALayers() {
     fxSeed: 31009,
     fx: {
       gradient: { on: true, from: '#fde047', to: '#fb7185', angle: 35 },
-      halftone: { on: true, color: '#ffffff', size: 9, angle: 30 },
+      halftone: { on: true, color: '#0b1220', size: 10, angle: 30 },
       scan: { on: false, color: '#38bdf8', gap: 9, thickness: 2.5, angle: 0 },
       ink: { on: false, strength: 0.45 },
-      knockout: { on: false, shape: 'slash', size: 22, pos: 52, angle: 24 },
+      knockout: { on: false, shape: 'band', size: 28, pos: 50, angle: 0 },
       stroke: { on: true, color: '#f8fafc', width: 4, mode: 'outside' },
     },
   };

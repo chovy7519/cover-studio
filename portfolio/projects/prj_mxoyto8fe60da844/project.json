@@ -1,0 +1,37 @@
+{
+  "projectId": "prj_mxoyto8fe60da844",
+  "name": "极北雪岛",
+  "brand": {
+    "name": "大千世界",
+    "badge": "3D",
+    "kicker": "MYRIAD // WORLD",
+    "scanTag": "MYRIAD_01_SCAN",
+    "watermark": "MYRIAD"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxoyto8l97c00caf",
+      "name": "首曝 · 极光雪岛",
+      "presetKey": "myriadArctic",
+      "note": "预设原样，作为基准稿",
+      "createdAt": "2026-12-15T17:18:26.805Z"
+    },
+    {
+      "releaseId": "rel_mxoyto8nad5d9ac3",
+      "name": "圣诞广场更新",
+      "presetKey": "myriadArctic",
+      "note": "更换第三屏素材",
+      "createdAt": "2026-12-15T17:18:26.807Z"
+    }
+  ],
+  "designRuns": [],
+  "createdAt": "2026-12-15T17:18:26.799Z",
+  "updatedAt": "2026-12-15T17:18:26.834Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

@@ -40,9 +40,11 @@ function imageOf(id, catalog) {
   };
 }
 
+// 保护区按原图 1588×705 实测主体像素包围盒标注：
+// 伞翼含左右翼尖与下沿（496,138 → 1100,310），狐狸含头、身体、脚掌与雪球（700,300 → 920,620）
 const GLIDE_PROTECT = [
-  { id: 'wing', label: '伞翼', x: 512, y: 86, w: 588, h: 205 },
-  { id: 'fox', label: '狐狸', x: 708, y: 205, w: 142, h: 242 },
+  { id: 'wing', label: '伞翼', x: 496, y: 138, w: 604, h: 172 },
+  { id: 'fox', label: '狐狸', x: 700, y: 300, w: 220, h: 320 },
 ];
 
 async function main() {

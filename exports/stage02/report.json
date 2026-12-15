@@ -1,6 +1,6 @@
 {
   "stage": "02 自由编辑与图层",
-  "ranAt": "2026-12-15T16:24:01.783Z",
+  "ranAt": "2026-12-15T17:14:21.283Z",
   "results": [
     {
       "name": "作品集中存在阶段 02 三稿样例项目",
@@ -68,7 +68,7 @@
       "detail": ""
     },
     {
-      "name": "拆组前后导出画面像素一致（无跳动）",
+      "name": "拆组前后导出画面差异 < 0.2%（仅抗锯齿级别，无位移跳动）",
       "ok": true,
       "detail": ""
     },
@@ -94,6 +94,51 @@
     },
     {
       "name": "缩小预览后拖动：世界坐标位移与选框/导出坐标一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩放：属性面板改宽后图层包围盒与画面同步变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩放：撤销恢复原宽度与画面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "对齐：多选后左对齐使两对象左边缘一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "调色：亮度参数写入图层且导出画面变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "调色：撤销恢复亮度 1 且画面还原",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "裁切：取景缩放写入图层且画面裁切变化",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "裁切：撤销恢复原取景与画面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "层序：上移一层改变同级顺序且重绘画面",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "层序：撤销恢复原顺序",
       "ok": true,
       "detail": ""
     },
@@ -184,6 +229,11 @@
     },
     {
       "name": "同步完成提示包含 B 与 C 跳过原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步不改动源稿 A（导出 MD5 与同步前一致）",
       "ok": true,
       "detail": ""
     },
@@ -281,11 +331,48 @@
       "name": "同步后 B 稿画面可独立打开且保留小字号",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "同步边界：目标稿匹配到多个标题时跳过并说明不唯一",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步边界：目标稿缺少对应角色标题时跳过并说明原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步边界测试后 B 稿恢复原状态",
+      "ok": true,
+      "detail": ""
     }
   ],
   "evidence": {
-    "projectId": "prj_mxowv4x1500f1ce4",
+    "projectId": "prj_mxoyno4k2cc85e58",
     "splitPixelDiff": 401,
+    "editOps": {
+      "scale": {
+        "before": 820,
+        "after": 560
+      },
+      "align": {
+        "before": {
+          "s": 172.31,
+          "t": 96.91
+        },
+        "after": {
+          "s": 106.22267373599422,
+          "t": 106.22599113662726
+        }
+      },
+      "tone": 1.3,
+      "crop": 1.26,
+      "order": {
+        "before": 2,
+        "after": 3
+      }
+    },
     "orderA": [
       "node_bg",
       "node_logo",
@@ -300,6 +387,10 @@
       "after": "极北雪岛滑翔记",
       "size": 100
     },
-    "finalRevision": 6
+    "finalRevision": 7,
+    "syncEdge": {
+      "ambiguous": "× B稿 · 小字号 已跳过 · 匹配不唯一 角色「title」匹配到 2 个标题，无法确定同步对象",
+      "missing": "× B稿 · 小字号 已跳过 · 缺少标题 缺少角色为「title」的标题"
+    }
   }
 }

@@ -23,6 +23,20 @@ const CHROME_CANDIDATES = [
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const sha = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+
+async function rmRf(dir) {
+  // /tmp 偶发 EAGAIN（目录句柄未释放），短暂重试即可
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await fs.rm(dir, { recursive: true, force: true });
+      return;
+    } catch (err) {
+      if (attempt >= 4) throw err;
+      await sleep(400);
+    }
+  }
+}
+
 const results = [];
 const evidence = {};
 function assert(name, cond, detail = '') {
@@ -200,12 +214,12 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true });
   // 每次实测前重建阶段 03 三稿样例（只重建同名项目，保留阶段 01/02 项目）
   execFileSync(process.execPath, [path.join(ROOT, 'scripts/seed-stage03.mjs')], { cwd: ROOT, stdio: 'ignore' });
-  await fs.rm(COPY_DIR, { recursive: true, force: true });
+  await rmRf(COPY_DIR);
   await fs.cp(path.join(ROOT, 'portfolio'), COPY_DIR, { recursive: true });
 
   let server = await startServer(COPY_DIR);
   const profile = '/tmp/cover-studio-stage03-profile';
-  await fs.rm(profile, { recursive: true, force: true });
+  await rmRf(profile);
   const chrome = spawn(
     chromeBin,
     [
@@ -307,6 +321,8 @@ async function main() {
     assert('竖排印章保留全文 VOL.09 极北雪岛（11 字 1 列）', aFit.sealLayout.vertical === true && aFit.sealLayout.glyphCount === 11 && aFit.sealLayout.lines.length === 1 && aFit.sealLayout.lines[0].text === 'VOL.09 极北雪岛' && aFit.seal.transform.h > aFit.seal.transform.w * 5,
       JSON.stringify({ l: aFit.sealLayout.lines, t: aFit.seal.transform }));
     assert('竖排印章底板随字框留出边距', approx(aFit.sealPlate.transform.x, aFit.seal.transform.x - 26, 0.1) && approx(aFit.sealPlate.transform.y, aFit.seal.transform.y - 32, 0.1));
+    assert('竖排里的拉丁字母/数字整字旋转 90°（CJK 保持正立）', aFit.sealLayout.rotatedGlyphs === 6 && aFit.titleLayout.rotatedGlyphs === 0,
+      JSON.stringify({ seal: aFit.sealLayout.rotatedGlyphs, title: aFit.titleLayout.rotatedGlyphs }));
     assert('海报字渐变+网点+描边初始开启且独立种子 31009', aFit.posterLayout.hasFx === true && aFit.posterLayout.fxSeed === 31009);
 
     // 中英文眉标 / 数字期号可分开调整
@@ -490,16 +506,16 @@ async function main() {
     await setField('fx', 'scan.thickness', 2.5);
     await setField('fx', 'scan.angle', 35);
     await setField('fx', 'ink.strength', 0.45);
-    await setField('fx', 'knockout.shape', 'slash');
-    await setField('fx', 'knockout.size', 20);
-    await setField('fx', 'knockout.pos', 55);
-    await setField('fx', 'knockout.angle', 28);
+    await setField('fx', 'knockout.shape', 'band');
+    await setField('fx', 'knockout.size', 28);
+    await setField('fx', 'knockout.pos', 52);
+    await setField('fx', 'knockout.angle', 0);
     await setField('fx', 'stroke.on', true);
     await setField('fx', 'stroke.color', '#f8fafc');
-    await setField('fx', 'stroke.width', 4);
+    await setField('fx', 'stroke.width', 6);
     await setField('fx', 'stroke.mode', 'outside');
     const posterFinal = await cdp.evaluate(`coverStudio.getNode('txt_poster')`);
-    assert('六种字效参数、方向与种子完整写入样式', posterFinal.style.fx.gradient.on && posterFinal.style.fx.halftone.on && posterFinal.style.fx.halftone.angle === 60 && !posterFinal.style.fx.scan.on && posterFinal.style.fx.scan.angle === 35 && !posterFinal.style.fx.ink.on && posterFinal.style.fx.ink.strength === 0.45 && !posterFinal.style.fx.knockout.on && posterFinal.style.fx.knockout.shape === 'slash' && posterFinal.style.fx.knockout.angle === 28 && posterFinal.style.fx.stroke.on && posterFinal.style.fx.stroke.width === 4 && posterFinal.style.fxSeed === 31009, JSON.stringify(posterFinal.style.fx));
+    assert('六种字效参数、方向与种子完整写入样式', posterFinal.style.fx.gradient.on && posterFinal.style.fx.halftone.on && posterFinal.style.fx.halftone.angle === 60 && !posterFinal.style.fx.scan.on && posterFinal.style.fx.scan.angle === 35 && !posterFinal.style.fx.ink.on && posterFinal.style.fx.ink.strength === 0.45 && !posterFinal.style.fx.knockout.on && posterFinal.style.fx.knockout.shape === 'band' && posterFinal.style.fx.knockout.angle === 0 && posterFinal.style.fx.stroke.on && posterFinal.style.fx.stroke.width === 6 && posterFinal.style.fxSeed === 31009, JSON.stringify(posterFinal.style.fx));
 
     // 记录重开前切换扫描/破墨/镂空后的期望画面，用于重启后验证方向/镂空/种子一致
     const preRestartFx = {};
@@ -646,8 +662,8 @@ async function main() {
       reA.poster.style.fx.halftone.on && reA.poster.style.fx.halftone.angle === 60 && reA.poster.style.fx.halftone.size === 9 &&
       reA.poster.style.fx.scan.on === false && reA.poster.style.fx.scan.angle === 35 && reA.poster.style.fx.scan.gap === 9 && reA.poster.style.fx.scan.thickness === 2.5 &&
       reA.poster.style.fx.ink.on === false && reA.poster.style.fx.ink.strength === 0.45 &&
-      reA.poster.style.fx.knockout.on === false && reA.poster.style.fx.knockout.shape === 'slash' && reA.poster.style.fx.knockout.size === 20 && reA.poster.style.fx.knockout.pos === 55 && reA.poster.style.fx.knockout.angle === 28 &&
-      reA.poster.style.fx.stroke.on && reA.poster.style.fx.stroke.width === 4 && reA.poster.style.fx.stroke.mode === 'outside' &&
+      reA.poster.style.fx.knockout.on === false && reA.poster.style.fx.knockout.shape === 'band' && reA.poster.style.fx.knockout.size === 28 && reA.poster.style.fx.knockout.pos === 52 && reA.poster.style.fx.knockout.angle === 0 &&
+      reA.poster.style.fx.stroke.on && reA.poster.style.fx.stroke.width === 6 && reA.poster.style.fx.stroke.mode === 'outside' &&
       reA.poster.style.fxSeed === 31009 && reA.poster.measure.fxSeed === 31009 && reA.poster.measure.missingFont === false,
       JSON.stringify({ fx: reA.poster.style.fx, seed: reA.poster.style.fxSeed }));
     // 重开后切换此前关闭的镂空/扫描/破墨，画面与重启前同一开关状态一致

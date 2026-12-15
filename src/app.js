@@ -774,6 +774,7 @@ window.coverStudio = {
         glyphs: line.glyphs.length,
       })),
       glyphCount: layout.glyphs.length,
+      rotatedGlyphs: layout.glyphs.filter((glyph) => glyph.rotate).length,
       wrapped: layout.wrapped,
       wrappedLines: layout.wrappedLines,
       manualBreaks: layout.manualBreaks,

@@ -1,0 +1,912 @@
+{
+  "projectId": "prj_mxoytooh81d01395",
+  "name": "自动设计 · 保龄横版",
+  "brand": {
+    "name": "爪爪网球",
+    "badge": "3D",
+    "kicker": "BOWLING // SANTORINI",
+    "scanTag": "BOWL_2026",
+    "watermark": "BOWLING"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxoytooif9fbeed1",
+      "name": "04 自动设计候选稿",
+      "presetKey": "myriadArctic",
+      "note": "自动排出多份可编辑初稿，保留筛选记录与输入版本",
+      "createdAt": "2026-12-15T17:18:27.378Z"
+    }
+  ],
+  "designRuns": [
+    {
+      "runId": "dsg_seed_4301",
+      "createdAt": "2026-12-15T17:18:27.380Z",
+      "inputVersion": "f32baa9e",
+      "seed": 4301,
+      "aspectKey": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "inputSummary": {
+        "title": "保龄粉碎",
+        "subtitle": "圣托里尼 · 一球全中",
+        "issue": "VOL.09",
+        "date": "2026.12.20",
+        "imageCount": 1,
+        "imageIds": [
+          "bowling"
+        ],
+        "protectRegions": []
+      },
+      "accepted": [
+        {
+          "layoutKey": "mistScene",
+          "familyLabel": "雾面大景",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "fullBleed",
+            "hierarchy": "imageLed"
+          },
+          "description": "全幅雾面大景铺底，底部纸条留白承载主标题。",
+          "tradeoff": "保留最多场景氛围；标题集中在底部纸条，缩小后先看到画面再读标题。",
+          "variantId": "var_mxoytoolb795645d",
+          "titleSize": 130,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 130px，字框 530×152px 位于标题区 634×196px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 10 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "topBanner",
+          "familyLabel": "顶部标题条",
+          "axes": {
+            "titleRegion": "top",
+            "imageFraming": "band",
+            "hierarchy": "typeLed"
+          },
+          "description": "顶部浅色标题条先读标题，下方整幅图带展开。",
+          "tradeoff": "标题优先、层级清楚；图带高度受标题条挤压，宽幅主体在窄竖画幅更易被裁切。",
+          "variantId": "var_mxoytoot6227011c",
+          "titleSize": 108,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 108px，字框 445×116px 位于标题区 1802×393px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 顶部标题条」（grp_title），全稿共 8 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeWindow",
+          "familyLabel": "横向图窗",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "window",
+            "hierarchy": "typeLed"
+          },
+          "description": "横向图窗完整收纳宽幅主体，标题独立置于下方暗场。",
+          "tradeoff": "不改动原图取景、最适合宽幅/带主体保护区的截图；画面占比小于全幅。",
+          "variantId": "var_mxoytoow11ea66d3",
+          "titleSize": 124,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 124px，字框 509×134px 位于标题区 1802×134px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 图窗下方独立标题区」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "infoPartition",
+          "familyLabel": "活动信息分区",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "band",
+            "hierarchy": "infoLed"
+          },
+          "description": "上方图像带 + 下方活动信息分区，期号与日期各占其位。",
+          "tradeoff": "信息最完整、适合活动与版本公告；缺日期时自动收起日期区，整体更偏海报。",
+          "variantId": "var_mxoytoozf6c4f6d9",
+          "titleSize": 108,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 6 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 108px，字框 442×118px 位于标题区 1135×118px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 信息分区主标题」（grp_title），全稿共 12 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "darkHeadline",
+          "familyLabel": "深色大字",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "fullBleed",
+            "hierarchy": "typeLed"
+          },
+          "description": "暗场大字压在图面左侧，主标题成为第一视觉。",
+          "tradeoff": "标题冲击力最强、缩略图辨识度高；压暗后会牺牲部分原图细节。",
+          "variantId": "var_mxoytop286ab2816",
+          "titleSize": 173,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 173px，字框 702×177px 位于标题区 1118×257px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 10 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeInfo",
+          "familyLabel": "横版信息构图",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "sideWindow",
+            "hierarchy": "infoLed"
+          },
+          "description": "左侧信息栏承载标题/期号/日期，右侧横幅图窗保留主体。",
+          "tradeoff": "横版专用，信息与画面左右分工；竖版画幅不适用。",
+          "variantId": "var_mxoytop66bfc5347",
+          "titleSize": 175,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 6 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 175px，字框 710×186px 位于标题区 712×256px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 横版信息栏」（grp_title），全稿共 12 个可编辑节点"
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "adjustable": [
+        "只有一张截图：所有版式只使用这一张，不补无关截图"
+      ]
+    },
+    {
+      "runId": "dsg_seed_4302",
+      "createdAt": "2026-12-15T17:18:27.411Z",
+      "inputVersion": "8e56939a",
+      "seed": 4302,
+      "aspectKey": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "inputSummary": {
+        "title": "保龄粉碎",
+        "subtitle": "圣托里尼 · 一球全中",
+        "issue": "VOL.09",
+        "date": "",
+        "imageCount": 1,
+        "imageIds": [
+          "bowling"
+        ],
+        "protectRegions": []
+      },
+      "accepted": [
+        {
+          "layoutKey": "mistScene",
+          "familyLabel": "雾面大景",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "fullBleed",
+            "hierarchy": "imageLed"
+          },
+          "description": "全幅雾面大景铺底，底部纸条留白承载主标题。",
+          "tradeoff": "保留最多场景氛围；标题集中在底部纸条，缩小后先看到画面再读标题。",
+          "variantId": "var_mxoytopg1c53b7ab",
+          "titleSize": 130,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 130px，字框 530×152px 位于标题区 634×196px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "topBanner",
+          "familyLabel": "顶部标题条",
+          "axes": {
+            "titleRegion": "top",
+            "imageFraming": "band",
+            "hierarchy": "typeLed"
+          },
+          "description": "顶部浅色标题条先读标题，下方整幅图带展开。",
+          "tradeoff": "标题优先、层级清楚；图带高度受标题条挤压，宽幅主体在窄竖画幅更易被裁切。",
+          "variantId": "var_mxoytopk1189b3bd",
+          "titleSize": 108,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 3 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 108px，字框 445×116px 位于标题区 1802×393px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 顶部标题条」（grp_title），全稿共 7 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeWindow",
+          "familyLabel": "横向图窗",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "window",
+            "hierarchy": "typeLed"
+          },
+          "description": "横向图窗完整收纳宽幅主体，标题独立置于下方暗场。",
+          "tradeoff": "不改动原图取景、最适合宽幅/带主体保护区的截图；画面占比小于全幅。",
+          "variantId": "var_mxoytopn3e640aa8",
+          "titleSize": 124,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 124px，字框 509×134px 位于标题区 1802×134px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 图窗下方独立标题区」（grp_title），全稿共 8 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "infoPartition",
+          "familyLabel": "活动信息分区",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "band",
+            "hierarchy": "infoLed"
+          },
+          "description": "上方图像带 + 下方活动信息分区，期号与日期各占其位。",
+          "tradeoff": "信息最完整、适合活动与版本公告；缺日期时自动收起日期区，整体更偏海报。",
+          "variantId": "var_mxoytopr056c6eb7",
+          "titleSize": 108,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 108px，字框 442×118px 位于标题区 1135×118px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 信息分区主标题」（grp_title），全稿共 11 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "darkHeadline",
+          "familyLabel": "深色大字",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "fullBleed",
+            "hierarchy": "typeLed"
+          },
+          "description": "暗场大字压在图面左侧，主标题成为第一视觉。",
+          "tradeoff": "标题冲击力最强、缩略图辨识度高；压暗后会牺牲部分原图细节。",
+          "variantId": "var_mxoytopve81cbc97",
+          "titleSize": 173,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 173px，字框 702×177px 位于标题区 1118×257px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeInfo",
+          "familyLabel": "横版信息构图",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "sideWindow",
+            "hierarchy": "infoLed"
+          },
+          "description": "左侧信息栏承载标题/期号/日期，右侧横幅图窗保留主体。",
+          "tradeoff": "横版专用，信息与画面左右分工；竖版画幅不适用。",
+          "variantId": "var_mxoytopy18fe9d0f",
+          "titleSize": 175,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 175px，字框 710×186px 位于标题区 712×256px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectMargin",
+              "label": "主体与取景窗留边",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 横版信息栏」（grp_title），全稿共 11 个可编辑节点"
+            }
+          ]
+        }
+      ],
+      "rejected": [],
+      "adjustable": [
+        "只有一张截图：所有版式只使用这一张，不补无关截图",
+        "未填写日期：所有版式都不会生成日期区或留空框"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-15T17:18:27.377Z",
+  "updatedAt": "2026-12-15T17:18:27.433Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

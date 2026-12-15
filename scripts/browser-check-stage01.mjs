@@ -227,9 +227,33 @@ async function main() {
       path.join(ROOT, 'baseline/presets.json'),
       `${JSON.stringify({ generatedAt: new Date().toISOString(), presets: baseline }, null, 2)}\n`
     );
+    evidence.presetBaseline = Object.fromEntries(
+      Object.entries(baseline).map(([k, v]) => [k, { size: `${v.width}x${v.height}`, layout: v.layout, seed: v.seed }])
+    );
     evidence.baselineBytes = Object.fromEntries(
       Object.entries(baseline).map(([k, v]) => [k, v.width + 'x' + v.height])
     );
+    assert(
+      '预设基准表包含五套预设的原尺寸与参数',
+      Object.keys(baseline).length === 5 && Object.values(baseline).every((v) => v.state.width === v.width && v.state.height === v.height && v.state.layout === v.layout),
+      JSON.stringify(evidence.presetBaseline)
+    );
+
+    // 导出命名 + 辅助线：导出文件带项目/稿件/画幅/像素名，画面有辅助线时导出仍不带辅助线
+    const cleanHash = sha(dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
+    await cdp.evaluate(`(() => { const el = document.getElementById('safeZoneToggle'); el.checked = true; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await sleep(300);
+    await cdp.screenshot(path.join(OUT, 'app-safezone-on.png'));
+    const guideScreenshotDiff = await cdp.evaluate(`(() => { const c = document.getElementById('posterCanvas'); return c ? c.width : 0; })()`);
+    const withGuideHash = sha(dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
+    await cdp.evaluate(`(() => { const el = document.getElementById('safeZoneToggle'); el.checked = false; el.dispatchEvent(new Event('change', { bubbles: true })); })()`);
+    await sleep(200);
+    assert(
+      '画面显示辅助线时导出图仍无辅助线（与关闭辅助线时逐像素一致）',
+      cleanHash === withGuideHash && guideScreenshotDiff > 0,
+      `clean=${cleanHash.slice(0, 10)} guide=${withGuideHash.slice(0, 10)}`
+    );
+
     const reopenUrl = await cdp.evaluate(
       `(async () => { coverStudio.setPreset('myriadArctic'); await new Promise((r) => setTimeout(r, 350)); return coverStudio.exportDataUrl(); })()`
     );
@@ -257,6 +281,20 @@ async function main() {
     assert('B 稿带入上传的新首图', bState.slots[0].kind === 'upload' && !!bState.slots[0].assetId, JSON.stringify(bState.slots[0]));
     assert('B 稿带入新头像素材', !!bState.avatar.assetId && !bState.avatar.missing, JSON.stringify(bState.avatar));
     assert('B 稿标题为改稿文案', bState.titleLine2.includes('滑翔记'), bState.titleLine2);
+    const downloadName = await cdp.evaluate(`(() => {
+      const original = HTMLAnchorElement.prototype.click;
+      let name = '';
+      HTMLAnchorElement.prototype.click = function () { name = this.getAttribute('download') || ''; };
+      document.getElementById('exportBtn').click();
+      HTMLAnchorElement.prototype.click = original;
+      return name;
+    })()`);
+    assert(
+      '导出文件命名含项目/稿件/画幅/像素尺寸且为 PNG',
+      /\.png$/.test(downloadName) && downloadName.includes('极北雪岛') && downloadName.includes('B稿') && downloadName.includes(`${bState.width}x${bState.height}`),
+      downloadName
+    );
+    evidence.exportName = downloadName;
     const missingNotes = await cdp.evaluate('document.querySelectorAll(".missing-note:not(.hidden)").length');
     assert('B 稿打开后没有缺图提示', missingNotes === 0, `count=${missingNotes}`);
 
@@ -335,6 +373,21 @@ async function main() {
     );
     await fs.writeFile(path.join(OUT, 'pawcourt-draft.png'), dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
 
+    // ── 6.1 xhsTriptych 三屏稿重开：预设、三屏槽位与导出保持 ──────
+    const pawPng = dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()'));
+    await cdp.navigate(`${BASE}/?variant=${paw.projectId}:${variantPaw.variantId}`);
+    await waitReady(cdp);
+    await waitFor(async () => (await cdp.evaluate('coverStudio.getDraftInfo().variantId')) === variantPaw.variantId, '重新加载 xhsTriptych 稿');
+    const xhsReopen = await cdp.evaluate('({ state: coverStudio.getState(), draft: coverStudio.getDraftInfo() })');
+    const xhsReopenPng = dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()'));
+    assert(
+      'xhsTriptych 三屏稿重开：预设/三屏槽位/导出与重开前一致',
+      xhsReopen.state.presetKey === 'xhsTriptych' && xhsReopen.state.slots.length >= 3 && sha(xhsReopenPng) === sha(pawPng),
+      JSON.stringify({ preset: xhsReopen.state.presetKey, slots: xhsReopen.state.slots.length })
+    );
+    evidence.xhsTriptych = { preset: xhsReopen.state.presetKey, slots: xhsReopen.state.slots.length, size: `${xhsReopen.state.width}x${xhsReopen.state.height}`, exportHash: sha(xhsReopenPng).slice(0, 12) };
+    await fs.writeFile(path.join(OUT, 'xhsTriptych-重开.png'), xhsReopenPng);
+
     // ── 7. 依次打开并保存所有稿件，补齐缩略图 ────────────────
     const freshPortfolio = await getPortfolio();
     for (const project of freshPortfolio.projects) {
@@ -395,6 +448,27 @@ async function main() {
     assert('重新指定文件后缺图标记消失并指向新素材', replaced.kind === 'upload' && replaced.missing === false, JSON.stringify(replaced));
     const notesAfter = await cdp.evaluate('document.querySelectorAll("#slotControls .missing-note").length');
     assert('重新指定后缺图提示消失', notesAfter === 0, `count=${notesAfter}`);
+
+    // ── 8.1 素材版本回溯：重新指定追加新版本，旧版本文件仍在 ─────
+    const assetMetaPath = path.join(DATA_COPY, 'projects', arctic.projectId, 'assets', uploadRef.assetId, 'meta.json');
+    const assetMeta = JSON.parse(await fs.readFile(assetMetaPath, 'utf8'));
+    assert(
+      '重新指定同一素材追加 v2 并保留版本清单',
+      replaced.assetId === uploadRef.assetId && assetMeta.versions.length === 2 && assetMeta.versions[1].version === 2,
+      JSON.stringify({ assetId: uploadRef.assetId, replaced: replaced.assetId, versions: assetMeta.versions.map((v) => v.version) })
+    );
+    const mainMeta = JSON.parse(await fs.readFile(path.join(ROOT, 'portfolio/projects', arctic.projectId, 'assets', uploadRef.assetId, 'meta.json'), 'utf8'));
+    const firstVersion = mainMeta.versions[0];
+    const firstVersionBuf = await fs.readFile(path.join(ROOT, 'portfolio/projects', arctic.projectId, firstVersion.path));
+    const secondVersion = assetMeta.versions[1];
+    const secondVersionRes = await fetch(`${BASE}/media/${arctic.projectId}/${secondVersion.path}?v=${secondVersion.version}`);
+    assert(
+      '素材版本可回溯：v1 原始文件仍在且可读，v2 可经 /media 取回',
+      mainMeta.versions.length >= 1 && firstVersionBuf.length > 1000 && secondVersionRes.ok,
+      JSON.stringify({ v1: firstVersion.path, v1Bytes: firstVersionBuf.length, v2: secondVersion.path, v2Ok: secondVersionRes.ok })
+    );
+    evidence.assetVersions = { assetId: uploadRef.assetId, versions: mainMeta.versions.map((v) => ({ version: v.version, path: v.path, bytes: v.width + 'x' + v.height })), copyVersions: assetMeta.versions.map((v) => v.version) };
+
 
     // 保存失败与重试（测试副本锁定修订目录）
     const copyRevisionDir = path.join(DATA_COPY, 'projects', arctic.projectId, 'variants', variantB.variantId, 'revisions');
@@ -498,6 +572,43 @@ async function main() {
       JSON.stringify({ title: blankState.topLeftTitle, wm: blankState.watermark, scan: blankState.scanTag, kicker: blankState.topRightKicker })
     );
     await fs.writeFile(path.join(OUT, 'blank-brand-draft.png'), dataUrlToBuffer(await cdp.evaluate('coverStudio.exportDataUrl()')));
+
+    // ── 10. 作品集数据快照：项目 / 发布记录 / 稿件 / 素材版本 ─────
+    const mainProjectsRoot = path.join(ROOT, 'portfolio/projects');
+    const projectDirs = (await fs.readdir(mainProjectsRoot, { withFileTypes: true })).filter((entry) => entry.isDirectory());
+    const portfolioDump = [];
+    for (const dirEntry of projectDirs) {
+      const dir = path.join(mainProjectsRoot, dirEntry.name);
+      const project = JSON.parse(await fs.readFile(path.join(dir, 'project.json'), 'utf8'));
+      const variants = [];
+      const variantRoot = path.join(dir, 'variants');
+      for (const variantEntry of (await fs.readdir(variantRoot, { withFileTypes: true }).catch(() => [])).filter((e) => e.isDirectory())) {
+        const draft = JSON.parse(await fs.readFile(path.join(variantRoot, variantEntry.name, 'draft.json'), 'utf8'));
+        variants.push({
+          variantId: draft.variantId || variantEntry.name,
+          name: draft.name,
+          revision: draft.revision,
+          activeAspect: draft.activeAspect,
+          aspects: Object.keys(draft.aspects || {}),
+          layers: (draft.aspects?.[draft.activeAspect]?.layers || []).length,
+        });
+      }
+      const assets = [];
+      const assetRoot = path.join(dir, 'assets');
+      for (const assetEntry of await fs.readdir(assetRoot, { withFileTypes: true }).catch(() => [])) {
+        if (!assetEntry.isDirectory()) continue;
+        const meta = JSON.parse(await fs.readFile(path.join(assetRoot, assetEntry.name, 'meta.json'), 'utf8'));
+        assets.push({ assetId: meta.assetId, kind: meta.kind, versions: meta.versions.map((v) => ({ version: v.version, path: v.path })) });
+      }
+      portfolioDump.push({ projectId: project.projectId, name: project.name, releases: (project.releases || []).map((r) => r.name), variants, assets });
+    }
+    await fs.writeFile(path.join(OUT, '作品集-数据.json'), `${JSON.stringify({ generatedAt: new Date().toISOString(), projects: portfolioDump }, null, 2)}\n`);
+    assert(
+      '作品集数据快照包含项目/发布记录/稿件修订/素材版本',
+      portfolioDump.length >= 2 && portfolioDump.every((p) => p.variants.length >= 1 && p.variants.every((v) => v.revision >= 1 && v.aspects.length >= 1)) && portfolioDump.some((p) => p.assets.some((a) => a.versions.length >= 1)),
+      JSON.stringify(portfolioDump.map((p) => ({ name: p.name, variants: p.variants.length, assets: p.assets.length })))
+    );
+    evidence.portfolioData = portfolioDump.map((p) => ({ name: p.name, variants: p.variants.map((v) => `${v.name} R${v.revision}`), assets: p.assets.length, releases: p.releases }));
 
     evidence.userAgent = await cdp.evaluate('navigator.userAgent');
   } finally {

@@ -514,6 +514,15 @@ function buildLandscapeWindow(ctx) {
     dateRect = { ...dateNode.transform };
     groupChildren.push(dateNode);
   }
+  // 标题块在可用区里垂直居中：避免底部留出一整块空白
+  const availableBottom = footer ? footer.reservedTop : H - M;
+  const blockBottom = groupChildren.reduce((max, node) => Math.max(max, node.transform.y + node.transform.h), contentTop);
+  const slack = availableBottom - blockBottom;
+  const shift = slack > 24 ? Math.round(slack / 2) : 0;
+  if (shift) {
+    for (const node of groupChildren) node.transform.y = r2(node.transform.y + shift);
+    if (dateRect) dateRect.y = r2(dateRect.y + shift);
+  }
   layers.push(...makeGroup('grp_title', '标题组 · 图窗下方独立标题区', groupChildren));
 
   if (footer) {
@@ -571,8 +580,50 @@ function buildInfoPartition(ctx) {
   const rand = seededRandom(seed, 'infoPartition');
   const img = primaryImg;
   const isWide = W / H >= 1.3;
-  const bandH = Math.round(H * (isWide ? 0.54 : 0.46));
   const layers = [];
+
+  // 先按实际信息量估算下方信息版块所需高度，再让图像带占满剩余空间
+  const padX = M;
+  const twoCol = W >= 900;
+  const colGap = Math.round(clamp(W * 0.035, 24, 56, 40));
+  const titleColW = Math.round(twoCol ? (W - padX * 2) * 0.63 : W - padX * 2);
+  const metaColX = padX + titleColW + colGap;
+  const metaColW = twoCol ? W - padX - metaColX : 0;
+
+  const eyeSize = Math.round(clamp(W * 0.019, 18, 30, 22));
+  const eyeText = bits.eyebrow || [bits.brand, bits.issue].filter(Boolean).join(' // ') || 'AUTO DESIGN';
+  const eyeStyle = { ...monoBase('#0f766e'), size: eyeSize };
+  const eyeBox = measure(eyeText, eyeStyle);
+
+  const subSize = Math.round(clamp(W * 0.023, 20, 36, 28));
+  const hasSub = !!bits.subtitle;
+  const subBox = hasSub ? measure(bits.subtitle, { ...subBase('#334155'), size: subSize, maxWidth: titleColW }) : { width: 0, height: 0 };
+
+  const titleStart = Math.round(clamp(Math.min(W * 0.105, H * 0.10), 76, 168, 116));
+  const titleMin = Math.round(clamp(W * 0.042, 28, 60, 42));
+  const titleProbe = ctx.fitText(
+    bits.title,
+    { ...titleBase('#121a26'), letterSpacing: 2, lineHeight: 1.06, align: 'left' },
+    { maxW: titleColW, maxH: Math.round(H * 0.34), startSize: titleStart, minSize: titleMin, allowWrap: true }
+  );
+  const titleColH = eyeBox.height + 18 + titleProbe.box.height + (hasSub ? 16 + subBox.height : 0);
+
+  const issueSize = Math.round(clamp(W * 0.028, 22, 44, 32));
+  const dateSize = Math.round(clamp(W * 0.022, 20, 34, 26));
+  const scanSize = Math.round(clamp(W * 0.016, 16, 24, 20));
+  const metaRows = [];
+  if (bits.issue) metaRows.push({ role: 'issue', name: '期号', text: bits.issue, color: '#121a26', size: issueSize, letterSpacing: 3 });
+  if (bits.date) metaRows.push({ role: 'date', name: '日期', text: bits.date, color: '#b91c1c', size: dateSize, letterSpacing: 2 });
+  if (bits.scanTag) metaRows.push({ role: 'seriesName', name: '扫描标', text: bits.scanTag, color: '#475569', size: scanSize, letterSpacing: 1 });
+  const measuredMeta = metaRows.map((row) => ({ ...row, box: measure(row.text, { ...monoBase(row.color), size: row.size, letterSpacing: row.letterSpacing }) }));
+  const metaH = measuredMeta.reduce((sum, row) => sum + row.box.height + 16, 0) - (measuredMeta.length ? 16 : 0);
+
+  const padTop = Math.round(clamp(H * 0.032, 30, 70, 48));
+  const padBottom = Math.round(clamp(H * 0.028, 26, 64, 42));
+  const neededInfoH = padTop + Math.max(titleColH, metaH, 1) + padBottom;
+  const infoH = Math.round(clamp(neededInfoH, Math.round(H * 0.30), Math.round(H * 0.68), neededInfoH));
+  const bandH = H - infoH;
+  const contentH = Math.max(titleColH, metaH);
 
   // 上方图像带
   const band = { x: 0, y: 0, w: W, h: bandH };
@@ -593,9 +644,8 @@ function buildInfoPartition(ctx) {
     })
   );
 
-  // 下方浅色信息版块
+  // 下方浅色信息版块（高度随内容收缩）
   const infoY = bandH;
-  const infoH = H - bandH;
   layers.push(
     makeShape('shp_info_bg', {
       role: 'background',
@@ -609,16 +659,6 @@ function buildInfoPartition(ctx) {
     })
   );
 
-  const padX = M;
-  const padTop = Math.round(clamp(infoH * 0.10, 30, 70, 48));
-  const twoCol = W >= 900;
-  const colGap = Math.round(clamp(W * 0.035, 24, 56, 40));
-  const titleColW = Math.round(twoCol ? (W - padX * 2) * 0.63 : W - padX * 2);
-  const metaColX = padX + titleColW + colGap;
-  const metaColW = twoCol ? W - padX - metaColX : 0;
-
-  const eyeSize = Math.round(clamp(W * 0.019, 18, 30, 22));
-  const eyeText = bits.eyebrow || [bits.brand, bits.issue].filter(Boolean).join(' // ') || 'AUTO DESIGN';
   const eyeNode = metaLine(ctx, {
     nodeId: 'txt_kicker',
     role: 'kicker',
@@ -626,15 +666,12 @@ function buildInfoPartition(ctx) {
     text: eyeText,
     x: padX + 2,
     y: infoY + padTop,
-    style: { ...monoBase('#0f766e'), size: eyeSize },
+    style: eyeStyle,
   });
 
-  const subSize = Math.round(clamp(W * 0.023, 20, 36, 28));
-  const hasSub = !!bits.subtitle;
-  const subBox = hasSub ? measure(bits.subtitle, { ...subBase('#334155'), size: subSize, maxWidth: titleColW }) : { width: 0, height: 0 };
   const titleTop = infoY + padTop + (eyeNode ? eyeNode.transform.h + 18 : 0);
-  const bottomReserved = hasSub ? subBox.height + 20 : 0;
-  const titleMaxH = Math.max(70, infoY + infoH - padTop * 0.8 - titleTop - bottomReserved);
+  const bottomReserved = hasSub ? subBox.height + 16 : 0;
+  const titleMaxH = Math.max(70, contentH - (eyeNode ? eyeNode.transform.h + 18 : 0) - bottomReserved);
   const placed = placeTitle(ctx, {
     textId: 'txt_title',
     text: bits.title,
@@ -642,8 +679,8 @@ function buildInfoPartition(ctx) {
     y: titleTop,
     w: titleColW,
     h: titleMaxH,
-    startSize: Math.round(clamp(Math.min(W * 0.105, H * 0.10), 76, 168, 116)),
-    minSize: Math.round(clamp(W * 0.042, 28, 60, 42)),
+    startSize: titleStart,
+    minSize: titleMin,
     color: '#121a26',
     letterSpacing: 2,
     lineHeight: 1.06,
@@ -671,6 +708,7 @@ function buildInfoPartition(ctx) {
   let cursor = infoY + padTop;
   let dateRect = null;
   if (twoCol) {
+    // 分隔线从内容顶端贯通到内容底部，不再按面板高度留半截
     layers.push(
       makeShape('shp_info_divider', {
         role: 'decor',
@@ -679,43 +717,30 @@ function buildInfoPartition(ctx) {
         x: padX + titleColW + Math.round(colGap / 2),
         y: infoY + padTop,
         w: 2,
-        h: infoH - padTop * 1.6,
+        h: Math.max(24, contentH),
         style: { fill: '#121a26', opacity: 0.18 },
       })
     );
   }
-  const stack = [];
-  if (bits.issue) {
-    const issueNode = makeText(measure, 'txt_issue', {
-      role: 'issue',
-      name: '期号',
-      text: bits.issue,
+  for (const row of measuredMeta) {
+    const node = makeText(measure, row.role === 'date' ? 'txt_date' : row.role === 'issue' ? 'txt_issue' : 'txt_scan', {
+      role: row.role,
+      name: row.name,
+      text: row.text,
       x: twoCol ? metaColX : padX,
       y: cursor,
-      style: { ...monoBase('#121a26'), size: Math.round(clamp(W * 0.028, 22, 44, 32)), letterSpacing: 3 },
+      style: { ...monoBase(row.color), size: row.size, letterSpacing: row.letterSpacing },
     });
-    stack.push(issueNode);
-    cursor += issueNode.transform.h + 16;
-  }
-  if (bits.date) {
-    const dateNode = makeText(measure, 'txt_date', {
-      role: 'date',
-      name: '日期',
-      text: bits.date,
-      x: twoCol ? metaColX : padX,
-      y: cursor,
-      style: { ...monoBase('#b91c1c'), size: Math.round(clamp(W * 0.022, 20, 34, 26)), letterSpacing: 2 },
-    });
-    dateRect = { ...dateNode.transform };
-    stack.push(dateNode);
-    cursor += dateNode.transform.h + 16;
+    if (row.role === 'date') dateRect = { ...node.transform };
+    infoChildren.push(node);
+    cursor += node.transform.h + 16;
   }
   // 次要图（仅当输入含多张图）
   if (twoCol && images[1]) {
     const insetW = metaColW;
-    const insetH = Math.min(Math.round(insetW * 0.52), Math.max(80, infoY + infoH - padTop - cursor - 12));
+    const insetH = Math.min(Math.round(insetW * 0.52), Math.max(0, infoY + infoH - padBottom - cursor - 12));
     if (insetH >= 70) {
-      stack.push(
+      infoChildren.push(
         makeImage('img_secondary', {
           role: 'secondary',
           name: '图二 · 信息列插图',
@@ -730,19 +755,7 @@ function buildInfoPartition(ctx) {
       cursor += insetH + 16;
     }
   }
-  if (bits.scanTag) {
-    const tagNode = makeText(measure, 'txt_scan', {
-      role: 'seriesName',
-      name: '扫描标',
-      text: bits.scanTag,
-      x: twoCol ? metaColX : padX,
-      y: cursor,
-      style: { ...monoBase('#475569'), size: Math.round(clamp(W * 0.016, 16, 24, 20)), letterSpacing: 1 },
-    });
-    stack.push(tagNode);
-  }
-  if (stack.length) {
-    infoChildren.push(...stack);
+  if (infoChildren.length) {
     layers.push(...makeGroup('grp_info', '活动信息组 · 期号 / 日期 / 插图', infoChildren));
   }
 
@@ -930,11 +943,13 @@ function buildLandscapeInfo(ctx) {
 
   const imgX = colW + gap;
   const imgW = W - imgX - M;
-  const imgH = Math.round(clamp(imgW * 0.68, H * 0.5, H - M * 2, H * 0.68));
+  // 图窗比例贴合原图，避免 cover 裁切把边缘 HUD 控件切成残缺半圆
+  const srcRatio = img.width / Math.max(1, img.height);
+  const imgH = Math.round(clamp(imgW / Math.max(0.5, srcRatio), H * 0.36, H - M * 2, H * 0.68));
   const imgY = Math.round((H - imgH) / 2);
   const box = { x: imgX, y: imgY, w: imgW, h: imgH };
   const pick = chooseImageStyle(box, img, { regions, preferredZoom: 1, focusX: 0.5, focusY: 0.5 });
-  const imgStyle = { ...pick.style, fit: 'cover', zoom: regions.length ? 1 : 1.02, radius: 20, borderColor: input.accent || PALETTE.accent, borderWidth: 4 };
+  const imgStyle = { ...pick.style, fit: 'cover', zoom: regions.length ? 1 : 1, radius: 20, borderColor: input.accent || PALETTE.accent, borderWidth: 4 };
   layers.push(makeImage('img_main', { role: 'main', name: '主图 · 右侧图窗', asset: img, x: imgX, y: imgY, w: imgW, h: imgH, style: imgStyle }));
   layers.push(
     makeShape('shp_img_rule', {

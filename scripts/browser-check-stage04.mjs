@@ -154,8 +154,8 @@ async function stopServer(child) {
 }
 
 const GLIDE_PROTECT = [
-  { id: 'wing', label: '伞翼', x: 512, y: 86, w: 588, h: 205 },
-  { id: 'fox', label: '狐狸', x: 708, y: 205, w: 142, h: 242 },
+  { id: 'wing', label: '伞翼', x: 496, y: 138, w: 604, h: 172 },
+  { id: 'fox', label: '狐狸', x: 700, y: 300, w: 220, h: 320 },
 ];
 const GLIDE_IMG = { assetId: 'myriadGlide', version: 1, width: 1588, height: 705 };
 const AURORA_IMG = { assetId: 'myriadAurora', version: 1, width: 1920, height: 1080 };
@@ -679,7 +679,13 @@ async function runTempRest(ctx) {
   assert('滑翔 9:16 合格候选完整容纳伞翼与狐狸', glideGen916.accepted.length >= 1 && g916Fit && glideGen916.accepted.every((x) => x.checks.find((c) => c.id === 'subjectVisible')?.ok), g916Detail);
   assert('滑翔 9:16 横向图窗独立标题候选用 1080×1920', glideGen916.accepted.some((x) => x.layoutKey === 'landscapeWindow' && x.width === 1080 && x.height === 1920) && /1080×1920（9:16）/.test(g916Dom.meta), g916Dom.meta);
   assert('滑翔 9:16 满幅取景被剔除并说明主体裁切原因', g916Dom.rejected.some((t) => /主体被裁切/.test(t)) && glideGen916.rejected.some((r) => r.layoutKey === 'mistScene' && /伞翼/.test(r.reasons.join(''))));
-  assert('滑翔两画幅都保留活动信息分区候选（避开遮挡）', glideGen916.accepted.some((x) => x.layoutKey === 'infoPartition') && glideGen34.accepted.some((x) => x.layoutKey === 'infoPartition'));
+  assert(
+    '滑翔 3:4 保留活动信息分区候选，9:16 因主体过宽被筛出并说明原因',
+    glideGen34.accepted.some((x) => x.layoutKey === 'infoPartition') &&
+      !glideGen916.accepted.some((x) => x.layoutKey === 'infoPartition') &&
+      glideGen916.rejected.some((r) => r.layoutKey === 'infoPartition' && /主体被裁切|主体贴边/.test(r.reasons.join(''))),
+    JSON.stringify({ a34: glideGen34.accepted.map((x) => x.layoutKey), a916: glideGen916.accepted.map((x) => x.layoutKey) })
+  );
   await cdp.screenshot(path.join(OUT, 'app-stage04-compare-glide916.png'));
 
   // 打开 9:16 横向图窗精修并导出，核验源图映射与保护区
@@ -791,8 +797,8 @@ async function runTempRest(ctx) {
   state.bNoId = bowlInfoNoDateItem.variantId;
   state.bowlGenDate = bowlGenDate;
   state.bowlGenNoDate = bowlGenNoDate;
-  note('bowlingDate', { runId: bowlGenDate.runId, inputVersion: bowlGenDate.inputVersion, seed: 5301, accepted: bowlGenDate.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, titleSize: x.titleSize })) });
-  note('bowlingNoDate', { runId: bowlGenNoDate.runId, inputVersion: bowlGenNoDate.inputVersion, seed: 5302, accepted: bowlGenNoDate.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, titleSize: x.titleSize })), titlePxAt240: Number((bTitleNo.style.size * 240 / 1920).toFixed(1)) });
+  note('bowlingDate', { runId: bowlGenDate.runId, inputVersion: bowlGenDate.inputVersion, seed: bowlGenDate.seed, accepted: bowlGenDate.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, titleSize: x.titleSize })) });
+  note('bowlingNoDate', { runId: bowlGenNoDate.runId, inputVersion: bowlGenNoDate.inputVersion, seed: bowlGenNoDate.seed, accepted: bowlGenNoDate.accepted.map((x) => ({ layoutKey: x.layoutKey, variantId: x.variantId, titleSize: x.titleSize })), titlePxAt240: Number((bTitleNo.style.size * 240 / 1920).toFixed(1)) });
   note('bowl240Files', { date: pngMeta(bDate240), noDate: pngMeta(bNo240) });
 
   /* ── E. 重启服务后恢复与再次打开 ─────────────────────── */
@@ -871,6 +877,11 @@ async function runMainDelivery(ctx) {
   await saveDataUrl(auroraThumbSheet, '极光3x4-三构图对照.png');
   const auroraPng = await saveDataUrl((await largePreview(aByKey.mistScene.variantId, pidArctic)).dataUrl, '极光3x4-选中稿-原尺寸.png');
   const auroraEngine = await getEngine(pidArctic, aByKey.mistScene.variantId);
+  assert(
+    '极光 3:4 工程 JSON 的输入版本/种子与对照图、报告一致',
+    auroraEngine.aspects['3:4'].design.inputVersion === runA.inputVersion && auroraEngine.aspects['3:4'].design.seed === runA.seed,
+    JSON.stringify({ engine: { inputVersion: auroraEngine.aspects['3:4'].design.inputVersion, seed: auroraEngine.aspects['3:4'].design.seed }, run: { inputVersion: runA.inputVersion, seed: runA.seed } })
+  );
   await fs.writeFile(path.join(OUT, '极光3x4-选中稿-工程.json'), JSON.stringify(auroraEngine, null, 2));
   deliverables.push({ file: '极光3x4-选中稿-工程.json', kind: 'application/json', bytes: (await fs.stat(path.join(OUT, '极光3x4-选中稿-工程.json'))).size });
   assert('交付极光三构图对照图与原尺寸 PNG', auroraPng.width === 1200 && auroraPng.height === 1600 && !!auroraThumbSheet);
@@ -892,7 +903,9 @@ async function runMainDelivery(ctx) {
     const byKey = Object.fromEntries(variants.map((v) => [v.design.layoutKey, v]));
     const chosen = byKey.landscapeWindow;
     const items = variants.map((v) => ({ src: v.thumbUrl, label: v.design.familyLabel, tag: `${v.design.axes.titleRegion} / ${v.design.axes.imageFraming} / ${v.design.axes.hierarchy}`, desc: v.design.tradeoff }));
-    const sheet = await cdp.evaluate(`__makeSheet(${JSON.stringify(items)}, ${JSON.stringify({ cols: items.length, thumbW: spec.thumbW, thumbH: spec.thumbH, title: `滑翔 ${spec.aspect} · 主体保护区候选对照`, subtitle: `伞翼 588px + 狐狸：仅保留完整容纳保护区的版式 · 输入版本 ${spec.run.inputVersion} · 种子 ${spec.run.seed}` })})`);
+    const wing = GLIDE_PROTECT.find((r) => r.id === 'wing');
+    const fox = GLIDE_PROTECT.find((r) => r.id === 'fox');
+    const sheet = await cdp.evaluate(`__makeSheet(${JSON.stringify(items)}, ${JSON.stringify({ cols: items.length, thumbW: spec.thumbW, thumbH: spec.thumbH, title: `滑翔 ${spec.aspect} · 主体保护区候选对照`, subtitle: `伞翼 ${wing.w}×${wing.h}px + 狐狸 ${fox.w}×${fox.h}px（原图像素）：仅保留完整容纳保护区的版式 · 输入版本 ${spec.run.inputVersion} · 种子 ${spec.run.seed}` })})`);
     await saveDataUrl(sheet, `滑翔${spec.key}-候选对照.png`);
     const lp = await largePreview(chosen.variantId, pidArctic);
     const full = await saveDataUrl(lp.dataUrl, `滑翔${spec.key}-横向图窗.png`);
@@ -907,8 +920,80 @@ async function runMainDelivery(ctx) {
     glideDeliver[spec.key] = { projectId: pidArctic, runId: spec.run.runId, inputVersion: spec.run.inputVersion, seed: spec.run.seed, variants: variants.map((v) => ({ layoutKey: v.design.layoutKey, variantId: v.variantId, name: v.name })), chosenVariantId: chosen.variantId, mappedRegions: mapped.mapped.map((b) => ({ label: b.label, x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.w), h: Math.round(b.h) })), visibleSource: mapped.visibleSource, fullPng: fileMeta(full), overlay: fileMeta(overlayFile), rejected: runSum?.rejected || [] };
     assert(`滑翔 ${spec.aspect} 交付图明确标出完整容纳的伞翼与狐狸并保留筛选理由`, mapped.ok && mapped.mapped.length === 2 && overlayFile.width === full.width && full.width === (spec.aspect === '3:4' ? 1200 : 1080) && spec.run.accepted.every((x) => x.checks.find((c) => c.id === 'subjectVisible')?.ok));
   }
-  await fs.writeFile(path.join(OUT, '滑翔9x16-选中稿-工程.json'), JSON.stringify(await getEngine(pidArctic, glideDeliver['9x16'].chosenVariantId), null, 2));
-  deliverables.push({ file: '滑翔9x16-选中稿-工程.json', kind: 'application/json', bytes: (await fs.stat(path.join(OUT, '滑翔9x16-选中稿-工程.json'))).size });
+  // 交付两个画幅的选中稿工程 JSON（滑翔 3:4 + 9:16），并核对工程内记录的输入版本/种子与报告一致
+  for (const spec of [
+    { aspect: '3:4', key: '3x4', run: runG34 },
+    { aspect: '9:16', key: '9x16', run: runG916 },
+  ]) {
+    const chosen = findVariants(proj1, spec.run.runId, 'landscapeWindow')[0];
+    const engine = await getEngine(pidArctic, chosen.variantId);
+    const design = engine.aspects[spec.aspect]?.design || {};
+    assert(
+      `滑翔 ${spec.aspect} 工程 JSON 的输入版本/种子与本次运行一致`,
+      design.inputVersion === spec.run.inputVersion && design.seed === spec.run.seed,
+      JSON.stringify({ engine: { inputVersion: design.inputVersion, seed: design.seed }, run: { inputVersion: spec.run.inputVersion, seed: spec.run.seed } })
+    );
+    glideDeliver[spec.key].engineInput = { inputVersion: design.inputVersion, seed: design.seed };
+    if (spec.key === '3x4') {
+      await fs.writeFile(path.join(OUT, '滑翔3x4-选中稿-工程.json'), JSON.stringify(engine, null, 2));
+      deliverables.push({ file: '滑翔3x4-选中稿-工程.json', kind: 'application/json', bytes: (await fs.stat(path.join(OUT, '滑翔3x4-选中稿-工程.json'))).size });
+    } else {
+      await fs.writeFile(path.join(OUT, '滑翔9x16-选中稿-工程.json'), JSON.stringify(engine, null, 2));
+      deliverables.push({ file: '滑翔9x16-选中稿-工程.json', kind: 'application/json', bytes: (await fs.stat(path.join(OUT, '滑翔9x16-选中稿-工程.json'))).size });
+    }
+  }
+  // 主体像素检查：伞翼上方暖色像素必须全在伞翼框内；狐狸连通主体必须全在狐狸框内
+  const subjectPixels = await cdp.evaluate(`(async () => {
+    const img = new Image();
+    img.src = '/assets/stills/myriad-glide.png';
+    await img.decode();
+    const canvas = document.createElement('canvas');
+    canvas.width = img.naturalWidth;
+    canvas.height = img.naturalHeight;
+    const c = canvas.getContext('2d');
+    c.drawImage(img, 0, 0);
+    const { data, width, height } = c.getImageData(0, 0, canvas.width, canvas.height);
+    const warm = (x, y) => {
+      const i = (y * width + x) * 4;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      return r > 120 && r > g + 35 && g > b + 15 && r - b > 60;
+    };
+    const boxes = ${JSON.stringify(GLIDE_PROTECT)};
+    const inBox = (box, x, y) => x >= box.x && x <= box.x + box.w && y >= box.y && y <= box.y + box.h;
+    const wing = boxes.find((b) => b.id === 'wing');
+    const fox = boxes.find((b) => b.id === 'fox');
+    let wingOut = 0;
+    for (let y = 100; y < 340; y += 1) for (let x = 420; x < 1180; x += 1) {
+      if (!warm(x, y)) continue;
+      if (boxes.some((b) => inBox(b, x, y))) continue;
+      wingOut += 1;
+    }
+    const seen = new Uint8Array(width * height);
+    const stack = [[800, 380]];
+    let minX = 1e9, maxX = -1, minY = 1e9, maxY = -1, count = 0;
+    while (stack.length) {
+      const [x, y] = stack.pop();
+      if (x < 0 || y < 0 || x >= width || y >= height) continue;
+      const key = y * width + x;
+      if (seen[key] || !warm(x, y)) continue;
+      seen[key] = 1;
+      count += 1;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+      stack.push([x + 1, y], [x - 1, y], [x, y + 1], [x, y - 1]);
+    }
+    const foxInside = count > 0 && minX >= fox.x && minY >= fox.y && maxX <= fox.x + fox.w && maxY <= fox.y + fox.h;
+    return { wingOut, foxCount: count, foxBox: { minX, minY, maxX, maxY }, foxInside, size: [width, height] };
+  })()`);
+  assert(
+    '主体像素完整落入保护框（伞翼暖色无外溢、狐狸连通主体在框内）',
+    subjectPixels.wingOut === 0 && subjectPixels.foxInside,
+    JSON.stringify(subjectPixels)
+  );
+  note('subjectPixels', subjectPixels);
+
   note('deliveredGlide', glideDeliver);
 
   // 3) 保龄 16:9 含日期 / 无日期：候选对照 + 选中稿全尺寸 + 240px + 原尺寸对比
@@ -928,6 +1013,11 @@ async function runMainDelivery(ctx) {
     const resize = await cdp.evaluate(`__resizePng(${JSON.stringify(lp.dataUrl)}, 240)`);
     const small = await saveDataUrl(resize.dataUrl, `保龄240px-${spec.tag}.png`);
     const engine = await getEngine(pidBowl, chosen.variantId);
+    assert(
+      `保龄 ${spec.tag}工程 JSON 的输入版本/种子与对照图、报告一致`,
+      engine.aspects['16:9'].design.inputVersion === spec.run.inputVersion && engine.aspects['16:9'].design.seed === spec.run.seed,
+      JSON.stringify({ engine: { inputVersion: engine.aspects['16:9'].design.inputVersion, seed: engine.aspects['16:9'].design.seed }, run: { inputVersion: spec.run.inputVersion, seed: spec.run.seed } })
+    );
     const t = textNodes(engine.aspects['16:9'].layers).find((n) => n.role === 'title');
     const hasDateNode = textNodes(engine.aspects['16:9'].layers).some((n) => n.role === 'date' && n.text === '2026.12.20');
     bowlDeliver[spec.key] = { runId: spec.run.runId, inputVersion: spec.run.inputVersion, seed: spec.run.seed, chosenVariantId: chosen.variantId, chosenLayout: chosen.design.layoutKey, variants: variants.map((v) => ({ layoutKey: v.design.layoutKey, variantId: v.variantId, name: v.name })), full: fileMeta(full), small: fileMeta(small), titleSize: t.style.size, titleBox: t.transform, titlePxAt240: Number((t.style.size * (240 / 1920)).toFixed(1)), hasDateNode, dateValue: spec.date };
@@ -950,6 +1040,11 @@ async function runMainDelivery(ctx) {
   const bothSheet = await cdp.evaluate(`__makeSheet(${JSON.stringify(bothItems)}, ${JSON.stringify({ cols: 2, thumbW: 480, thumbH: 270, title: '保龄 16:9 · 日期增删对照（同一版式，1920×1080）', subtitle: '去掉日期后不生成日期节点、不留空框；标题与主体取景不变 · 缩略至 240px 宽仍可读主标题与辨认保龄球道' })})`);
   await saveDataUrl(bothSheet, '保龄16x9-日期增删对照.png');
   note('deliveredBowling', bowlDeliver);
+  assert(
+    '交付 3 个及以上可编辑工程 JSON（极光 3:4 / 滑翔 3:4 / 滑翔 9:16 / 保龄 16:9）',
+    deliverables.filter((d) => d.file.endsWith('-工程.json')).length >= 4,
+    JSON.stringify(deliverables.filter((d) => d.file.endsWith('-工程.json')).map((d) => d.file))
+  );
 
   // 主作品集截图：极光比较页（重新载入主项目）
   const loaded = await cdp.evaluate(`coverStudio.design.loadProject(${JSON.stringify(pidArctic)})`);
@@ -999,9 +1094,9 @@ async function finalize(chromeVersion = 'unknown', chromePath = '') {
         '比较页：同尺寸缩略图并排、取舍说明与筛选记录可读；大图与进入精修流程正常',
       ],
       findings: [
-        '已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切。',
-        '已人工查看 滑翔3x4/9x16-保护区校验.png：绿色框覆盖伞翼两侧翼尖与伞顶、狐狸含脚部，均完整落在图窗内；标题、副标、期号、页脚与底部品牌水印互不重叠。',
-        '已人工查看 保龄16x9-含日期/无日期.png 与日期增删对照：原尺寸下标题笔画与图像边缘干净，日期以独立行存在；去掉日期后仅少日期行、不留空框。',
+        '已人工查看 极光3x4-三构图对照.png 与三张原尺寸 PNG：雾面大景为全幅图 + 底部纸条、顶部标题条为顶部浅色条 + 图带、横向图窗为图窗 + 下方大字与页脚水印，标题区域/取景/层次区分明显，主标题无裁切；横向图窗标题块在可用区内垂直分布，底部只剩页脚线/水印区（3:4 空档 ≤180px、9:16 ≤260px）。',
+        '已人工查看 滑翔3x4/9x16-保护区校验.png：保护框按原图实测主体像素重标（伞翼 496,138→1100,310 含左右翼尖；狐狸 700,300→920,620 含头、身体、脚掌与雪球），两框均完整落在图窗内且与窗口边缘留边；9:16 因主体过宽不再生成信息分区稿并在筛选记录中说明原因。',
+        '已人工查看 保龄16x9-含日期/无日期.png 与日期增删对照：图窗比例改为贴合原图，左右边缘 HUD 圆形控件不再被裁成半圆；原尺寸下标题笔画与图像边缘干净，日期以独立行存在；去掉日期后仅少日期行、不留空框。',
         '已人工查看 240px 宽缩略图：主标题 21.9px 仍可读为「保龄粉碎」，保龄球道与狐狸主体可辨认。',
         '已人工查看比较页、查看大图、进入精修、切回旧稿、重启恢复与无合格稿截图：表单、缩略图、筛选记录、可调整项与按钮状态完整可用。',
       ],

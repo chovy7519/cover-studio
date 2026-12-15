@@ -1,0 +1,883 @@
+{
+  "format": "cover-studio.engine",
+  "formatVersion": 1,
+  "projectId": "prj_mxoytooh81d01395",
+  "variantId": "var_mxoytop286ab2816",
+  "revision": 1,
+  "name": "1920×1080 保龄 16:9 含测试日期 · 深色大字",
+  "presetKey": null,
+  "seed": 4301,
+  "activeAspect": "16:9",
+  "createdAt": "2026-12-15T17:18:27.398Z",
+  "updatedAt": "2026-12-15T17:18:27.398Z",
+  "assets": [
+    {
+      "assetId": "bowling",
+      "kind": "builtin",
+      "version": 1,
+      "path": "assets/stills/bowling.jpg",
+      "mime": "image/jpeg",
+      "width": 1024,
+      "height": 460,
+      "filename": "bowling.jpg",
+      "createdAt": null
+    }
+  ],
+  "avatar": {
+    "nodeId": "node_avatar",
+    "assetId": null,
+    "version": null,
+    "style": "none",
+    "scale": 0.9,
+    "offsetX": 0,
+    "offsetY": 0,
+    "showTicks": false
+  },
+  "masks": [],
+  "aspects": {
+    "16:9": {
+      "width": 1920,
+      "height": 1080,
+      "layout": "templates",
+      "accent": "#ffb703",
+      "titleTheme": "darkScrim",
+      "titlePos": "bottom",
+      "showTopChrome": false,
+      "text": {
+        "topLeftTitle": "爪爪网球",
+        "topLeftBadge": "3D",
+        "authorRole": "INDIE DEV",
+        "topRightKicker": "BOWLING // SANTORINI",
+        "topRightTitle": "VOL.09",
+        "scanTag": "BOWL_2026",
+        "kicker": "BOWLING // SANTORINI",
+        "titleLine1": "保龄粉碎",
+        "titleLine2": "",
+        "subtitle": "圣托里尼 · 一球全中",
+        "sealText": "",
+        "watermark": "爪爪网球",
+        "author": "风之",
+        "commentText": "用 Gemini × TRAE 一个人做出 36 位毛绒岛民、三峰攀爬与高空滑翔的极北雪岛。"
+      },
+      "badges": {
+        "showAiBadges": false,
+        "aiBadges": []
+      },
+      "slots": [
+        {
+          "nodeId": "node_slot_1",
+          "parentId": null,
+          "role": "slot",
+          "assetId": "bowling",
+          "version": 1,
+          "builtinId": "bowling",
+          "zoom": 1,
+          "offsetY": 0.5,
+          "label": "圣托里尼 · 保龄粉碎"
+        }
+      ],
+      "layers": [
+        {
+          "nodeId": "img_main",
+          "parentId": null,
+          "type": "image",
+          "role": "background",
+          "name": "主图 · 暗场背景",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080,
+            "rotate": 0
+          },
+          "assetId": "bowling",
+          "version": 1,
+          "builtinId": "bowling",
+          "style": {
+            "zoom": 1.08,
+            "offsetY": 0.42,
+            "offsetX": 0.5,
+            "fit": "cover",
+            "flipH": false,
+            "flipV": false,
+            "brightness": 0.96,
+            "contrast": 1.08,
+            "saturation": 1.02,
+            "opacity": 1,
+            "radius": 0,
+            "borderColor": null,
+            "borderWidth": 0,
+            "outline": false
+          },
+          "maskId": null,
+          "assetHistory": []
+        },
+        {
+          "nodeId": "shp_scrim",
+          "parentId": null,
+          "type": "shape",
+          "role": "scrim",
+          "name": "深色压图蒙版",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "rect",
+            "theme": "darkScrim",
+            "fill": "#050a12",
+            "fillRef": null,
+            "opacity": 0.62,
+            "radius": 0,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": null,
+            "shadowBlur": 24,
+            "shadowY": 10,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "shp_accent_bar",
+          "parentId": null,
+          "type": "shape",
+          "role": "decor",
+          "name": "左侧强调条",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 59,
+            "y": 216,
+            "w": 10,
+            "h": 518,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "rect",
+            "theme": "darkScrim",
+            "fill": "#ffb703",
+            "fillRef": null,
+            "opacity": 1,
+            "radius": 5,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": null,
+            "shadowBlur": 24,
+            "shadowY": 10,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "grp_title",
+          "parentId": null,
+          "type": "group",
+          "role": "group",
+          "name": "标题组 · 深色大字",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 93,
+            "y": 162,
+            "w": 703,
+            "h": 403,
+            "rotate": 0
+          },
+          "style": {}
+        },
+        {
+          "nodeId": "txt_title",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "title",
+          "name": "主标题",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 94,
+            "y": 227,
+            "w": 702,
+            "h": 177,
+            "rotate": 0
+          },
+          "text": "保龄粉碎",
+          "style": {
+            "font": "display",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 1118,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 38,
+                "pos": 50,
+                "angle": 0
+              },
+              "stroke": {
+                "on": false,
+                "color": "#f8fafc",
+                "width": 7,
+                "mode": "outside"
+              }
+            },
+            "size": 173,
+            "weight": 900,
+            "color": "#ffffff",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 1
+          },
+          "measure": null,
+          "overflow": false
+        },
+        {
+          "nodeId": "shp_headline_rule",
+          "parentId": "grp_title",
+          "type": "shape",
+          "role": "decor",
+          "name": "标题下划强调线",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 93,
+            "y": 426,
+            "w": 281,
+            "h": 7,
+            "rotate": 0
+          },
+          "text": "",
+          "style": {
+            "kind": "rect",
+            "theme": "darkScrim",
+            "fill": "#ffb703",
+            "fillRef": null,
+            "opacity": 1,
+            "radius": 3,
+            "stroke": null,
+            "strokeRef": null,
+            "strokeWidth": 0,
+            "dashed": false,
+            "lineHeight": 0.72,
+            "shadow": null,
+            "shadowBlur": 24,
+            "shadowY": 10,
+            "textColor": "#1f2937",
+            "textSize": 22,
+            "rotate": 0
+          }
+        },
+        {
+          "nodeId": "txt_kicker",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "kicker",
+          "name": "眉标",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 93,
+            "y": 162,
+            "w": 386.4,
+            "h": 40,
+            "rotate": 0
+          },
+          "text": "BOWLING // SANTORINI",
+          "style": {
+            "font": "mono",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 0,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 38,
+                "pos": 50,
+                "angle": 0
+              },
+              "stroke": {
+                "on": false,
+                "color": "#f8fafc",
+                "width": 7,
+                "mode": "outside"
+              }
+            },
+            "size": 30,
+            "weight": 800,
+            "color": "#ffb703",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.2,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 1
+          },
+          "measure": null,
+          "overflow": false
+        },
+        {
+          "nodeId": "txt_subtitle",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "subtitle",
+          "name": "副标题",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 93,
+            "y": 453,
+            "w": 396.4,
+            "h": 54,
+            "rotate": 0
+          },
+          "text": "圣托里尼 · 一球全中",
+          "style": {
+            "font": "display",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 1118,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 38,
+                "pos": 50,
+                "angle": 0
+              },
+              "stroke": {
+                "on": false,
+                "color": "#f8fafc",
+                "width": 7,
+                "mode": "outside"
+              }
+            },
+            "size": 40,
+            "weight": 700,
+            "color": "#e2e8f0",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 1,
+            "lineHeight": 1.25,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 1
+          },
+          "measure": null,
+          "overflow": false
+        },
+        {
+          "nodeId": "txt_issue",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "issue",
+          "name": "期号",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 93,
+            "y": 525,
+            "w": 122,
+            "h": 40,
+            "rotate": 0
+          },
+          "text": "VOL.09",
+          "style": {
+            "font": "mono",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 0,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 38,
+                "pos": 50,
+                "angle": 0
+              },
+              "stroke": {
+                "on": false,
+                "color": "#f8fafc",
+                "width": 7,
+                "mode": "outside"
+              }
+            },
+            "size": 30,
+            "weight": 800,
+            "color": "#f8fafc",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.2,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 0.92
+          },
+          "measure": null,
+          "overflow": false
+        },
+        {
+          "nodeId": "txt_date",
+          "parentId": "grp_title",
+          "type": "text",
+          "role": "date",
+          "name": "日期",
+          "visible": true,
+          "locked": false,
+          "transform": {
+            "x": 243,
+            "y": 525,
+            "w": 202,
+            "h": 40,
+            "rotate": 0
+          },
+          "text": "2026.12.20",
+          "style": {
+            "font": "mono",
+            "scaleX": 1,
+            "scaleY": 1,
+            "skew": 0,
+            "vertical": false,
+            "stagger": 0,
+            "maxWidth": 0,
+            "maxHeight": 0,
+            "fxSeed": null,
+            "plateId": null,
+            "platePadX": 32,
+            "platePadY": 24,
+            "fx": {
+              "gradient": {
+                "on": false,
+                "from": "#ffd166",
+                "to": "#ff4d6d",
+                "angle": 0
+              },
+              "halftone": {
+                "on": false,
+                "color": "#ffffff",
+                "size": 10,
+                "angle": 45
+              },
+              "scan": {
+                "on": false,
+                "color": "#0b1220",
+                "gap": 8,
+                "thickness": 3,
+                "angle": 0
+              },
+              "ink": {
+                "on": false,
+                "strength": 0.55
+              },
+              "knockout": {
+                "on": false,
+                "shape": "band",
+                "size": 38,
+                "pos": 50,
+                "angle": 0
+              },
+              "stroke": {
+                "on": false,
+                "color": "#f8fafc",
+                "width": 7,
+                "mode": "outside"
+              }
+            },
+            "size": 30,
+            "weight": 800,
+            "color": "#ffb703",
+            "colorRef": null,
+            "align": "left",
+            "valign": "top",
+            "letterSpacing": 2,
+            "lineHeight": 1.2,
+            "bg": null,
+            "bgRef": null,
+            "bgRadius": 0,
+            "bgPadX": 0,
+            "bgPadY": 0,
+            "bgStripe": null,
+            "shadow": null,
+            "shadowBlur": 0,
+            "shadowY": 0,
+            "opacity": 0.96
+          },
+          "measure": null,
+          "overflow": false
+        }
+      ],
+      "renderMode": "layers",
+      "fx": {
+        "pixelSort": {
+          "enabled": true,
+          "intensity": 0.3,
+          "threshold": 0.44,
+          "direction": "horizontal",
+          "zone": "edges"
+        },
+        "ascii": {
+          "enabled": true,
+          "opacity": 0.54,
+          "style": "binary",
+          "cell": 14
+        },
+        "topo": {
+          "enabled": true,
+          "opacity": 0.42,
+          "levels": 8,
+          "lineWidth": 1.4,
+          "scale": 0.0028
+        },
+        "lidar": {
+          "enabled": true,
+          "opacity": 0.46,
+          "density": 0.5,
+          "radar": true
+        },
+        "flow": {
+          "enabled": true,
+          "opacity": 0.36,
+          "count": 55,
+          "curvature": 0.0025
+        },
+        "hud": {
+          "enabled": true,
+          "opacity": 0.88,
+          "showBoxes": false,
+          "showRuler": true,
+          "showBarcode": true,
+          "customBoxes": [
+            {
+              "x": 0.39,
+              "y": 0.44,
+              "w": 0.22,
+              "h": 0.15,
+              "tag": "OBJ_01 // FOX_GLIDER",
+              "sub": "ALT 178M · LIVE",
+              "color": "#D8FF2B"
+            }
+          ]
+        }
+      },
+      "design": {
+        "stage": "04",
+        "runId": "dsg_seed_4301",
+        "inputVersion": "f32baa9e",
+        "seed": 4301,
+        "layoutKey": "darkHeadline",
+        "familyLabel": "深色大字",
+        "description": "暗场大字压在图面左侧，主标题成为第一视觉。",
+        "tradeoff": "标题冲击力最强、缩略图辨识度高；压暗后会牺牲部分原图细节。",
+        "axes": {
+          "titleRegion": "left",
+          "imageFraming": "fullBleed",
+          "hierarchy": "typeLed"
+        },
+        "checks": [
+          {
+            "id": "textBounds",
+            "label": "文字未越界",
+            "ok": true,
+            "detail": "全部 5 个文字节点均在 1920×1080 画幅内"
+          },
+          {
+            "id": "infoOverlap",
+            "label": "必要信息不互相覆盖",
+            "ok": true,
+            "detail": "标题/副标/眉标/期号/日期互不重叠"
+          },
+          {
+            "id": "titleFit",
+            "label": "主标题可读且不溢出",
+            "ok": true,
+            "detail": "主标题 173px，字框 702×177px 位于标题区 1118×257px 内"
+          },
+          {
+            "id": "datePolicy",
+            "label": "日期区随输入增删",
+            "ok": true,
+            "detail": "已为日期「2026.12.20」生成独立可编辑日期文字"
+          },
+          {
+            "id": "imagePolicy",
+            "label": "只使用输入图片",
+            "ok": true,
+            "detail": "使用 1 个图片图层，全部来自输入（bowling）"
+          },
+          {
+            "id": "subjectVisible",
+            "label": "主体保护区完整入镜",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "subjectMargin",
+            "label": "主体与取景窗留边",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "subjectOccluded",
+            "label": "主体不被信息/底板遮挡",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "editableGroup",
+            "label": "可编辑标题组",
+            "ok": true,
+            "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 10 个可编辑节点"
+          }
+        ],
+        "zones": {
+          "title": {
+            "x": 93,
+            "y": 227,
+            "w": 1118,
+            "h": 257
+          },
+          "image": {
+            "x": 0,
+            "y": 0,
+            "w": 1920,
+            "h": 1080
+          },
+          "info": {
+            "x": 93,
+            "y": 931,
+            "w": 1118,
+            "h": 80
+          },
+          "date": {
+            "x": 243,
+            "y": 525,
+            "w": 202,
+            "h": 40
+          }
+        },
+        "titleSize": 173,
+        "titleBox": {
+          "x": 94,
+          "y": 227,
+          "w": 702,
+          "h": 177
+        },
+        "dateNodeId": "txt_date",
+        "sourceImages": [
+          {
+            "assetId": "bowling",
+            "version": 1,
+            "width": 1024,
+            "height": 460
+          }
+        ],
+        "input": {
+          "title": "保龄粉碎",
+          "subtitle": "圣托里尼 · 一球全中",
+          "kicker": "BOWLING // SANTORINI",
+          "issue": "VOL.09",
+          "date": "2026.12.20",
+          "brandName": "爪爪网球",
+          "brandKicker": "BOWLING // SANTORINI",
+          "scanTag": "BOWL_2026",
+          "accent": "#ffb703",
+          "seed": 4301,
+          "width": 1920,
+          "height": 1080,
+          "aspectKey": "16:9",
+          "hasSubject": true,
+          "images": [
+            {
+              "assetId": "bowling",
+              "version": 1,
+              "builtinId": "bowling",
+              "width": 1024,
+              "height": 460,
+              "label": "圣托里尼 · 保龄粉碎"
+            }
+          ],
+          "protectRegions": []
+        }
+      }
+    }
+  }
+}

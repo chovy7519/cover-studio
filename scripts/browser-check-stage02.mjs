@@ -309,7 +309,7 @@ async function main() {
       return { diff, total: a.length / 4, afterUrl };
     })()`);
     await fs.writeFile(path.join(OUT, '拆组后.png'), dataUrlToBuffer(splitDiff.afterUrl));
-    assert('拆组前后导出画面像素一致（无跳动）', splitDiff.diff / splitDiff.total < 0.002, `diff=${splitDiff.diff}/${splitDiff.total}`);
+    assert('拆组前后导出画面差异 < 0.2%（仅抗锯齿级别，无位移跳动）', splitDiff.diff / splitDiff.total < 0.002, `diff=${splitDiff.diff}/${splitDiff.total}（${((splitDiff.diff / splitDiff.total) * 100).toFixed(3)}%）`);
     evidence.splitPixelDiff = splitDiff.diff;
 
     // ── 3. 拆组后只移动主标题 + 画布缩放查看一致性 ─────────
@@ -345,6 +345,86 @@ async function main() {
     assert('缩小预览后拖动：世界坐标位移与选框/导出坐标一致', approx(zoomDx, expectWorld.x, 2) && approx(zoomDy, expectWorld.y, 2), JSON.stringify({ zoomDx, zoomDy, expectWorld }));
     await cdp.evaluate('coverStudio.setViewZoom(1)');
     await sleep(150);
+
+    // ── 3.5 编辑操作证据：缩放 / 对齐 / 调色 / 裁切 / 层序 ──
+    await open(varA.variantId);
+    const applyField = async (scope, key, value, selector = 'input') => {
+      await cdp.evaluate(`(() => {
+        const el = document.querySelector('#selectionPanel ${selector}[data-scope="${scope}"][data-key="${key}"]');
+        if (!el) return false;
+        el.focus();
+        el.value = ${JSON.stringify(String(value))};
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        return true;
+      })()`);
+      await sleep(220);
+    };
+    const exportNow = async () => cdp.evaluate('coverStudio.exportDataUrl()');
+
+    // 缩放：纸条宽度 480 → 560，导出画面变化，撤销恢复
+    await clickLayerRow('node_paper');
+    const paperBefore = await cdp.evaluate('coverStudio.getNode("node_paper")');
+    const pngBeforeScale = await exportNow();
+    await applyField('transform', 'w', 560);
+    const paperScaled = await cdp.evaluate('coverStudio.getNode("node_paper")');
+    const pngScaled = await exportNow();
+    assert('缩放：属性面板改宽后图层包围盒与画面同步变化', approx(paperScaled.transform.w, 560, 0.6) && sha(dataUrlToBuffer(pngBeforeScale)) !== sha(dataUrlToBuffer(pngScaled)),
+      JSON.stringify({ before: paperBefore.transform.w, after: paperScaled.transform.w }));
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(200);
+    assert('缩放：撤销恢复原宽度与画面', approx((await cdp.evaluate('coverStudio.getNode("node_paper").transform.w')), paperBefore.transform.w, 0.6));
+
+    // 对齐：系列名 + 副标选中后左对齐
+    await cdp.evaluate(`coverStudio.editor.selectNodes(['node_series','node_subtitle'])`);
+    await sleep(150);
+    const alignBefore = await cdp.evaluate(`(() => ({ s: coverStudio.getNode('node_series').transform.x, t: coverStudio.getNode('node_subtitle').transform.x }))()`);
+    await cdp.evaluate(`coverStudio.editor.alignSelection('left')`);
+    await sleep(220);
+    const alignAfter = await cdp.evaluate(`(() => { const bs = coverStudio.getNodeBounds('node_series'); const bt = coverStudio.getNodeBounds('node_subtitle'); return { s: bs.x, t: bt.x }; })()`);
+    assert('对齐：多选后左对齐使两对象左边缘一致', approx(alignAfter.s, alignAfter.t, 1) && Math.abs(alignBefore.s - alignBefore.t) > 1, JSON.stringify({ alignBefore, alignAfter }));
+    await cdp.screenshot(path.join(OUT, 'app-op-align.png'));
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(200);
+
+    // 调色：主图亮度 1 → 1.3，导出变化，撤销恢复
+    await clickLayerRow('node_bg');
+    const pngBeforeTone = await exportNow();
+    await applyField('style', 'brightness', 1.3);
+    const bgToned = await cdp.evaluate('coverStudio.getNode("node_bg")');
+    const pngToned = await exportNow();
+    assert('调色：亮度参数写入图层且导出画面变化', approx(bgToned.style.brightness, 1.3, 0.01) && sha(dataUrlToBuffer(pngBeforeTone)) !== sha(dataUrlToBuffer(pngToned)),
+      JSON.stringify({ brightness: bgToned.style.brightness }));
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(200);
+    assert('调色：撤销恢复亮度 1 且画面还原', approx((await cdp.evaluate('coverStudio.getNode("node_bg").style.brightness')), 1, 0.01) && sha(dataUrlToBuffer(await exportNow())) === sha(dataUrlToBuffer(pngBeforeTone)));
+
+    // 裁切：主图取景缩放 1 → 1.25（cover 裁切变化）
+    const pngBeforeCrop = await exportNow();
+    const bgOriginalZoom = await cdp.evaluate('coverStudio.getNode("node_bg").style.zoom');
+    await applyField('style', 'zoom', 1.25);
+    const bgCropped = await cdp.evaluate('coverStudio.getNode("node_bg")');
+    const pngCropped = await exportNow();
+    assert('裁切：取景缩放写入图层且画面裁切变化', approx(bgCropped.style.zoom, 1.25, 0.03) && sha(dataUrlToBuffer(pngBeforeCrop)) !== sha(dataUrlToBuffer(pngCropped)),
+      JSON.stringify({ zoom: bgCropped.style.zoom }));
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(200);
+    const cropUndoZoom = await cdp.evaluate('coverStudio.getNode("node_bg").style.zoom');
+    const cropUndoHash = sha(dataUrlToBuffer(await exportNow()));
+    assert('裁切：撤销恢复原取景与画面', approx(cropUndoZoom, bgOriginalZoom, 0.01) && cropUndoHash === sha(dataUrlToBuffer(pngBeforeCrop)), JSON.stringify({ cropUndoZoom, bgOriginalZoom, same: cropUndoHash === sha(dataUrlToBuffer(pngBeforeCrop)) }));
+
+    // 层序：纸条上移一层 → 顺序变化；撤销还原
+    const orderBeforeMove = await cdp.evaluate('coverStudio.getLayers().map((n) => n.nodeId)');
+    const pngBeforeOrder = await exportNow();
+    await clickLayerRow('node_paper');
+    await cdp.evaluate(`document.querySelector('#selectionPanel [data-sel-action="up"]').click()`);
+    await sleep(220);
+    const orderAfterMove = await cdp.evaluate('coverStudio.getLayers().map((n) => n.nodeId)');
+    assert('层序：上移一层改变同级顺序且重绘画面', orderAfterMove.indexOf('node_paper') === orderBeforeMove.indexOf('node_paper') + 1 && sha(dataUrlToBuffer(pngBeforeOrder)) !== sha(dataUrlToBuffer(await exportNow())),
+      JSON.stringify({ before: orderBeforeMove.indexOf('node_paper'), after: orderAfterMove.indexOf('node_paper') }));
+    await cdp.evaluate('coverStudio.editor.undo()');
+    await sleep(200);
+    assert('层序：撤销恢复原顺序', JSON.stringify(await cdp.evaluate('coverStudio.getLayers().map((n) => n.nodeId)')) === JSON.stringify(orderBeforeMove));
+    evidence.editOps = { scale: { before: paperBefore.transform.w, after: paperScaled.transform.w }, align: { before: alignBefore, after: alignAfter }, tone: bgToned.style.brightness, crop: bgCropped.style.zoom, order: { before: orderBeforeMove.indexOf('node_paper'), after: orderAfterMove.indexOf('node_paper') } };
 
     // ── 4. 锁定保护：标志 + 父组/键盘/删除统一规则 ─────────
     await clickLayerRow('node_logo');
@@ -438,17 +518,16 @@ async function main() {
     assert('同步预览：B 稿匹配成功且显示改前/改后文本', !!bRow && bRow.hasCheckbox && bRow.text.includes('极北雪岛') && bRow.text.includes('极北雪岛滑翔记') && !bRow.skipped, JSON.stringify(bRow));
     assert('同步预览：C 稿被跳过并说明锁定原因', !!cRow && cRow.skipped && !cRow.hasCheckbox && /跳过/.test(cRow.text) && /锁定/.test(cRow.text), JSON.stringify(cRow));
     await cdp.screenshot(path.join(OUT, 'app-sync-modal.png'));
-    const bBeforePng = await cdp.evaluate(`(async () => {
-      // 以当前 A 视图做对照：同步前 B 稿原始导出由独立页面渲染（简化：用 A 稿修改前状态不可得，改为记录当前稿导出）
-      return coverStudio.exportDataUrl();
-    })()`);
-    await fs.writeFile(path.join(OUT, '同步前-A稿.png'), dataUrlToBuffer(bBeforePng));
+    const bBeforePng = await cdp.evaluate('coverStudio.exportDataUrl()');
 
     await cdp.evaluate(`document.querySelector('#syncModal [data-modal="confirm"]').click()`);
     await waitFor(async () => await cdp.evaluate(`document.getElementById('syncModal').classList.contains('hidden')`), '同步完成关闭对话框');
     await sleep(400);
     const syncNotice = await getNotice();
     assert('同步完成提示包含 B 与 C 跳过原因', /B稿/.test(syncNotice) && /跳过/.test(syncNotice) && /锁定/.test(syncNotice), syncNotice);
+    const aAfterSync = await cdp.evaluate('coverStudio.exportDataUrl()');
+    assert('同步不改动源稿 A（导出 MD5 与同步前一致）', sha(dataUrlToBuffer(bBeforePng)) === sha(dataUrlToBuffer(aAfterSync)));
+    await fs.writeFile(path.join(OUT, '同步后-A稿（源稿未变）.png'), dataUrlToBuffer(aAfterSync));
     const bAfter = await getEngine(pid, varB.variantId);
     const cAfter = await getEngine(pid, varC.variantId);
     const bTitleAfter = bAfter.aspects['3:4'].layers.find((n) => n.role === 'title');
@@ -462,9 +541,8 @@ async function main() {
     assert('B 稿标题包围盒按自身字号放大（不与 A 混用尺寸）', bTitleAfter.transform.w > bTitleBefore.transform.w && Math.abs(bTitleAfter.style.size - 100) < 0.01, JSON.stringify({ wb: bTitleBefore.transform.w, wa: bTitleAfter.transform.w }));
     evidence.bSync = { before: bTitleBefore.text, after: bTitleAfter.text, size: bTitleAfter.style.size };
 
-    // 同步后保存 A，并记录对照导出
-    const savedAfterSync = await cdp.evaluate('(async () => { await coverStudio.save(); return coverStudio.exportDataUrl(); })()');
-    await fs.writeFile(path.join(OUT, '同步后-A稿.png'), dataUrlToBuffer(savedAfterSync));
+    // 同步后保存 A（画面应与同步前一致，对照图已在前面按「源稿未变」存档）
+    await cdp.evaluate('(async () => { await coverStudio.save(); return true; })()');
 
     // ── 7. 再改 A：B 不跟随；撤销改字 → 撤销同步 → 重做 ────
     await typeTitle('极北雪岛滑翔记 改2');
@@ -526,6 +604,43 @@ async function main() {
     const bSyncedState = await cdp.evaluate('({ title: coverStudio.getNode("node_title"), url: coverStudio.exportDataUrl() })');
     await fs.writeFile(path.join(OUT, '同步后-B稿.png'), dataUrlToBuffer(bSyncedState.url));
     assert('同步后 B 稿画面可独立打开且保留小字号', bSyncedState.title.text === '极北雪岛滑翔记' && bSyncedState.title.style.size === 100);
+
+    // ── 8. 同步边界：缺标题 / 匹配不唯一 ─────────────────────
+    const putEngine = (variantId, engine) =>
+      api(`/api/projects/${pid}/variants/${variantId}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ engine, baseRevision: engine.revision }) });
+    const bRestore = JSON.parse(JSON.stringify(await getEngine(pid, varB.variantId)));
+    const readSyncRows = async () => {
+      await cdp.evaluate('coverStudio.editor.selectNode("node_title")');
+      await sleep(180);
+      await cdp.evaluate(`document.querySelector('#selectionPanel [data-sel-action="sync-title"]').click()`);
+      await waitFor(async () => !(await cdp.evaluate(`document.getElementById('syncModal').classList.contains('hidden')`)), '同步对话框打开');
+      await sleep(250);
+      const rows = await cdp.evaluate(`(() => [...document.querySelectorAll('#syncModal .sync-row')].map((row) => ({ text: row.textContent.replace(/\\s+/g, ' ').trim(), hasCheckbox: !!row.querySelector('input[type="checkbox"]'), skipped: row.classList.contains('skip') })))()`);
+      await cdp.evaluate(`document.querySelector('#syncModal [data-modal="cancel"]')?.click()`);
+      await sleep(200);
+      return rows;
+    };
+    await open(varA.variantId);
+    // 8.1 匹配不唯一：B 稿克隆一个 title 角色图层
+    const bAmbiguous = JSON.parse(JSON.stringify(bRestore));
+    const bTitleNode = bAmbiguous.aspects['3:4'].layers.find((n) => n.role === 'title');
+    bAmbiguous.aspects['3:4'].layers.push({ ...JSON.parse(JSON.stringify(bTitleNode)), nodeId: 'node_title_dup', name: '标题副本', parentId: null });
+    await putEngine(varB.variantId, bAmbiguous);
+    const ambRows = await readSyncRows();
+    const ambRow = ambRows.find((r) => r.text.includes('B稿'));
+    assert('同步边界：目标稿匹配到多个标题时跳过并说明不唯一', !!ambRow && ambRow.skipped && !ambRow.hasCheckbox && /匹配到 2 个标题/.test(ambRow.text), JSON.stringify(ambRow));
+    await putEngine(varB.variantId, bRestore);
+    // 8.2 缺标题：B 稿标题角色改为 title-2
+    const bMissing = JSON.parse(JSON.stringify(bRestore));
+    bMissing.aspects['3:4'].layers.find((n) => n.role === 'title').role = 'title-2';
+    await putEngine(varB.variantId, bMissing);
+    const missRows = await readSyncRows();
+    const missRow = missRows.find((r) => r.text.includes('B稿'));
+    assert('同步边界：目标稿缺少对应角色标题时跳过并说明原因', !!missRow && missRow.skipped && !missRow.hasCheckbox && /缺少角色/.test(missRow.text), JSON.stringify(missRow));
+    await putEngine(varB.variantId, bRestore);
+    const bRestored = await getEngine(pid, varB.variantId);
+    assert('同步边界测试后 B 稿恢复原状态', JSON.stringify(bRestored.aspects['3:4'].layers.map((n) => `${n.nodeId}:${n.role}:${n.text}`)) === JSON.stringify(bRestore.aspects['3:4'].layers.map((n) => `${n.nodeId}:${n.role}:${n.text}`)));
+    evidence.syncEdge = { ambiguous: ambRow?.text || '', missing: missRow?.text || '' };
 
   } finally {
     try {

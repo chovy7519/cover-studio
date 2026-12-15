@@ -1,6 +1,6 @@
 {
   "stage": "03 专业排印与标题特效",
-  "ranAt": "2026-12-15T16:25:08.598Z",
+  "ranAt": "2026-12-15T17:16:06.900Z",
   "browser": "Chrome headless",
   "viewport": "1720x1120",
   "fontEnv": "Noto Sans/Serif/Mono CJK SC",
@@ -57,6 +57,11 @@
     },
     {
       "name": "竖排印章底板随字框留出边距",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "竖排里的拉丁字母/数字整字旋转 90°（CJK 保持正立）",
       "ok": true,
       "detail": ""
     },
@@ -437,11 +442,11 @@
     }
   ],
   "evidence": {
-    "projectId": "prj_mxowvsra0c65efc4",
+    "projectId": "prj_mxoypctm077a5160",
     "variants": {
-      "A": "var_mxowvsrkef99c985",
-      "B": "var_mxowvsrq4935c952",
-      "C": "var_mxowvsru1d7485cd"
+      "A": "var_mxoypctv1a7bbc28",
+      "B": "var_mxoypcu1e8a00e92",
+      "C": "var_mxoypcu486f4ba21"
     },
     "fx": {
       "gradient": {
@@ -449,7 +454,7 @@
         "out": 0
       },
       "halftone": {
-        "diff": 40851,
+        "diff": 23535,
         "out": 0
       },
       "scan": {
@@ -461,7 +466,7 @@
         "out": 0
       },
       "knockout": {
-        "diff": 7416,
+        "diff": 17982,
         "out": 0
       },
       "stroke": {
@@ -487,7 +492,7 @@
       "screenshot": "exports/stage03/app-stage03-specimen.png",
       "width": 1200,
       "height": 1600,
-      "pngBytes": 452226
+      "pngBytes": 452408
     }
   }
 }

@@ -161,6 +161,7 @@ export function normalizeTextFx(raw) {
     halftone: {
       on: h.on === true,
       color: hexColor(h.color, '#ffffff'),
+      // 默认网点在 240px 缩略图下仍能看出颗粒，而不是糊成噪点
       size: clamp(h.size, 3, 60, 10),
       angle: clamp(h.angle, 0, 180, 45),
     },
@@ -178,14 +179,16 @@ export function normalizeTextFx(raw) {
     knockout: {
       on: k.on === true,
       shape: ['band', 'circle', 'slash'].includes(k.shape) ? k.shape : 'band',
-      size: clamp(k.size, 3, 100, 28),
+      // 默认镂空带更宽，开启后一眼可见
+      size: clamp(k.size, 3, 100, 38),
       pos: clamp(k.pos, 0, 100, 50),
       angle: clamp(k.angle, -90, 90, 0),
     },
     stroke: {
       on: st.on === true,
-      color: hexColor(st.color, '#0b1220'),
-      width: clamp(st.width, 0, 40, 6),
+      // 默认用亮色描边，与深色字面形成明度对比
+      color: hexColor(st.color, '#f8fafc'),
+      width: clamp(st.width, 0, 40, 7),
       mode: st.mode === 'center' ? 'center' : 'outside',
     },
   };

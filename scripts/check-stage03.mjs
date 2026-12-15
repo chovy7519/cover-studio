@@ -99,6 +99,11 @@ function checks() {
   assert('非法 plateId 被清空', clamped.plateId === null);
   const fxDefaults = normalizeTextFx(null);
   assert('六种字效默认关闭但参数完整', ['gradient', 'halftone', 'scan', 'ink', 'knockout', 'stroke'].every((k) => fxDefaults[k] && fxDefaults[k].on === false));
+  assert(
+    '字效默认值开箱可见（网点颗粒/镂空宽度/亮色描边）',
+    fxDefaults.halftone.size >= 10 && fxDefaults.knockout.size >= 36 && fxDefaults.stroke.width >= 6 && fxDefaults.stroke.color === '#f8fafc',
+    JSON.stringify({ halftone: fxDefaults.halftone.size, knockout: fxDefaults.knockout.size, stroke: fxDefaults.stroke })
+  );
   const fx = normalizeTextFx({
     gradient: { on: true, from: '#112233', to: 'bad', angle: 999 },
     halftone: { on: true, size: 999, angle: -20 },

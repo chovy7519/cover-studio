@@ -383,11 +383,20 @@ export function layoutText(ctx, node, options = {}) {
       col.chars.forEach((item, idx) => {
         const cellTop = rawY + idx * charAdvance;
         const baselineRaw = cellTop + (cellH - (ascent + descent)) / 2 + ascent;
+        // 竖排里的拉丁字母/数字整字旋转 90°（等同整段旋转），CJK 保持正立
+        const rotatable = /^[\x21-\x7E]$/.test(item.ch);
         glyphs.push({
           ch: item.ch,
           x: (pad + colX + (size - item.w) / 2) * scaleX,
           baseline: (pad + baselineRaw) * scaleY,
           width: item.w * scaleX,
+          ...(rotatable
+            ? {
+                rotate: Math.PI / 2,
+                cx: (pad + colX + size / 2) * scaleX,
+                cy: (pad + cellTop + cellH / 2) * scaleY,
+              }
+            : {}),
         });
       });
       const colWidth = size * scaleX;
@@ -512,8 +521,17 @@ function paintGlyphs(target, layout, style, { res = 1, mode = 'fill', color = '#
   for (const line of layout.lines) {
     for (const glyph of line.glyphs) {
       target.save();
-      target.translate(glyph.x * res, glyph.baseline * res);
-      target.transform(...matrix);
+      if (glyph.rotate) {
+        // 竖排拉丁：以字格中心旋转 90°，旋转后宽高互换，故按 scaleY/scaleX 还原拉伸
+        target.translate(glyph.cx * res, glyph.cy * res);
+        target.rotate(glyph.rotate);
+        target.scale(layout.scaleY, layout.scaleX);
+        target.textAlign = 'center';
+        target.textBaseline = 'middle';
+      } else {
+        target.translate(glyph.x * res, glyph.baseline * res);
+        target.transform(...matrix);
+      }
       if (mode === 'fill') {
         target.fillStyle = color;
         target.fillText(glyph.ch, 0, 0);
@@ -583,10 +601,10 @@ function applyInkBleed(bctx, W, H, res, size, strength, seed) {
   bctx.putImageData(image, 0, 0);
 }
 
-function buildDotPattern(ctx, tile, radius) {
+function buildDotPattern(ctx, tile, radius, color = '#ffffff') {
   const canvas = makeCanvas(tile, tile);
   const pctx = canvas.getContext('2d');
-  pctx.fillStyle = '#ffffff';
+  pctx.fillStyle = color;
   pctx.beginPath();
   pctx.arc(tile / 2, tile / 2, radius, 0, Math.PI * 2);
   pctx.fill();
@@ -640,25 +658,19 @@ function renderEffectsCanvas(layout, style, color, res) {
   gctx.fillRect(0, 0, W, H);
   gctx.restore();
 
-  // 2. 网点：点阵筛网只作用于字形内部
+  // 2. 网点：点阵以半透明叠加在字形上（保留字形可读性，240px 缩略下仍成颗粒而不是噪点）
   if (fx.halftone.on) {
     const tile = Math.max(4, Math.round(fx.halftone.size * 1.6 * res));
-    const radius = Math.max(1, fx.halftone.size * 0.55 * res);
-    const pattern = buildDotPattern(gctx, tile, radius);
+    const radius = Math.max(1, fx.halftone.size * 0.52 * res);
+    const pattern = buildDotPattern(gctx, tile, radius, fx.halftone.color);
     gctx.save();
-    gctx.globalCompositeOperation = 'destination-in';
+    gctx.globalCompositeOperation = 'source-atop';
+    gctx.globalAlpha = 0.62;
     gctx.translate(W / 2, H / 2);
     gctx.rotate((fx.halftone.angle * Math.PI) / 180);
     gctx.fillStyle = pattern;
     gctx.fillRect(-W * 2, -H * 2, W * 4, H * 4);
     gctx.restore();
-    if (!fx.gradient.on) {
-      gctx.save();
-      gctx.globalCompositeOperation = 'source-in';
-      gctx.fillStyle = fx.halftone.color;
-      gctx.fillRect(0, 0, W, H);
-      gctx.restore();
-    }
   }
 
   // 3. 扫描纹：彩色细纹叠加在字形内部（source-atop），方向由 angle 控制
@@ -806,8 +818,16 @@ export function drawTextNode(ctx, node, state, layoutInput = null) {
     const matrix = [layout.scaleX, 0, layout.skewTan * layout.scaleX, layout.scaleY, 0, 0];
     for (const glyph of layout.glyphs) {
       ctx.save();
-      ctx.translate(glyph.x, glyph.baseline);
-      ctx.transform(...matrix);
+      if (glyph.rotate) {
+        ctx.translate(glyph.cx, glyph.cy);
+        ctx.rotate(glyph.rotate);
+        ctx.scale(layout.scaleY, layout.scaleX);
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+      } else {
+        ctx.translate(glyph.x, glyph.baseline);
+        ctx.transform(...matrix);
+      }
       ctx.fillText(glyph.ch, 0, 0);
       ctx.restore();
     }

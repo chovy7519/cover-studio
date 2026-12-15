@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxowxf9h28a66793",
-  "variantId": "var_mxowxfcxbe53744e",
+  "projectId": "prj_mxoyqwv94a6e1fef",
+  "variantId": "var_mxoyqwyh25084c8b",
   "revision": 1,
   "name": "3:4 · 雾面大景 · 3fca / 4101",
   "presetKey": null,
   "seed": 4101,
   "activeAspect": "3:4",
-  "createdAt": "2026-12-15T16:25:22.689Z",
-  "updatedAt": "2026-12-15T16:25:22.689Z",
+  "createdAt": "2026-12-15T17:16:18.137Z",
+  "updatedAt": "2026-12-15T17:16:18.137Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -242,14 +242,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -397,14 +397,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -499,14 +499,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -601,14 +601,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -703,7 +703,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxowxf8y188f5a70",
+        "runId": "dsg_mxoyqwuq6dca649c",
         "inputVersion": "3fca707f",
         "seed": 4101,
         "layoutKey": "mistScene",
@@ -749,6 +749,12 @@
           {
             "id": "subjectVisible",
             "label": "主体保护区完整入镜",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
+            "id": "subjectMargin",
+            "label": "主体与取景窗留边",
             "ok": true,
             "detail": "未标记主体保护区"
           },

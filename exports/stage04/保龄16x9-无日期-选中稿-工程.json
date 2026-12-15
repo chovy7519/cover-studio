@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxowxfro66476aa5",
-  "variantId": "var_mxowxg62970b8a82",
+  "projectId": "prj_mxoyqxd7c6c34df2",
+  "variantId": "var_mxoyqxsc67e2e241",
   "revision": 1,
   "name": "16:9 · 横版信息构图 · 8e56 / 4302",
   "presetKey": null,
   "seed": 4302,
   "activeAspect": "16:9",
-  "createdAt": "2026-12-15T16:25:23.738Z",
-  "updatedAt": "2026-12-15T16:25:23.738Z",
+  "createdAt": "2026-12-15T17:16:19.212Z",
+  "updatedAt": "2026-12-15T17:16:19.212Z",
   "assets": [
     {
       "assetId": "bowling",
@@ -123,16 +123,16 @@
           "locked": false,
           "transform": {
             "x": 847,
-            "y": 195,
+            "y": 312,
             "w": 1014,
-            "h": 690,
+            "h": 456,
             "rotate": 0
           },
           "assetId": "bowling",
           "version": 1,
           "builtinId": "bowling",
           "style": {
-            "zoom": 1.02,
+            "zoom": 1,
             "offsetY": 0.5,
             "offsetX": 0.5,
             "fit": "cover",
@@ -160,7 +160,7 @@
           "locked": false,
           "transform": {
             "x": 847,
-            "y": 903,
+            "y": 786,
             "w": 225,
             "h": 8,
             "rotate": 0
@@ -259,14 +259,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -397,14 +397,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -499,14 +499,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -618,14 +618,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -720,14 +720,14 @@
               "knockout": {
                 "on": false,
                 "shape": "band",
-                "size": 28,
+                "size": 38,
                 "pos": 50,
                 "angle": 0
               },
               "stroke": {
                 "on": false,
-                "color": "#0b1220",
-                "width": 6,
+                "color": "#f8fafc",
+                "width": 7,
                 "mode": "outside"
               }
             },
@@ -822,7 +822,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxowxg0g0a0d603f",
+        "runId": "dsg_mxoyqxm127609fd8",
         "inputVersion": "8e56939a",
         "seed": 4302,
         "layoutKey": "landscapeInfo",
@@ -872,6 +872,12 @@
             "detail": "未标记主体保护区"
           },
           {
+            "id": "subjectMargin",
+            "label": "主体与取景窗留边",
+            "ok": true,
+            "detail": "未标记主体保护区"
+          },
+          {
             "id": "subjectOccluded",
             "label": "主体不被信息/底板遮挡",
             "ok": true,
@@ -893,9 +899,9 @@
           },
           "image": {
             "x": 847,
-            "y": 195,
+            "y": 312,
             "w": 1014,
-            "h": 690
+            "h": 456
           },
           "info": {
             "x": 59,

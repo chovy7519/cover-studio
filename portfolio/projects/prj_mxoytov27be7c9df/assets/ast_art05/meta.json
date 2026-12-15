@@ -1,0 +1,17 @@
+{
+  "assetId": "ast_art05",
+  "kind": "upload",
+  "versions": [
+    {
+      "assetId": "ast_art05",
+      "kind": "upload",
+      "version": 1,
+      "path": "assets/ast_art05/v1.png",
+      "mime": "image/png",
+      "width": 640,
+      "height": 200,
+      "filename": "arttext05.png",
+      "createdAt": "2026-12-15T17:18:27.739Z"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "stage": "01 工作台与工程管理",
-  "ranAt": "2026-12-15T16:23:30.261Z",
+  "ranAt": "2026-12-15T17:14:59.864Z",
   "environment": {
     "node": "v22.23.4",
     "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
@@ -43,6 +43,16 @@
       "detail": ""
     },
     {
+      "name": "预设基准表包含五套预设的原尺寸与参数",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "画面显示辅助线时导出图仍无辅助线（与关闭辅助线时逐像素一致）",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "再次打开同一预设与基准一致",
       "ok": true,
       "detail": ""
@@ -59,6 +69,11 @@
     },
     {
       "name": "B 稿标题为改稿文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导出文件命名含项目/稿件/画幅/像素尺寸且为 PNG",
       "ok": true,
       "detail": ""
     },
@@ -123,6 +138,11 @@
       "detail": ""
     },
     {
+      "name": "xhsTriptych 三屏稿重开：预设/三屏槽位/导出与重开前一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
       "name": "所有样例稿都有缩略图入口",
       "ok": true,
       "detail": ""
@@ -149,6 +169,16 @@
     },
     {
       "name": "重新指定后缺图提示消失",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重新指定同一素材追加 v2 并保留版本清单",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "素材版本可回溯：v1 原始文件仍在且可读，v2 可经 /media 取回",
       "ok": true,
       "detail": ""
     },
@@ -201,18 +231,50 @@
       "name": "空白品牌项目的新稿不出现历史项目文字",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "作品集数据快照包含项目/发布记录/稿件修订/素材版本",
+      "ok": true,
+      "detail": ""
     }
   ],
   "evidence": {
     "projects": [
-      "协作交接 · 极北雪岛",
+      "极北雪岛 · 自由编辑",
       "爪爪网球",
       "自动设计 · 极北雪岛",
       "自动设计 · 保龄横版",
       "标题样张 · 极北雪岛",
-      "极北雪岛 · 自由编辑",
+      "协作交接 · 极北雪岛",
       "极北雪岛"
     ],
+    "presetBaseline": {
+      "myriadArctic": {
+        "size": "1200x1600",
+        "layout": "triptych",
+        "seed": 2026
+      },
+      "xhsTriptych": {
+        "size": "1080x1440",
+        "layout": "triptych",
+        "seed": 2026
+      },
+      "endfieldHero": {
+        "size": "1080x1440",
+        "layout": "fullHero",
+        "seed": 7749
+      },
+      "xhsHeroSlices": {
+        "size": "1080x1440",
+        "layout": "heroSlices",
+        "seed": 3141
+      },
+      "douyinTech": {
+        "size": "1080x1440",
+        "layout": "diagonal",
+        "seed": 9001
+      }
+    },
     "baselineBytes": {
       "myriadArctic": "1200x1600",
       "xhsTriptych": "1080x1440",
@@ -227,7 +289,127 @@
       "B": "var_mxosf2n7c6333d2d",
       "pawV": "var_mxosf2nf3ee955f7"
     },
-    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797351785269.3997",
+    "exportName": "极北雪岛-B稿-换图改字-3-4-1200x1600.png",
+    "thumbUrl": "/media/prj_mxosf2mld7804cd5/variants/var_mxosf2n7c6333d2d/thumb.jpg?t=1797354874462.1008",
+    "xhsTriptych": {
+      "preset": "xhsTriptych",
+      "slots": 3,
+      "size": "1080x1440",
+      "exportHash": "889c818f79d5"
+    },
+    "assetVersions": {
+      "assetId": "ast_mxosf2n0e433b6fd",
+      "versions": [
+        {
+          "version": 1,
+          "path": "assets/ast_mxosf2n0e433b6fd/v1.png",
+          "bytes": "1600x720"
+        }
+      ],
+      "copyVersions": [
+        1,
+        2
+      ]
+    },
+    "portfolioData": [
+      {
+        "name": "极北雪岛",
+        "variants": [
+          "A稿 · 预设基准 R13",
+          "B稿 · 换图改字 R26"
+        ],
+        "assets": 2,
+        "releases": [
+          "首曝 · 极光雪岛",
+          "圣诞广场更新"
+        ]
+      },
+      {
+        "name": "爪爪网球",
+        "variants": [
+          "A稿 · 开发日志 R13"
+        ],
+        "assets": 0,
+        "releases": [
+          "开发日志 01"
+        ]
+      },
+      {
+        "name": "协作交接 · 极北雪岛",
+        "variants": [
+          "A稿 · 交接样张 R6",
+          "B稿 · 同步目标 R6",
+          "C稿 · 蒙版遮挡 R6"
+        ],
+        "assets": 5,
+        "releases": [
+          "05 协作交接样张"
+        ]
+      },
+      {
+        "name": "自动设计 · 极北雪岛",
+        "variants": [
+          "3:4 · 雾面大景 · 3fca / 4101 R3",
+          "3:4 · 顶部标题条 · 3fca / 4101 R3",
+          "3:4 · 横向图窗 · 3fca / 4101 R3",
+          "3:4 · 活动信息分区 · 3fca / 4101 R3",
+          "3:4 · 深色大字 · 3fca / 4101 R3",
+          "3:4 · 顶部标题条 · 1cd1 / 4201 R3",
+          "3:4 · 横向图窗 · 1cd1 / 4201 R3",
+          "3:4 · 活动信息分区 · 1cd1 / 4201 R3",
+          "9:16 · 横向图窗 · d55f / 4202 R3"
+        ],
+        "assets": 0,
+        "releases": [
+          "自动设计起稿"
+        ]
+      },
+      {
+        "name": "自动设计 · 保龄横版",
+        "variants": [
+          "16:9 · 雾面大景 · f32b / 4301 R3",
+          "16:9 · 顶部标题条 · f32b / 4301 R3",
+          "16:9 · 横向图窗 · f32b / 4301 R3",
+          "16:9 · 活动信息分区 · f32b / 4301 R3",
+          "16:9 · 深色大字 · f32b / 4301 R3",
+          "16:9 · 横版信息构图 · f32b / 4301 R3",
+          "16:9 · 雾面大景 · 8e56 / 4302 R3",
+          "16:9 · 顶部标题条 · 8e56 / 4302 R3",
+          "16:9 · 横向图窗 · 8e56 / 4302 R3",
+          "16:9 · 活动信息分区 · 8e56 / 4302 R3",
+          "16:9 · 深色大字 · 8e56 / 4302 R3",
+          "16:9 · 横版信息构图 · 8e56 / 4302 R3"
+        ],
+        "assets": 0,
+        "releases": [
+          "自动设计起稿"
+        ]
+      },
+      {
+        "name": "标题样张 · 极北雪岛",
+        "variants": [
+          "A稿 · 标题样张 R4",
+          "B稿 · 缺字体样张 R4",
+          "C稿 · 锁定短底板 R4"
+        ],
+        "assets": 0,
+        "releases": [
+          "03 专业排印样张"
+        ]
+      },
+      {
+        "name": "极北雪岛 · 自由编辑",
+        "variants": [
+          "A稿 · 标准标题 R3",
+          "B稿 · 小字号 R3",
+          "C稿 · 锁定标题 R3"
+        ],
+        "assets": 0,
+        "releases": [
+          "02 自由编辑三稿"
+        ]
+      }
+    ],
     "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36"
   }
 }

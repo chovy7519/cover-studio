@@ -1,7 +1,7 @@
 {
   "stage": "05",
   "title": "阶段 05 通用工程与外部 AI 协作 · 浏览器实测",
-  "runAt": "2026-12-15T16:27:52.090Z",
+  "runAt": "2026-12-15T17:17:02.363Z",
   "environment": {
     "browser": "/opt/google/chrome/chrome",
     "viewport": "1720×1120",
@@ -468,7 +468,7 @@
   ],
   "evidence": {
     "handoffPackage": {
-      "handoffId": "hdo_mxowzxns6190320c",
+      "handoffId": "hdo_mxoyr68se2822611",
       "files": 8,
       "assets": 6,
       "layers": 14,
@@ -620,7 +620,7 @@
     {
       "file": "app-stage05-a-doc.png",
       "kind": "browser-screenshot",
-      "bytes": 472898
+      "bytes": 472855
     },
     {
       "file": "A稿-交接前.png",
@@ -632,7 +632,7 @@
     {
       "file": "app-stage05-handoff-export.png",
       "kind": "browser-screenshot",
-      "bytes": 305648
+      "bytes": 305162
     },
     {
       "file": "A稿-采纳后.png",
@@ -644,37 +644,37 @@
     {
       "file": "app-stage05-sync-before-handoff.png",
       "kind": "browser-screenshot",
-      "bytes": 286967
+      "bytes": 286835
     },
     {
       "file": "app-stage05-diff-locked.png",
       "kind": "browser-screenshot",
-      "bytes": 333446
+      "bytes": 332952
     },
     {
       "file": "app-stage05-conflict.png",
       "kind": "browser-screenshot",
-      "bytes": 342268
+      "bytes": 341752
     },
     {
       "file": "app-stage05-new-layout.png",
       "kind": "browser-screenshot",
-      "bytes": 353378
+      "bytes": 352811
     },
     {
       "file": "app-stage05-return-rejected.png",
       "kind": "browser-screenshot",
-      "bytes": 341685
+      "bytes": 341185
     },
     {
       "file": "app-stage05-external-package.png",
       "kind": "browser-screenshot",
-      "bytes": 337224
+      "bytes": 336285
     },
     {
       "file": "app-stage05-arttext-stale.png",
       "kind": "browser-screenshot",
-      "bytes": 468705
+      "bytes": 468665
     },
     {
       "file": "蒙版遮挡-对照.png",
@@ -686,7 +686,7 @@
     {
       "file": "app-stage05-mask-editor.png",
       "kind": "browser-screenshot",
-      "bytes": 493262
+      "bytes": 493252
     },
     {
       "file": "C稿-蒙版原样.png",
@@ -726,7 +726,7 @@
     {
       "file": "app-stage05-after-restart.png",
       "kind": "browser-screenshot",
-      "bytes": 478614
+      "bytes": 478578
     },
     {
       "file": "A稿-最终稿.png",
@@ -808,7 +808,7 @@
       "file": "交接包样本/",
       "kind": "directory",
       "bytes": 0,
-      "items": 27
+      "items": 28
     }
   ],
   "manualReview": {

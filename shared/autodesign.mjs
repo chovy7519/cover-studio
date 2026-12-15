@@ -245,6 +245,39 @@ function runChecks(ctx, built) {
     }
   }
   push('subjectVisible', '主体保护区完整入镜', subjectOk, subjectDetail);
+
+  // 6.1) 主体留边：取景窗被裁切时，保护区不得贴边，避免翼尖 / 脚掌被切掉半个像素
+  let marginOk = true;
+  let marginDetail = '未标记主体保护区';
+  if (regions.length && primaryImg) {
+    const main = mainImageNode(layers, primaryImg.assetId);
+    if (!main) {
+      marginOk = false;
+      marginDetail = '版式未包含主图';
+    } else {
+      const box = { x: main.transform.x, y: main.transform.y, w: main.transform.w, h: main.transform.h };
+      const vis = visibleSourceRect(box, primaryImg, main.style);
+      const fullSource = vis.x <= 0.5 && vis.y <= 0.5 && vis.w >= primaryImg.width - 0.5 && vis.h >= primaryImg.height - 0.5;
+      const pad = 6;
+      const tight = fullSource
+        ? []
+        : regions.filter(
+            (r) =>
+              r.x < vis.x + pad - 0.75 ||
+              r.y < vis.y + pad - 0.75 ||
+              r.x + r.w > vis.x + vis.w - pad + 0.75 ||
+              r.y + r.h > vis.y + vis.h - pad + 0.75
+          );
+      marginOk = tight.length === 0;
+      marginDetail = marginOk
+        ? fullSource
+          ? '取景包含整张原图，主体四周自然留边'
+          : `${regions.map((r) => r.label).join('、')} 距取景窗边缘至少 ${pad}px`
+        : `主体贴边：${tight.map((r) => r.label).join('、')} 距取景窗边缘不足 ${pad}px，翼尖/脚掌可能被切`;
+    }
+  }
+  push('subjectMargin', '主体与取景窗留边', marginOk, marginDetail);
+
   push('subjectOccluded', '主体不被信息/底板遮挡', occludeOk, occludeDetail);
 
   // 7) 组与图层：主标题在可编辑组内，且分组引用的子项均存在
