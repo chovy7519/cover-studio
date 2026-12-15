@@ -3,13 +3,13 @@
   "formatVersion": 1,
   "projectId": "prj_mxosf2nde4453348",
   "variantId": "var_mxosf2nf3ee955f7",
-  "revision": 7,
+  "revision": 8,
   "name": "A稿 · 开发日志",
   "presetKey": "xhsTriptych",
   "seed": 2026,
   "activeAspect": "3:4",
   "createdAt": "2026-12-15T14:19:07.947Z",
-  "updatedAt": "2026-12-15T15:44:23.258Z",
+  "updatedAt": "2026-12-15T16:23:11.938Z",
   "assets": [
     {
       "assetId": "aurora",
@@ -55,6 +55,7 @@
     "offsetY": 0,
     "showTicks": true
   },
+  "masks": [],
   "aspects": {
     "3:4": {
       "width": 1080,

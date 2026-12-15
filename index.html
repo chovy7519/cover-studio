@@ -1049,6 +1049,174 @@
       padding: 6px 8px;
       line-height: 1.5;
     }
+
+    /* Stage 05: 协作交接（交接包 / 回稿 / 差异采纳）与主体蒙版手修 */
+    .hd-modal-card {
+      width: min(1180px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .hd-head, .mask-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+    }
+    .hd-head-main, .mask-head-main { display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+    .hd-body { overflow: auto; padding: 12px 16px 18px; }
+    .hd-current { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .hd-current-chip {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      background: rgba(30, 41, 59, 0.7);
+    }
+    .hd-current-chip.ok { border-color: rgba(74, 222, 128, 0.5); color: #86efac; }
+    .hd-current-chip.error { border-color: rgba(248, 81, 73, 0.55); color: #ff9a92; }
+    .hd-wrap { display: grid; grid-template-columns: minmax(320px, 430px) minmax(420px, 1fr); gap: 14px; align-items: start; }
+    .hd-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+    .hd-block-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; font-size: 12.5px; }
+    .hd-field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; }
+    .hd-row { display: flex; align-items: center; gap: 8px; }
+    .hd-row > label { min-width: 62px; color: #94a3b8; font-size: 11.5px; }
+    .hd-row input[type="text"], .hd-row select {
+      flex: 1;
+      min-width: 0;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #e2e8f0;
+      padding: 4px 6px;
+      font-size: 11.5px;
+    }
+    .hd-node-list {
+      max-height: 170px;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 6px;
+    }
+    .hd-node-list code { color: #7dd3fc; font-size: 10.5px; }
+    .hd-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hd-note { border-radius: 8px; padding: 8px 10px; font-size: 11.5px; line-height: 1.55; border: 1px solid var(--border); }
+    .hd-note.ok { border-color: rgba(74, 222, 128, 0.45); color: #bbf7d0; background: rgba(22, 101, 52, 0.16); }
+    .hd-note.danger { border-color: rgba(248, 81, 73, 0.5); color: #ffb4ad; background: rgba(127, 29, 29, 0.18); }
+    .hd-note code { color: #e2e8f0; }
+    .hd-note ul { margin: 6px 0 0; padding-left: 18px; }
+    .hd-list { display: flex; flex-direction: column; gap: 6px; max-height: 230px; overflow: auto; }
+    .hd-list-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      text-align: left;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      cursor: pointer;
+      color: #cbd5e1;
+    }
+    .hd-list-row:hover { border-color: #38bdf8; }
+    .hd-list-row.active { border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(216, 255, 43, 0.25); }
+    .hd-list-main { font-size: 11.5px; font-weight: 700; color: #e2e8f0; }
+    .hd-list-sub { font-size: 10.5px; color: #7c8aa0; }
+    .hd-empty { font-size: 12px; color: #7c8aa0; border: 1px dashed var(--border); border-radius: 8px; padding: 14px; text-align: center; }
+    .hd-summary { font-size: 12px; color: #cbd5e1; padding: 2px 0 6px; }
+    .hd-item {
+      border: 1px solid var(--border);
+      border-left-width: 3px;
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+    }
+    .hd-item.st-ok { border-left-color: #4ade80; }
+    .hd-item.st-warn { border-left-color: #facc15; }
+    .hd-item.st-danger { border-left-color: #f87171; }
+    .hd-item.st-muted { border-left-color: #64748b; }
+    .hd-item-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hd-item-head code { color: #7dd3fc; font-size: 10.5px; }
+    .hd-item-fields { color: #94a3b8; font-size: 10.5px; }
+    .hd-item-check { margin-left: auto; }
+    .hd-badge { font-size: 10px; font-weight: 800; border-radius: 4px; padding: 1px 6px; background: rgba(148, 163, 184, 0.18); color: #cbd5e1; }
+    .hd-badge.ok { background: rgba(74, 222, 128, 0.18); color: #86efac; }
+    .hd-badge.warn { background: rgba(250, 204, 21, 0.18); color: #fde68a; }
+    .hd-badge.danger { background: rgba(248, 81, 73, 0.2); color: #ff9a92; }
+    .hd-badge.muted { background: rgba(100, 116, 139, 0.22); color: #cbd5e1; }
+    .hd-item-reason { color: #cbd5e1; font-size: 11px; line-height: 1.5; }
+    .hd-values { display: flex; flex-wrap: wrap; gap: 4px 12px; color: #94a3b8; font-size: 11px; }
+    .hd-values strong { color: #e2e8f0; }
+    .hd-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hd-compare-col { border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; background: #0b1117; }
+    .hd-compare-head { font-size: 10.5px; color: #94a3b8; margin-bottom: 4px; }
+    .hd-compare-line { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: #cbd5e1; }
+    .hd-compare-line strong { color: #e2e8f0; text-align: right; word-break: break-all; }
+    .hd-compare-pick { grid-column: 1 / -1; display: flex; gap: 14px; }
+
+    .mask-modal-card {
+      width: min(1000px, 96vw);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .mask-body { display: grid; grid-template-columns: minmax(320px, 1fr) 300px; gap: 14px; padding: 14px 16px; overflow: auto; }
+    #maskCanvas {
+      width: 100%;
+      height: auto;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .mask-side { display: flex; flex-direction: column; gap: 10px; font-size: 11.5px; color: #cbd5e1; }
+    .mask-group { border: 1px solid var(--border); border-radius: 9px; background: var(--card); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
+    .mask-label { font-weight: 800; font-size: 12px; color: #e2e8f0; }
+    .mask-modes, .mask-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .mask-stat { font-size: 11px; color: #94a3b8; line-height: 1.5; }
+    .lp-import-role {
+      flex: 1;
+      min-width: 0;
+      background: #0b1117;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #e2e8f0;
+      font-size: 11px;
+      padding: 3px 4px;
+    }
   </style>
 </head>
 <body>
@@ -1064,6 +1232,7 @@
         <span class="save-chip" id="saveChip" data-state="scratch">未入作品集</span>
         <button class="btn" id="saveBtn" title="保存当前稿件">保存</button>
         <button class="btn" id="autoDesignBtn" title="自动排出多份可编辑初稿并并排比较">✦ 自动设计</button>
+        <button class="btn" id="handoffBtn" title="导出交接包 / 导入外部回稿 / 三方差异采纳">⇄ 协作交接</button>
         <button class="btn" id="seedBtn" title="重新生成所有程序化噪点与特效种子">🎲 随机纹理</button>
         <label class="toggle" style="color:#cbd5e1;font-size:12px;">
           <input type="checkbox" id="safeZoneToggle" /> 安全区
@@ -1102,6 +1271,16 @@
       <div class="lp-assets">
         <div class="lp-upload-row">
           <label class="upload-label">上传图片并加入图层<input type="file" id="layerUpload" accept="image/*" /></label>
+        </div>
+        <div class="lp-upload-row">
+          <select class="lp-import-role" id="importRole" title="导入素材的用途（贴纸 / 印章 / 边框 / 纹理 / 外部艺术字）">
+            <option value="sticker">透明贴纸</option>
+            <option value="seal">印章</option>
+            <option value="frame">边框</option>
+            <option value="texture">纹理</option>
+            <option value="arttext">外部艺术字</option>
+          </select>
+          <label class="upload-label">导入外部素材<input type="file" id="importUpload" accept="image/*" /></label>
         </div>
         <div id="assetList" style="display:flex;flex-direction:column;gap:3px;"></div>
       </div>
@@ -1282,6 +1461,34 @@
     </div>
   </div>
 
-  <script type="module" src="./src/app.js"></script>
-</body>
+  <div class="modal hidden" id="handoffModal">
+    <div class="hd-modal-card">
+      <div class="hd-head">
+        <div class="hd-head-main">
+          <strong>⇄ 协作交接 · 交接包 / 回稿 / 差异采纳</strong>
+          <span class="pf-hint">导出可移动目录 → 外部助手改稿 → 导入回稿 → 只采纳授权范围内且未锁定的改动；本地原稿与锁定项始终保留</span>
+        </div>
+        <button class="btn btn-sm" data-hd-close>✕ 关闭</button>
+      </div>
+      <div class="hd-body" id="handoffBody"></div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="maskModal">
+    <div class="mask-modal-card">
+      <div class="mask-head">
+        <div class="mask-head-main">
+          <strong>主体蒙版手修</strong>
+          <span class="pf-hint" id="maskMeta"></span>
+        </div>
+        <button class="btn btn-sm" data-mask-close>✕ 关闭</button>
+      </div>
+      <div class="mask-body">
+        <canvas id="maskCanvas"></canvas>
+        <aside class="mask-side" id="maskSide"></aside>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script></body>
 </html>

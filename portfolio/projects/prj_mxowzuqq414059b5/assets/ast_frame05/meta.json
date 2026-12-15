@@ -1,0 +1,17 @@
+{
+  "assetId": "ast_frame05",
+  "kind": "upload",
+  "versions": [
+    {
+      "assetId": "ast_frame05",
+      "kind": "upload",
+      "version": 1,
+      "path": "assets/ast_frame05/v1.png",
+      "mime": "image/png",
+      "width": 1080,
+      "height": 1440,
+      "filename": "frame05.png",
+      "createdAt": "2026-12-15T16:27:16.046Z"
+    }
+  ]
+}

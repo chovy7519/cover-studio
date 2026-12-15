@@ -9,6 +9,7 @@
 // 素材统一用 assetId + version 引用，路径为相对作品集项目目录的 POSIX 路径。
 
 import { normalizeLayers, validateLayers } from './layers.mjs';
+import { normalizeMasks } from './mask.mjs';
 
 export const ENGINE_FORMAT = 'cover-studio.engine';
 export const ENGINE_FORMAT_VERSION = 1;
@@ -309,6 +310,7 @@ export function normalizeEngine(raw) {
     updatedAt: asText(raw.updatedAt) || null,
     assets: deduped,
     avatar: normalizeAvatar(raw.avatar),
+    masks: normalizeMasks(raw.masks),
     aspects,
   };
 }
@@ -334,6 +336,7 @@ export function validateEngine(engine) {
   if (!ASPECT_KEYS.includes(engine.activeAspect)) errors.push('activeAspect 不是受支持的画幅比例');
 
   const assetIndex = new Map((engine.assets || []).map((a) => [`${a.assetId}@${a.version}`, a]));
+  const maskIndex = new Map((engine.masks || []).map((m) => [m.maskId, m]));
   for (const [key, aspect] of Object.entries(engine.aspects || {})) {
     if (!ASPECT_KEYS.includes(key)) {
       errors.push(`aspects.${key} 不是受支持的画幅比例`);
@@ -353,7 +356,7 @@ export function validateEngine(engine) {
       }
     });
     if (aspect.layers.length) {
-      const layerErrors = validateLayers(aspect.layers, assetIndex);
+      const layerErrors = validateLayers(aspect.layers, assetIndex, maskIndex);
       for (const msg of layerErrors) errors.push(`aspects.${key}.${msg}`);
       for (const node of aspect.layers) {
         if (node.type !== 'image' || !isSafeId(node.assetId)) continue;
@@ -382,6 +385,12 @@ export function validateEngine(engine) {
   for (const asset of engine.assets || []) {
     if (asset.kind !== 'builtin' && !asset.path.startsWith(`assets/${asset.assetId}/`)) {
       errors.push(`素材 ${asset.assetId}@${asset.version} 的路径必须位于 assets/${asset.assetId}/ 下`);
+    }
+  }
+  for (const mask of engine.masks || []) {
+    if (!mask.assetId) continue;
+    if (!assetIndex.has(`${mask.assetId}@${mask.assetVersion}`)) {
+      errors.push(`蒙版 ${mask.maskId} 关联的原图素材 ${mask.assetId}@${mask.assetVersion} 不在 assets 中`);
     }
   }
   return errors;
@@ -451,6 +460,10 @@ export function engineFromFlatState(flat, options = {}) {
   for (const asset of previous?.assets || []) merged.set(`${asset.assetId}@${asset.version}`, asset);
   for (const asset of collected) merged.set(`${asset.assetId}@${asset.version}`, asset);
 
+  const maskPool = new Map();
+  for (const mask of previous?.masks || []) if (mask?.maskId) maskPool.set(mask.maskId, mask);
+  for (const mask of flat.masks || []) if (mask?.maskId) maskPool.set(mask.maskId, mask);
+
   return normalizeEngine({
     format: ENGINE_FORMAT,
     formatVersion: ENGINE_FORMAT_VERSION,
@@ -464,6 +477,7 @@ export function engineFromFlatState(flat, options = {}) {
     createdAt: previous?.createdAt || now,
     updatedAt: now,
     assets: [...merged.values()],
+    masks: [...maskPool.values()],
     avatar,
     aspects,
   });
@@ -538,6 +552,7 @@ export function flatFromEngine(engine, aspectKey, options = {}) {
   };
   flat.fx = JSON.parse(JSON.stringify(aspect.fx || flat.fx || {}));
   flat.layers = JSON.parse(JSON.stringify(aspect.layers || []));
+  flat.masks = JSON.parse(JSON.stringify(engine.masks || []));
   flat.renderMode = aspect.renderMode || (flat.layers.length ? 'layers' : 'legacy');
   if (aspect.design) flat.design = JSON.parse(JSON.stringify(aspect.design));
   flat.seed = engine.seed;

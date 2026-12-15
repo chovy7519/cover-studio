@@ -198,12 +198,17 @@ function formatReadout(key, v) {
 
 /* ── 渲染面板 ─────────────────────────────────────────── */
 
+let lastRenderKey = null;
+
 export function refresh(force = false) {
   const host = env.container;
   if (!host) return;
-  if (!force && host.contains(document.activeElement) && document.activeElement !== host) return;
   const node = editorApi.selectedSingle();
   const sel = editorApi.getSelection();
+  const renderKey = `${node?.nodeId || ''}|${sel.join(',')}`;
+  // 焦点在面板里时跳过无谓重绘，避免打断正在输入的字段；但选中对象变了必须重绘
+  if (!force && renderKey === lastRenderKey && host.contains(document.activeElement) && document.activeElement !== host) return;
+  lastRenderKey = renderKey;
   if (!node && !sel.length) {
     host.innerHTML = `<div class="sel-empty">未选中对象 · 在画布或左侧图层列表点选<br /><span>点选分组后可整组移动/旋转；双击或「进入组」单独编辑子项</span></div>`;
     host.classList.remove('has-selection');
@@ -348,11 +353,17 @@ export function refresh(force = false) {
     const options = env.getAssetCatalog()
       .map(
         (a) =>
-          `<option value="${esc(a.assetId)}@${a.version}@${a.builtinId ? 1 : 0}" ${
+          `<option value="${esc(a.assetId)}@${esc(a.version)}@${a.builtinId ? 1 : 0}" ${
             a.assetId === node.assetId && a.version === node.version ? 'selected' : ''
           }>${esc(a.label)}</option>`
       )
       .join('');
+    const masks = env.getFlat().masks || [];
+    const mask = node.maskId ? masks.find((item) => item.maskId === node.maskId) : null;
+    const prevAsset = Array.isArray(node.assetHistory) && node.assetHistory.length
+      ? node.assetHistory[node.assetHistory.length - 1]
+      : null;
+    const artText = node.artText;
     specific = `
       <div class="sel-section">
         <div class="sel-title">图片与裁切</div>
@@ -374,6 +385,37 @@ export function refresh(force = false) {
           <button data-sel-action="flip-h" ${disabled}>水平翻转</button>
           <button data-sel-action="flip-v" ${disabled}>垂直翻转</button>
         </div>
+      </div>
+      <div class="sel-section">
+        <div class="sel-title">主体蒙版 / 外部素材</div>
+        <div class="pf-hint" data-mask-info>${
+          mask
+            ? `已挂蒙版 <code>${esc(mask.maskId)}</code> · 覆盖率 ${Math.round(mask.coverage * 100)}% · 网格 ${mask.gridWidth}×${mask.gridHeight}`
+            : '未挂蒙版：导入灰度蒙版或直接画笔手修，可让主体遮住后面的文字'
+        }</div>
+        ${
+          prevAsset
+            ? `<div class="pf-hint" data-asset-history>旧素材可回退：${esc(prevAsset.assetId)} v${esc(prevAsset.version)}（共 ${node.assetHistory.length} 个历史版本）</div>`
+            : ''
+        }
+        <div class="sel-btns">
+          <button data-sel-action="mask-open" ${disabled}>${mask ? '编辑蒙版画笔' : '新建蒙版画笔'}</button>
+          <button data-sel-action="mask-foreground" ${disabled}>生成前景遮挡</button>
+          ${mask ? `<button data-sel-action="mask-remove" ${disabled}>移除蒙版</button>` : ''}
+          ${prevAsset ? `<button data-sel-action="asset-restore" ${disabled}>回退到 v${esc(prevAsset.version)}</button>` : ''}
+        </div>
+        <label class="upload-label sel-upload">导入灰度蒙版<input type="file" accept="image/*" data-sel-mask ${disabled} /></label>
+        ${
+          artText
+            ? `<div class="pf-hint" data-arttext-info>外部艺术字 · 原文「${esc(artText.sourceText)}」${
+                artText.stale ? ' · <strong style="color:#ff9a92">原文已变更，需更新</strong>' : ' · 与原文一致'
+              }</div>
+              <div class="sel-btns">
+                <button data-sel-action="arttext-link" ${disabled}>关联当前标题原文</button>
+                <button data-sel-action="arttext-editable" ${disabled}>临时转为可编辑文字</button>
+              </div>`
+            : ''
+        }
       </div>
       <div class="sel-section">
         <div class="sel-title">调色</div>
@@ -611,6 +653,15 @@ function onPanelChange(event) {
     }
     return;
   }
+  if (event.target.matches?.('[data-sel-mask]')) {
+    const file = event.target.files?.[0];
+    const node = editorApi.selectedSingle();
+    if (file && node) {
+      env.onMaskFile?.(node, file);
+      event.target.value = '';
+    }
+    return;
+  }
   const input = event.target.closest('[data-scope]');
   if (!input) return;
   if (input.type === 'color' && handleField(input, 'change') === undefined) return;
@@ -674,6 +725,18 @@ function onPanelClick(event) {
   } else if (action === 'refit-text' && node) {
     const ok = editorApi.refitTextNodes([node.nodeId]);
     if (ok) env.showNotice('已按实测字框重贴合，并同步未锁定的关联底板', 'info');
+  } else if (action === 'mask-open' && node) {
+    env.onMaskAction?.('open', node);
+  } else if (action === 'mask-foreground' && node) {
+    env.onMaskAction?.('foreground', node);
+  } else if (action === 'mask-remove' && node) {
+    env.onMaskAction?.('remove', node);
+  } else if (action === 'asset-restore' && node) {
+    env.onImageAction?.('asset-restore', node);
+  } else if (action === 'arttext-link' && node) {
+    env.onImageAction?.('arttext-link', node);
+  } else if (action === 'arttext-editable' && node) {
+    env.onImageAction?.('arttext-editable', node);
   }
   refresh(true);
 }

@@ -1,0 +1,29 @@
+{
+  "format": "cover-studio.handoff.return",
+  "formatVersion": 1,
+  "handoffId": "hdo_mxowcm8f8f9ed428",
+  "baseRevision": 2,
+  "baseChecksum": null,
+  "source": null,
+  "createdAt": null,
+  "author": "外部助手 · 窄授权",
+  "note": "只换邮戳 + 试图改标题",
+  "changes": [
+    {
+      "nodeId": "shp_post",
+      "fields": {
+        "text": "雪山·邮戳 2027.01"
+      }
+    },
+    {
+      "nodeId": "txt_title",
+      "fields": {
+        "text": "被越权修改的标题"
+      }
+    }
+  ],
+  "nodes": [],
+  "layout": null,
+  "assets": [],
+  "masks": []
+}

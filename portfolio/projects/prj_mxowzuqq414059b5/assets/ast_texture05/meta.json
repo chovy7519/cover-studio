@@ -1,0 +1,17 @@
+{
+  "assetId": "ast_texture05",
+  "kind": "upload",
+  "versions": [
+    {
+      "assetId": "ast_texture05",
+      "kind": "upload",
+      "version": 1,
+      "path": "assets/ast_texture05/v1.png",
+      "mime": "image/png",
+      "width": 600,
+      "height": 800,
+      "filename": "texture05.png",
+      "createdAt": "2026-12-15T16:27:16.052Z"
+    }
+  ]
+}

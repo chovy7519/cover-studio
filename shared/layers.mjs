@@ -341,6 +341,27 @@ function asBoolCheck(value, fallback) {
   return typeof value === 'boolean' ? value : fallback;
 }
 
+/** 阶段 05：外部艺术字关联信息（保留对应原文，文案变更后标记 stale）。 */
+export function normalizeArtText(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  return {
+    sourceNodeId: isNodeId(raw.sourceNodeId) ? raw.sourceNodeId : null,
+    sourceText: str(raw.sourceText, 400),
+    stale: raw.stale === true,
+    createdAt: typeof raw.createdAt === 'string' ? raw.createdAt.slice(0, 40) : null,
+  };
+}
+
+function normalizeAssetHistory(raw) {
+  if (!Array.isArray(raw)) return [];
+  const out = [];
+  for (const item of raw.slice(-6)) {
+    if (!item || !isNodeId(item.assetId)) continue;
+    out.push({ assetId: item.assetId, version: Math.round(clamp(item.version, 1, 1e6, 1)) });
+  }
+  return out;
+}
+
 export function normalizeNode(raw) {
   if (!raw || typeof raw !== 'object') return null;
   if (!isNodeId(raw.nodeId)) return null;
@@ -361,6 +382,10 @@ export function normalizeNode(raw) {
     node.version = raw.assetId ? Math.round(clamp(raw.version, 1, 1e6, 1)) : null;
     node.builtinId = raw.builtinId && raw.builtinId === raw.assetId ? raw.builtinId : null;
     node.style = normalizeImageStyle(raw.style);
+    node.maskId = isNodeId(raw.maskId) ? raw.maskId : null;
+    node.assetHistory = normalizeAssetHistory(raw.assetHistory);
+    const artText = normalizeArtText(raw.artText);
+    if (artText) node.artText = artText;
   } else if (type === 'text') {
     node.text = str(raw.text, 2000);
     node.style = normalizeTextStyle(raw.style);
@@ -423,7 +448,7 @@ export function normalizeLayers(raw) {
   return out;
 }
 
-export function validateLayers(layers, assetIndex) {
+export function validateLayers(layers, assetIndex, maskIndex) {
   const errors = [];
   if (!Array.isArray(layers)) return ['layers 必须是数组'];
   if (layers.length > MAX_LAYERS) errors.push(`layers 超过 ${MAX_LAYERS} 个节点`);
@@ -443,6 +468,9 @@ export function validateLayers(layers, assetIndex) {
         errors.push(`图片图层 ${node.nodeId} 缺少 assetId`);
       } else if (assetIndex && !assetIndex.has(`${node.assetId}@${node.version}`)) {
         errors.push(`图片图层 ${node.nodeId} 引用的素材 ${node.assetId}@${node.version} 不在 assets 中`);
+      }
+      if (node.maskId && maskIndex && !maskIndex.has(node.maskId)) {
+        errors.push(`图片图层 ${node.nodeId} 引用的蒙版 ${node.maskId} 不在 masks 中`);
       }
     }
     if (node.type === 'text' && node.style?.plateId) {

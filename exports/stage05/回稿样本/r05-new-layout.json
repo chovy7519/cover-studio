@@ -1,0 +1,112 @@
+{
+  "format": "cover-studio.handoff.return",
+  "formatVersion": 1,
+  "handoffId": "hdo_mxowzuuo04774cad",
+  "baseRevision": 1,
+  "baseChecksum": "113f08c7",
+  "source": {
+    "projectId": "prj_mxowzuqq414059b5",
+    "projectName": "协作交接 · 极北雪岛",
+    "variantId": "var_mxowzuu6969bb394",
+    "variantName": "A稿 · 交接样张",
+    "revision": 1,
+    "aspectKey": "3:4",
+    "width": 1200,
+    "height": 1600,
+    "seed": 2026,
+    "presetKey": "myriadArctic"
+  },
+  "createdAt": "2026-12-15T11:00:00.000Z",
+  "author": "外部助手 · 整稿委托",
+  "note": "按海报思路另排一稿",
+  "changes": [],
+  "nodes": [],
+  "layout": {
+    "name": "外部另排 · 极北雪岛海报",
+    "aspect": {
+      "key": "3:4",
+      "width": 1200,
+      "height": 1600
+    },
+    "layers": [
+      {
+        "nodeId": "img_layout_bg",
+        "parentId": null,
+        "type": "image",
+        "role": "background",
+        "name": "原图 · 高空滑翔",
+        "visible": true,
+        "locked": false,
+        "assetId": "myriadGlide",
+        "version": 1,
+        "builtinId": null,
+        "transform": {
+          "x": 0,
+          "y": 0,
+          "w": 1200,
+          "h": 1600,
+          "rotate": 0
+        },
+        "style": {
+          "fit": "cover",
+          "zoom": 1.1,
+          "offsetX": 0.5,
+          "offsetY": 0.3,
+          "opacity": 1
+        }
+      },
+      {
+        "nodeId": "shp_layout_band",
+        "parentId": null,
+        "type": "shape",
+        "role": "scrim",
+        "name": "标题纸条",
+        "visible": true,
+        "locked": false,
+        "text": "",
+        "transform": {
+          "x": 72,
+          "y": 1160,
+          "w": 1056,
+          "h": 300,
+          "rotate": 0
+        },
+        "style": {
+          "kind": "paper",
+          "fill": "#f4ecd9",
+          "opacity": 0.97,
+          "radius": 6,
+          "strokeWidth": 0
+        }
+      },
+      {
+        "nodeId": "txt_layout_title",
+        "parentId": null,
+        "type": "text",
+        "role": "title",
+        "name": "英文大字",
+        "visible": true,
+        "locked": false,
+        "text": "GLIDE / NORTH ISLE",
+        "transform": {
+          "x": 104,
+          "y": 1200,
+          "w": 794,
+          "h": 95,
+          "rotate": 0
+        },
+        "style": {
+          "font": "mono",
+          "size": 76,
+          "weight": 900,
+          "color": "#0f172a",
+          "align": "left",
+          "valign": "top",
+          "letterSpacing": 2,
+          "lineHeight": 1.15
+        }
+      }
+    ]
+  },
+  "assets": []
+}

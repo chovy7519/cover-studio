@@ -1,0 +1,834 @@
+{
+  "stage": "05",
+  "title": "阶段 05 通用工程与外部 AI 协作 · 浏览器实测",
+  "runAt": "2026-12-15T16:27:52.090Z",
+  "environment": {
+    "browser": "/opt/google/chrome/chrome",
+    "viewport": "1720×1120",
+    "dataDir": "/tmp/cover-studio-stage05-copy",
+    "samples": "samples/stage05/returns",
+    "formatDoc": "docs/handoff-format.md"
+  },
+  "summary": {
+    "total": 90,
+    "passed": 90,
+    "failed": 0
+  },
+  "results": [
+    {
+      "name": "工作台加载且无脚本错误",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "样例项目「协作交接 · 极北雪岛」存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三稿齐全（交接 / 同步目标 / 蒙版）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "样例自带一条交接记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿以可编辑图层打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿标志组已锁定",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "A 稿含外部艺术字图层并关联原文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "授权清单里只勾选邮戳",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包导出成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "窄授权交接包只登记邮戳",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包目录含 handoff.json 与格式说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包格式版本为 1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包只记录相对路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包不含本机绝对路径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "交接包只带本稿用到的素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 1 差异可计算且只有一处可采纳",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 1 单独采纳邮戳",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 1 标题与裁切不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 1 B 稿完全不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "本地改标题生效",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步预览列出 B 稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "同步后 B 稿标题更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "窄授权：改标题被跳过并说明原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "窄授权：邮戳采纳成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "窄授权：标题保持本地值",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 2 指明冲突对象（锁定标志）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 2 说明锁定原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 2 锁定项保持原位与旧素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 3 显示两个版本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 3 界面并排列出本地与回稿版本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 3 未选择时本地稿不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 3 选择回稿后采用助手版本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 4 组内未锁定元素可采纳（必要时按冲突并排选择）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 4 组内锁定元素跳过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 4 采纳后标题更新、锁定年份与组外保持原样",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 5 识别为独立候选稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 5 新稿作为独立候选追加",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 5 原稿图层未变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "用例 6 缺素材被跳过并说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "范围外路径被拒绝并说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "界面显示回稿被拒绝原因",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "不支持的格式版本被拒绝",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "错误回稿不写坏现有项目",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搬移到新目录后可重新打开",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "搬移后素材文件齐全",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "界面显示搬移目录信息",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导入透明贴纸为可编辑图层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "导入素材可像普通图层一样删除",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "艺术字替换可单独采纳",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "艺术字素材已替换且记录旧版本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "其他装饰位置不变",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "艺术字标记原文已变更需更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "属性面板提示艺术字需更新",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "艺术字可临时转可编辑文字",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "临时转换可撤销并恢复艺术字图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 稿载入蒙版注册表",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "C 稿蒙版前景节点已挂蒙版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "蒙版内容框与原图区域可映射到画布",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "隐藏蒙版前景后蒙版区出现明显差异（主体确实遮住文字）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "蒙版区外的画面完全不受影响",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FLY 与主体重叠处被完全遮挡（主体内部改字不改像素）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "FLY 未重叠部分仍可见",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "蒙版画笔可打开并核对原图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "画笔补选可补回缺失部分",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "画笔擦除可去掉多选的天空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "蒙版手修可撤销",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "错配蒙版提示重新选择",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "蒙版应用写回工程",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "工程内保存了手修后的蒙版",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缩放裁切后蒙版仍与原图同步（蒙版区外不变）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "可从同一稿派生竖版并切回原画幅",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "派生后原 3:4 图层内容未被清空",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 myriadArctic 可加载并按原生尺寸导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 xhsTriptych 可加载并按原生尺寸导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 endfieldHero 可加载并按原生尺寸导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 xhsHeroSlices 可加载并按原生尺寸导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "预设 douyinTech 可加载并按原生尺寸导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出尺寸 1080×1440 正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出尺寸 1200×1600 正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出尺寸 1080×1920 正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "输出尺寸 1920×1080 正确",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "作品集内存在另一项目（爪爪网球）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "切项目后不继承雪岛文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "爪爪网球不含雪岛专用素材",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "爪爪网球图层里没有雪岛的扫描标与品牌文案",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后 A 稿修订与图层完全一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后蒙版注册表仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后交接记录与回稿仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重启后采纳记录仍在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "重开后手调仍在（标题 / 邮戳 / 艺术字）",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "evidence": {
+    "handoffPackage": {
+      "handoffId": "hdo_mxowzxns6190320c",
+      "files": 8,
+      "assets": 6,
+      "layers": 14,
+      "formatVersion": 1
+    },
+    "maskGeometry": {
+      "maskCanvasBox": {
+        "x": 375,
+        "y": 362,
+        "w": 463,
+        "h": 285
+      },
+      "flyBox": {
+        "x": 420,
+        "y": 470,
+        "w": 404,
+        "h": 208
+      },
+      "inter": {
+        "x": 420,
+        "y": 470,
+        "w": 404,
+        "h": 177
+      },
+      "contentBounds": {
+        "x": 496,
+        "y": 82,
+        "w": 612,
+        "h": 377
+      }
+    },
+    "maskOcclusion": {
+      "maskStat": {
+        "maskArea": {
+          "name": "maskArea",
+          "diff": 16261,
+          "total": 131955
+        },
+        "textInMask": {
+          "name": "textInMask",
+          "diff": 14234,
+          "total": 71508
+        },
+        "flyBox": {
+          "name": "flyBox",
+          "diff": 14866,
+          "total": 84032
+        },
+        "outsideMask": {
+          "name": "outsideMask",
+          "diff": 0,
+          "total": 288000
+        }
+      },
+      "textOcclusion": {
+        "changed": 11752,
+        "inMask": 815,
+        "inMaskInterior": 0,
+        "inMaskEdge": 815,
+        "outMask": 10937
+      }
+    },
+    "presets": [
+      {
+        "key": "myriadArctic",
+        "width": 1200,
+        "height": 1600,
+        "exportWidth": 1200,
+        "exportHeight": 1600,
+        "preset": "myriadArctic"
+      },
+      {
+        "key": "xhsTriptych",
+        "width": 1080,
+        "height": 1440,
+        "exportWidth": 1080,
+        "exportHeight": 1440,
+        "preset": "xhsTriptych"
+      },
+      {
+        "key": "endfieldHero",
+        "width": 1080,
+        "height": 1440,
+        "exportWidth": 1080,
+        "exportHeight": 1440,
+        "preset": "endfieldHero"
+      },
+      {
+        "key": "xhsHeroSlices",
+        "width": 1080,
+        "height": 1440,
+        "exportWidth": 1080,
+        "exportHeight": 1440,
+        "preset": "xhsHeroSlices"
+      },
+      {
+        "key": "douyinTech",
+        "width": 1080,
+        "height": 1440,
+        "exportWidth": 1080,
+        "exportHeight": 1440,
+        "preset": "douyinTech"
+      }
+    ],
+    "outputSizes": [
+      {
+        "width": 1080,
+        "height": 1440,
+        "export": {
+          "width": 1080,
+          "height": 1440
+        },
+        "stateW": 1080,
+        "stateH": 1440
+      },
+      {
+        "width": 1200,
+        "height": 1600,
+        "export": {
+          "width": 1200,
+          "height": 1600
+        },
+        "stateW": 1200,
+        "stateH": 1600
+      },
+      {
+        "width": 1080,
+        "height": 1920,
+        "export": {
+          "width": 1080,
+          "height": 1920
+        },
+        "stateW": 1080,
+        "stateH": 1920
+      },
+      {
+        "width": 1920,
+        "height": 1080,
+        "export": {
+          "width": 1920,
+          "height": 1080
+        },
+        "stateW": 1920,
+        "stateH": 1080
+      }
+    ]
+  },
+  "deliverables": [
+    {
+      "file": "app-stage05-a-doc.png",
+      "kind": "browser-screenshot",
+      "bytes": 472898
+    },
+    {
+      "file": "A稿-交接前.png",
+      "kind": "image/png",
+      "bytes": 722343,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "app-stage05-handoff-export.png",
+      "kind": "browser-screenshot",
+      "bytes": 305648
+    },
+    {
+      "file": "A稿-采纳后.png",
+      "kind": "image/png",
+      "bytes": 725637,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "app-stage05-sync-before-handoff.png",
+      "kind": "browser-screenshot",
+      "bytes": 286967
+    },
+    {
+      "file": "app-stage05-diff-locked.png",
+      "kind": "browser-screenshot",
+      "bytes": 333446
+    },
+    {
+      "file": "app-stage05-conflict.png",
+      "kind": "browser-screenshot",
+      "bytes": 342268
+    },
+    {
+      "file": "app-stage05-new-layout.png",
+      "kind": "browser-screenshot",
+      "bytes": 353378
+    },
+    {
+      "file": "app-stage05-return-rejected.png",
+      "kind": "browser-screenshot",
+      "bytes": 341685
+    },
+    {
+      "file": "app-stage05-external-package.png",
+      "kind": "browser-screenshot",
+      "bytes": 337224
+    },
+    {
+      "file": "app-stage05-arttext-stale.png",
+      "kind": "browser-screenshot",
+      "bytes": 468705
+    },
+    {
+      "file": "蒙版遮挡-对照.png",
+      "kind": "image/png",
+      "bytes": 343540,
+      "width": 1096,
+      "height": 767
+    },
+    {
+      "file": "app-stage05-mask-editor.png",
+      "kind": "browser-screenshot",
+      "bytes": 493262
+    },
+    {
+      "file": "C稿-蒙版原样.png",
+      "kind": "image/png",
+      "bytes": 1103290,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "C稿-蒙版手修后.png",
+      "kind": "image/png",
+      "bytes": 1104297,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "蒙版手修-前后对照.png",
+      "kind": "image/png",
+      "bytes": 338607,
+      "width": 1096,
+      "height": 767
+    },
+    {
+      "file": "蒙版手修-局部放大.png",
+      "kind": "image/png",
+      "bytes": 329262,
+      "width": 1096,
+      "height": 490
+    },
+    {
+      "file": "爪爪网球-无串味.png",
+      "kind": "image/png",
+      "bytes": 1983160,
+      "width": 1080,
+      "height": 1440
+    },
+    {
+      "file": "app-stage05-after-restart.png",
+      "kind": "browser-screenshot",
+      "bytes": 478614
+    },
+    {
+      "file": "A稿-最终稿.png",
+      "kind": "image/png",
+      "bytes": 731433,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "C稿-蒙版最终稿.png",
+      "kind": "image/png",
+      "bytes": 1104297,
+      "width": 1200,
+      "height": 1600
+    },
+    {
+      "file": "交接-采纳前后对照.png",
+      "kind": "image/png",
+      "bytes": 318218,
+      "width": 1096,
+      "height": 767
+    },
+    {
+      "file": "A稿-工程.json",
+      "kind": "application/json",
+      "bytes": 48867
+    },
+    {
+      "file": "交接包格式说明.md",
+      "kind": "text",
+      "bytes": 8255
+    },
+    {
+      "file": "回稿样本/r01-postmark-only.json",
+      "kind": "application/json",
+      "bytes": 783
+    },
+    {
+      "file": "回稿样本/r02-locked-logo.json",
+      "kind": "application/json",
+      "bytes": 3737
+    },
+    {
+      "file": "回稿样本/r03-postmark-conflict.json",
+      "kind": "application/json",
+      "bytes": 787
+    },
+    {
+      "file": "回稿样本/r04-title-group.json",
+      "kind": "application/json",
+      "bytes": 886
+    },
+    {
+      "file": "回稿样本/r05-new-layout.json",
+      "kind": "application/json",
+      "bytes": 2593
+    },
+    {
+      "file": "回稿样本/r06-missing-asset.json",
+      "kind": "application/json",
+      "bytes": 849
+    },
+    {
+      "file": "回稿样本/r07-out-of-scope-path.json",
+      "kind": "application/json",
+      "bytes": 934
+    },
+    {
+      "file": "回稿样本/r08-bad-version.json",
+      "kind": "application/json",
+      "bytes": 792
+    },
+    {
+      "file": "回稿样本/r09-arttext-replace.json",
+      "kind": "application/json",
+      "bytes": 3517
+    },
+    {
+      "file": "交接包样本/",
+      "kind": "directory",
+      "bytes": 0,
+      "items": 27
+    }
+  ],
+  "manualReview": {
+    "status": "self-reviewed",
+    "reviewer": "实施者自检（待验收人人工审美复核）",
+    "criteria": [
+      "交接包是否自解释",
+      "差异页是否一眼看出采纳后果",
+      "蒙版遮挡处的画面是否自然",
+      "整体成图是否可交付"
+    ],
+    "findings": [
+      "人工查看 交接-采纳前后对照.png：A 稿只换了雪山邮戳，标题、标志组位置与素材均未动。",
+      "人工查看 蒙版遮挡-对照.png：FLY 在伞翼与狐狸内被完全遮住，字外与画面其余区域像素一致；隐藏 FLY 时重叠区不抖动。",
+      "人工查看 蒙版手修-前后对照.png 与 蒙版手修-局部放大.png：补回伞绳、擦掉天空后遮挡边缘干净，导出无缺笔。",
+      "人工查看 app-stage05-handoff-export / diff-locked / conflict / new-layout / return-rejected 截图：授权范围、差异徽标、双版本对比与拒绝原因均可见。"
+    ],
+    "notAutomated": [
+      "外部助手实际完成的自动分割、素材生成与排版效果未接入模型 API，本次仅验证文件往返与采纳规则；",
+      "蒙版遮挡边缘的美术观感由人工复核，程序只验证像素一致性。"
+    ]
+  }
+}

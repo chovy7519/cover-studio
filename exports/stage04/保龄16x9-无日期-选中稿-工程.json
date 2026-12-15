@@ -1,15 +1,15 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxovc8i999db5074",
-  "variantId": "var_mxovc8wl2ae3d988",
+  "projectId": "prj_mxowxfro66476aa5",
+  "variantId": "var_mxowxg62970b8a82",
   "revision": 1,
   "name": "16:9 · 横版信息构图 · 8e56 / 4302",
   "presetKey": null,
   "seed": 4302,
   "activeAspect": "16:9",
-  "createdAt": "2026-12-15T15:40:54.933Z",
-  "updatedAt": "2026-12-15T15:40:54.933Z",
+  "createdAt": "2026-12-15T16:25:23.738Z",
+  "updatedAt": "2026-12-15T16:25:23.738Z",
   "assets": [
     {
       "assetId": "bowling",
@@ -33,6 +33,7 @@
     "offsetY": 0,
     "showTicks": false
   },
+  "masks": [],
   "aspects": {
     "16:9": {
       "width": 1920,
@@ -145,7 +146,9 @@
             "borderColor": "#ffb703",
             "borderWidth": 4,
             "outline": false
-          }
+          },
+          "maskId": null,
+          "assetHistory": []
         },
         {
           "nodeId": "shp_img_rule",
@@ -819,7 +822,7 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxovc8qocf4a637c",
+        "runId": "dsg_mxowxg0g0a0d603f",
         "inputVersion": "8e56939a",
         "seed": 4302,
         "layoutKey": "landscapeInfo",

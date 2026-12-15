@@ -3,13 +3,13 @@
   "formatVersion": 1,
   "projectId": "prj_mxosf2mld7804cd5",
   "variantId": "var_mxosf2mv73dfaea8",
-  "revision": 7,
+  "revision": 8,
   "name": "A稿 · 预设基准",
   "presetKey": "myriadArctic",
   "seed": 2026,
   "activeAspect": "3:4",
   "createdAt": "2026-12-15T14:19:07.927Z",
-  "updatedAt": "2026-12-15T15:44:10.332Z",
+  "updatedAt": "2026-12-15T16:23:09.183Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -55,6 +55,7 @@
     "offsetY": 0,
     "showTicks": true
   },
+  "masks": [],
   "aspects": {
     "3:4": {
       "width": 1200,

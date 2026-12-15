@@ -1,0 +1,41 @@
+{
+  "format": "cover-studio.handoff.return",
+  "formatVersion": 1,
+  "handoffId": "hdo_mxowzuuo04774cad",
+  "baseRevision": 1,
+  "baseChecksum": "113f08c7",
+  "source": {
+    "projectId": "prj_mxowzuqq414059b5",
+    "projectName": "协作交接 · 极北雪岛",
+    "variantId": "var_mxowzuu6969bb394",
+    "variantName": "A稿 · 交接样张",
+    "revision": 1,
+    "aspectKey": "3:4",
+    "width": 1200,
+    "height": 1600,
+    "seed": 2026,
+    "presetKey": "myriadArctic"
+  },
+  "createdAt": "2026-12-15T11:00:00.000Z",
+  "author": "外部助手 · 路径错误",
+  "note": "素材路径写到了包外",
+  "changes": [
+    {
+      "nodeId": "txt_title",
+      "fields": {
+        "text": "路径测试"
+      }
+    }
+  ],
+  "nodes": [],
+  "layout": null,
+  "assets": [
+    {
+      "assetId": "ast_bad05",
+      "version": 1,
+      "path": "../../etc/passwd",
+      "mime": "image/png",
+      "filename": "bad.png"
+    }
+  ]
+}

@@ -32,7 +32,7 @@ const DATA_DIR = path.resolve(ROOT, argValue('--data-dir') || process.env.COVER_
 const MAX_JSON_BODY = 8 * 1024 * 1024;
 const MAX_UPLOAD_BODY = 30 * 1024 * 1024;
 
-const store = new PortfolioStore(DATA_DIR);
+const store = new PortfolioStore(DATA_DIR, { rootDir: ROOT });
 await store.init();
 
 const MIME_TYPES = {
@@ -155,6 +155,54 @@ async function handleApi(req, res, segments, urlObj) {
     return true;
   }
 
+  /* ── 阶段 05：交接包 / 回稿 / 采纳 ─────────────────── */
+
+  if (resource === 'projects' && projectId && sub === 'handoffs') {
+    if (!variantId && method === 'POST') {
+      const body = await readJsonBody(req);
+      const result = await store.createHandoff(projectId, body);
+      sendJson(res, 201, result);
+      return true;
+    }
+    if (!variantId && method === 'GET') {
+      sendJson(res, 200, { handoffs: await store.listHandoffs(projectId) });
+      return true;
+    }
+    if (variantId && !action && method === 'GET') {
+      sendJson(res, 200, await store.getHandoff(projectId, variantId));
+      return true;
+    }
+    if (variantId && action === 'returns') {
+      if (method === 'POST') {
+        const body = await readJsonBody(req);
+        const result = await store.addHandoffReturn(projectId, variantId, body);
+        sendJson(res, 201, result);
+        return true;
+      }
+      if (method === 'GET') {
+        sendJson(res, 200, { returns: await store.listHandoffReturns(projectId, variantId) });
+        return true;
+      }
+    }
+    if (variantId && action === 'adoptions' && method === 'POST') {
+      const body = await readJsonBody(req);
+      const record = await store.addHandoffAdoption(projectId, variantId, body);
+      sendJson(res, 201, { adoption: record });
+      return true;
+    }
+  }
+
+  if (resource === 'handoffs' && projectId === 'open-external' && method === 'POST') {
+    const body = await readJsonBody(req);
+    sendJson(res, 200, await store.openExternalPackage(body.dir));
+    return true;
+  }
+
+  if (resource === 'projects' && projectId && sub === 'handoff-returns' && method === 'GET') {
+    sendJson(res, 200, { returns: await store.listHandoffReturns(projectId) });
+    return true;
+  }
+
   if (resource === 'projects' && projectId && sub === 'variants' && !variantId && method === 'POST') {
     const body = await readJsonBody(req);
     if (body.fromVariantId) {
@@ -227,6 +275,17 @@ const server = http.createServer(async (req, res) => {
 
     if (segments[0] === 'media' && (req.method === 'GET' || req.method === 'HEAD')) {
       const media = await store.readMedia(segments[1] || '', segments.slice(2).join('/'));
+      res.writeHead(200, {
+        'Content-Type': media.mime,
+        'Content-Length': media.size,
+        'Cache-Control': 'no-cache',
+      });
+      fs.createReadStream(media.file).pipe(res);
+      return;
+    }
+
+    if (segments[0] === 'media-package' && (req.method === 'GET' || req.method === 'HEAD')) {
+      const media = await store.readPackageMedia(segments[1] || '', segments.slice(2).join('/'));
       res.writeHead(200, {
         'Content-Type': media.mime,
         'Content-Length': media.size,

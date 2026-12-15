@@ -1,0 +1,30 @@
+{
+  "projectId": "prj_mxowv4x1500f1ce4",
+  "name": "极北雪岛 · 自由编辑",
+  "brand": {
+    "name": "大千世界",
+    "badge": "3D",
+    "kicker": "MYRIAD // WORLD",
+    "scanTag": "MYRIAD_FREE_SCAN",
+    "watermark": "MYRIAD"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxowv4x404670948",
+      "name": "02 自由编辑三稿",
+      "presetKey": "myriadArctic",
+      "note": "A 标准字号 / B 小字号 / C 标题锁定",
+      "createdAt": "2026-12-15T16:23:35.848Z"
+    }
+  ],
+  "designRuns": [],
+  "createdAt": "2026-12-15T16:23:35.845Z",
+  "updatedAt": "2026-12-15T16:24:00.820Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

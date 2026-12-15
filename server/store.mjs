@@ -4,6 +4,14 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { normalizeEngine, validateEngine, isSafeId, newId } from '../shared/engine-format.mjs';
+import {
+  RETURN_FORMAT,
+  buildHandoffPackage,
+  normalizePermissions,
+  normalizeReturn,
+  validateHandoffPackage,
+  validateReturn,
+} from '../shared/handoff.mjs';
 
 const REVISION_KEEP = 20;
 const EXT_BY_MIME = {
@@ -239,9 +247,12 @@ function sanitizeDesignRun(run) {
 }
 
 export class PortfolioStore {
-  constructor(dataDir) {
+  constructor(dataDir, options = {}) {
     this.dataDir = path.resolve(dataDir);
     this.projectsDir = path.join(this.dataDir, 'projects');
+    this.rootDir = path.resolve(options.rootDir || process.cwd());
+    // 外部交接目录：只在内存里登记，进程重启即失效（不写入本机绝对路径）
+    this.packageTokens = new Map();
   }
 
   async init() {
@@ -265,6 +276,9 @@ export class PortfolioStore {
     project.projectId = projectId;
     project.releases = Array.isArray(project.releases) ? project.releases : [];
     project.designRuns = Array.isArray(project.designRuns) ? project.designRuns : [];
+    project.handoffs = Array.isArray(project.handoffs) ? project.handoffs : [];
+    project.handoffReturns = Array.isArray(project.handoffReturns) ? project.handoffReturns : [];
+    project.handoffAdoptions = Array.isArray(project.handoffAdoptions) ? project.handoffAdoptions : [];
     return project;
   }
 
@@ -587,5 +601,232 @@ export class PortfolioStore {
   async touchProject(project) {
     project.updatedAt = nowIso();
     await writeJsonAtomic(path.join(this.projectDir(project.projectId), 'project.json'), project);
+  }
+
+  /* ── 阶段 05：交接包 / 回稿 / 采纳记录 ───────────────── */
+
+  handoffsDir(projectId) {
+    return path.join(this.projectDir(projectId), 'handoffs');
+  }
+
+  /** 把一份稿导出成可移动交接目录（handoff.json + FORMAT.md + 仅本稿素材 + 蒙版）。 */
+  async createHandoff(projectId, { variantId, aspectKey = null, permissions = null } = {}) {
+    const project = await this.requireProject(projectId);
+    if (!isSafeId(variantId)) throw new StoreError(400, 'variantId 不合法');
+    const engine = await this.getVariant(projectId, variantId);
+    const handoffId = newId('hdo');
+    const built = buildHandoffPackage({
+      engine,
+      aspectKey: aspectKey || engine.activeAspect,
+      permissions,
+      packageId: handoffId,
+      projectName: project.name,
+    });
+    if (!built) throw new StoreError(400, '该稿件没有可交接的画幅');
+    const errors = validateHandoffPackage(built.handoff);
+    if (errors.length) throw new StoreError(422, errors.join('；'));
+    const dir = path.join(this.handoffsDir(projectId), handoffId);
+    const missingAssets = [];
+    const files = [];
+    for (const asset of built.handoff.assets) {
+      const target = path.join(dir, ...asset.path.split('/'));
+      const sourceBase = asset.builtin ? this.rootDir : this.projectDir(projectId);
+      const source = path.resolve(sourceBase, ...String(asset.sourcePath || '').split('/').filter(Boolean));
+      let copied = false;
+      try {
+        await fs.mkdir(path.dirname(target), { recursive: true });
+        await fs.copyFile(source, target);
+        copied = true;
+        files.push(asset.path);
+      } catch {
+        missingAssets.push(asset.assetId);
+      }
+      if (!copied) asset.missing = true;
+    }
+    for (const mask of built.handoff.masks) {
+      const rel = `masks/${mask.maskId}.json`;
+      await writeJsonAtomic(path.join(dir, ...rel.split('/')), mask);
+      files.push(rel);
+    }
+    // 包内只留相对引用，去掉服务端打包用的 sourcePath，保证整包可搬移
+    const handoff = JSON.parse(JSON.stringify(built.handoff));
+    handoff.assets = handoff.assets.map((asset) => ({
+      assetId: asset.assetId,
+      version: asset.version,
+      path: asset.path,
+      mime: asset.mime,
+      width: asset.width,
+      height: asset.height,
+      builtin: asset.builtin,
+      missing: asset.missing === true,
+    }));
+    handoff.package = { files: [...files], formatDoc: 'FORMAT.md', createdAt: handoff.createdAt };
+    await writeJsonAtomic(path.join(dir, 'handoff.json'), handoff);
+    files.push('handoff.json');
+    try {
+      const doc = await fs.readFile(path.join(this.rootDir, 'docs', 'handoff-format.md'), 'utf8');
+      await writeFileAtomic(path.join(dir, 'FORMAT.md'), doc);
+      files.push('FORMAT.md');
+    } catch {
+      // 格式说明缺失不应阻断交接：handoff.json 自身仍完整
+    }
+    await fs.mkdir(path.join(dir, 'returns'), { recursive: true });
+    const record = {
+      handoffId,
+      variantId,
+      variantName: engine.name || '',
+      revision: engine.revision || 1,
+      aspectKey: handoff.aspect.key,
+      packageId: handoff.packageId,
+      compatible: 'cover-studio.handoff',
+      formatVersion: handoff.formatVersion,
+      checksum: handoff.checksum,
+      createdAt: handoff.createdAt,
+      path: `handoffs/${handoffId}/`,
+      permissions: handoff.permissions,
+      assetCount: handoff.assets.length,
+      maskCount: handoff.masks.length,
+      missingAssets,
+      lockedNodeIds: handoff.structure?.lockedNodeIds || [],
+    };
+    project.handoffs = [...(project.handoffs || []), record].slice(-30);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { handoff, record, files, missingAssets };
+  }
+
+  async listHandoffs(projectId) {
+    const project = await this.requireProject(projectId);
+    return project.handoffs || [];
+  }
+
+  async getHandoff(projectId, handoffId) {
+    if (!isSafeId(handoffId)) throw new StoreError(400, 'handoffId 不合法');
+    const project = await this.requireProject(projectId);
+    const record = (project.handoffs || []).find((item) => item.handoffId === handoffId);
+    const handoff = await readJson(path.join(this.handoffsDir(projectId), handoffId, 'handoff.json'));
+    if (!record || !handoff) throw new StoreError(404, '交接记录不存在');
+    const returns = [];
+    for (const item of (project.handoffReturns || []).filter((entry) => entry.handoffId === handoffId)) {
+      const payload = await readJson(path.join(this.projectDir(projectId), ...item.file.split('/'))).catch(() => null);
+      returns.push({ record: item, returned: payload });
+    }
+    const adoptions = (project.handoffAdoptions || []).filter((item) => item.handoffId === handoffId);
+    return { record, handoff, returns, adoptions };
+  }
+
+  /** 收下外部回稿：先按格式校验，再把文件与摘要写进项目（不触发任何采纳）。 */
+  async addHandoffReturn(projectId, handoffId, { returned, sourceName = '', receivedFrom = '' } = {}) {
+    const { handoff } = await this.getHandoff(projectId, handoffId);
+    const { errors, returned: normalized } = validateReturn(returned, handoff);
+    if (normalized && normalized.format !== RETURN_FORMAT) {
+      errors.push(`回稿必须是 ${RETURN_FORMAT}，当前文件是 ${normalized.format || '未知格式'}`);
+    }
+    if (errors.length) throw new StoreError(422, errors.join('；'));
+    const project = await this.requireProject(projectId);
+    const returnId = newId('ret');
+    const dir = path.join(this.handoffsDir(projectId), handoffId, 'returns');
+    await fs.mkdir(dir, { recursive: true });
+    await writeJsonAtomic(path.join(dir, `${returnId}.json`), normalized);
+    const record = {
+      returnId,
+      handoffId,
+      receivedAt: nowIso(),
+      author: normalized.author || '外部助手',
+      note: normalized.note || '',
+      sourceName: text(sourceName, ''),
+      receivedFrom: text(receivedFrom, ''),
+      baseRevision: normalized.baseRevision,
+      changes: normalized.changes.length,
+      nodes: normalized.nodes.length,
+      layout: normalized.layout ? (normalized.layout.name || '另排一稿') : null,
+      file: `handoffs/${handoffId}/returns/${returnId}.json`,
+    };
+    project.handoffReturns = [...(project.handoffReturns || []), record].slice(-40);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return { record, returned: normalized };
+  }
+
+  async listHandoffReturns(projectId, handoffId = null) {
+    const project = await this.requireProject(projectId);
+    const list = project.handoffReturns || [];
+    return handoffId ? list.filter((item) => item.handoffId === handoffId) : list;
+  }
+
+  /** 采纳记录：记下采纳了哪些项、跳过了什么原因、采纳后稿件修订号。 */
+  async addHandoffAdoption(projectId, handoffId, payload = {}) {
+    await this.getHandoff(projectId, handoffId);
+    const project = await this.requireProject(projectId);
+    const record = {
+      adoptionId: newId('adp'),
+      handoffId,
+      returnId: isSafeId(payload.returnId) ? payload.returnId : null,
+      variantId: isSafeId(payload.variantId) ? payload.variantId : null,
+      revision: Math.round(safeNum(payload.revision, 1, 1e9, 1)),
+      adoptedAt: nowIso(),
+      accepted: (Array.isArray(payload.accepted) ? payload.accepted : []).slice(0, 60).map((item) => ({
+        key: text(item?.key, ''),
+        nodeId: isSafeId(item?.nodeId) ? item.nodeId : null,
+        fields: (Array.isArray(item?.fields) ? item.fields : []).slice(0, 8).map((f) => text(f, 24)),
+      })),
+      skipped: (Array.isArray(payload.skipped) ? payload.skipped : []).slice(0, 60).map((item) => ({
+        key: text(item?.key, ''),
+        status: text(item?.status, ''),
+        reason: text(item?.reason).slice(0, 240),
+      })),
+      newVariantId: isSafeId(payload.newVariantId) ? payload.newVariantId : null,
+      note: text(payload.note).slice(0, 240),
+    };
+    project.handoffAdoptions = [...(project.handoffAdoptions || []), record].slice(-60);
+    project.updatedAt = nowIso();
+    await writeJsonAtomic(path.join(this.projectDir(projectId), 'project.json'), project);
+    return record;
+  }
+
+  async listHandoffAdoptions(projectId) {
+    const project = await this.requireProject(projectId);
+    return project.handoffAdoptions || [];
+  }
+
+  /**
+   * 打开搬到任意位置的外部交接目录（不依赖本机绝对路径的包内引用）。
+   * 只登记目录并返回解析后的 handoff.json；素材通过 /media-package/<token>/... 读取。
+   */
+  async openExternalPackage(dir) {
+    if (typeof dir !== 'string' || !dir.trim()) throw new StoreError(400, '请提供交接目录');
+    const root = path.resolve(dir.trim());
+    const handoff = await readJson(path.join(root, 'handoff.json'));
+    if (!handoff) throw new StoreError(404, `目录里没有 handoff.json：${root}`);
+    const errors = validateHandoffPackage(handoff);
+    if (errors.length) throw new StoreError(422, errors.join('；'));
+    const missing = [];
+    for (const asset of handoff.assets || []) {
+      const target = path.join(root, ...String(asset.path || '').split('/').filter(Boolean));
+      try {
+        const stat = await fs.stat(target);
+        if (!stat.isFile()) missing.push(asset.path);
+      } catch {
+        missing.push(asset.path);
+      }
+    }
+    const token = newId('pkg');
+    this.packageTokens.set(token, { dir: root, packageId: handoff.packageId, at: Date.now() });
+    if (this.packageTokens.size > 12) {
+      const oldest = [...this.packageTokens.entries()].sort((a, b) => a[1].at - b[1].at)[0];
+      if (oldest) this.packageTokens.delete(oldest[0]);
+    }
+    return { token, dir: root, handoff, missing };
+  }
+
+  async readPackageMedia(token, relPath) {
+    const entry = this.packageTokens.get(String(token || ''));
+    if (!entry) throw new StoreError(404, '交接目录会话已失效，请重新打开');
+    const target = resolveInside(entry.dir, relPath);
+    const mime = MIME_BY_EXT[path.extname(target).toLowerCase()];
+    if (!mime) throw new StoreError(404, '媒体文件不存在');
+    const stat = await fs.stat(target).catch(() => null);
+    if (!stat?.isFile()) throw new StoreError(404, '媒体文件不存在');
+    return { file: target, mime, size: stat.size };
   }
 }

@@ -1,0 +1,1139 @@
+{
+  "projectId": "prj_mxowxf9h28a66793",
+  "name": "自动设计 · 极北雪岛",
+  "brand": {
+    "name": "大千世界",
+    "badge": "3D",
+    "kicker": "MYRIAD // WORLD",
+    "scanTag": "MYRIAD_SCAN",
+    "watermark": "MYRIAD"
+  },
+  "personal": {
+    "author": "风之",
+    "authorRole": "INDIE DEV"
+  },
+  "releases": [
+    {
+      "releaseId": "rel_mxowxfaba68ce97c",
+      "name": "自动设计起稿",
+      "presetKey": "",
+      "note": "",
+      "createdAt": "2026-12-15T16:25:22.595Z"
+    }
+  ],
+  "designRuns": [
+    {
+      "runId": "dsg_mxowxf8y188f5a70",
+      "createdAt": "2026-12-15T16:25:22.563Z",
+      "inputVersion": "3fca707f",
+      "seed": 4101,
+      "aspectKey": "3:4",
+      "width": 1200,
+      "height": 1600,
+      "inputSummary": {
+        "title": "极北雪岛",
+        "subtitle": "滑翔 178 米 · 36 位毛绒岛民",
+        "issue": "VOL.09",
+        "date": "",
+        "imageCount": 1,
+        "imageIds": [
+          "myriadAurora"
+        ],
+        "protectRegions": []
+      },
+      "accepted": [
+        {
+          "layoutKey": "mistScene",
+          "familyLabel": "雾面大景",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "fullBleed",
+            "hierarchy": "imageLed"
+          },
+          "description": "全幅雾面大景铺底，底部纸条留白承载主标题。",
+          "tradeoff": "保留最多场景氛围；标题集中在底部纸条，缩小后先看到画面再读标题。",
+          "variantId": "var_mxowxfcxbe53744e",
+          "titleSize": 144,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 144px，字框 586×168px 位于标题区 672×232px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "topBanner",
+          "familyLabel": "顶部标题条",
+          "axes": {
+            "titleRegion": "top",
+            "imageFraming": "band",
+            "hierarchy": "typeLed"
+          },
+          "description": "顶部浅色标题条先读标题，下方整幅图带展开。",
+          "tradeoff": "标题优先、层级清楚；图带高度受标题条挤压，宽幅主体在窄竖画幅更易被裁切。",
+          "variantId": "var_mxowxfel47b4eb6f",
+          "titleSize": 126,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 3 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 126px，字框 517×135px 位于标题区 1068×386px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 顶部标题条」（grp_title），全稿共 7 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeWindow",
+          "familyLabel": "横向图窗",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "window",
+            "hierarchy": "typeLed"
+          },
+          "description": "横向图窗完整收纳宽幅主体，标题独立置于下方暗场。",
+          "tradeoff": "不改动原图取景、最适合宽幅/带主体保护区的截图；画面占比小于全幅。",
+          "variantId": "var_mxowxfffef087fd3",
+          "titleSize": 123,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 6 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 123px，字框 505×133px 位于标题区 1068×133px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 图窗下方独立标题区」（grp_title），全稿共 12 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "infoPartition",
+          "familyLabel": "活动信息分区",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "band",
+            "hierarchy": "infoLed"
+          },
+          "description": "上方图像带 + 下方活动信息分区，期号与日期各占其位。",
+          "tradeoff": "信息最完整、适合活动与版本公告；缺日期时自动收起日期区，整体更偏海报。",
+          "variantId": "var_mxowxfgg55fa71b4",
+          "titleSize": 126,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 126px，字框 514×138px 位于标题区 673×138px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 信息分区主标题」（grp_title），全稿共 11 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "darkHeadline",
+          "familyLabel": "深色大字",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "fullBleed",
+            "hierarchy": "typeLed"
+          },
+          "description": "暗场大字压在图面左侧，主标题成为第一视觉。",
+          "tradeoff": "标题冲击力最强、缩略图辨识度高；压暗后会牺牲部分原图细节。",
+          "variantId": "var_mxowxfhs41ef9311",
+          "titleSize": 222,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 222px，字框 898×226px 位于标题区 998×306px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadAurora）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "未标记主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "layoutKey": "landscapeInfo",
+          "familyLabel": "横版信息构图",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "sideWindow",
+            "hierarchy": "infoLed"
+          },
+          "reasons": [
+            "横版信息构图仅用于横向画幅（宽高比 ≥ 1.3）"
+          ],
+          "checks": []
+        }
+      ],
+      "adjustable": [
+        "切换到 16:9 横版画幅可使用「横版信息构图」",
+        "只有一张截图：所有版式只使用这一张，不补无关截图",
+        "未填写日期：所有版式都不会生成日期区或留空框"
+      ]
+    },
+    {
+      "runId": "dsg_mxowxfjd51cb958f",
+      "createdAt": "2026-12-15T16:25:22.924Z",
+      "inputVersion": "7f1211ae",
+      "seed": 4201,
+      "aspectKey": "3:4",
+      "width": 1200,
+      "height": 1600,
+      "inputSummary": {
+        "title": "极北雪岛",
+        "subtitle": "滑翔 178 米 · 36 位毛绒岛民",
+        "issue": "VOL.09",
+        "date": "",
+        "imageCount": 1,
+        "imageIds": [
+          "myriadGlide"
+        ],
+        "protectRegions": [
+          {
+            "id": "wing",
+            "label": "伞翼",
+            "x": 512,
+            "y": 86,
+            "w": 588,
+            "h": 205,
+            "assetId": null
+          },
+          {
+            "id": "fox",
+            "label": "狐狸",
+            "x": 708,
+            "y": 205,
+            "w": 142,
+            "h": 242,
+            "assetId": null
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "layoutKey": "topBanner",
+          "familyLabel": "顶部标题条",
+          "axes": {
+            "titleRegion": "top",
+            "imageFraming": "band",
+            "hierarchy": "typeLed"
+          },
+          "description": "顶部浅色标题条先读标题，下方整幅图带展开。",
+          "tradeoff": "标题优先、层级清楚；图带高度受标题条挤压，宽幅主体在窄竖画幅更易被裁切。",
+          "variantId": "var_mxowxfkt73627614",
+          "titleSize": 126,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 3 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 126px，字框 517×135px 位于标题区 1068×386px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "伞翼、狐狸 完整位于可见源图 439,0 726×678px 内"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 顶部标题条」（grp_title），全稿共 7 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeWindow",
+          "familyLabel": "横向图窗",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "window",
+            "hierarchy": "typeLed"
+          },
+          "description": "横向图窗完整收纳宽幅主体，标题独立置于下方暗场。",
+          "tradeoff": "不改动原图取景、最适合宽幅/带主体保护区的截图；画面占比小于全幅。",
+          "variantId": "var_mxowxfljfe05358f",
+          "titleSize": 138,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 6 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 138px，字框 565×149px 位于标题区 1068×149px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "伞翼、狐狸 完整位于可见源图 0,0 1588×705px 内"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 图窗下方独立标题区」（grp_title），全稿共 12 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "infoPartition",
+          "familyLabel": "活动信息分区",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "band",
+            "hierarchy": "infoLed"
+          },
+          "description": "上方图像带 + 下方活动信息分区，期号与日期各占其位。",
+          "tradeoff": "信息最完整、适合活动与版本公告；缺日期时自动收起日期区，整体更偏海报。",
+          "variantId": "var_mxowxfmg0adc611d",
+          "titleSize": 126,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 126px，字框 514×138px 位于标题区 673×138px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "伞翼、狐狸 完整位于可见源图 251,0 1105×678px 内"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 信息分区主标题」（grp_title），全稿共 11 个可编辑节点"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "layoutKey": "mistScene",
+          "familyLabel": "雾面大景",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "fullBleed",
+            "hierarchy": "imageLed"
+          },
+          "reasons": [
+            "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 588×361px"
+          ],
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 144px，字框 586×168px 位于标题区 672×232px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": false,
+              "detail": "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 588×361px"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "darkHeadline",
+          "familyLabel": "深色大字",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "fullBleed",
+            "hierarchy": "typeLed"
+          },
+          "reasons": [
+            "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 588×361px",
+            "主体被遮挡：伞翼 × 主标题、伞翼 × 眉标、伞翼 × 副标题、狐狸 × 主标题、狐狸 × 副标题"
+          ],
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1200×1600 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 222px，字框 898×226px 位于标题区 998×306px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": false,
+              "detail": "主体被裁切：伞翼 超出取景（可见源图 529×705px）；取景可见源图仅 529×705px，放不下主体保护区 588×361px"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": false,
+              "detail": "主体被遮挡：伞翼 × 主标题、伞翼 × 眉标、伞翼 × 副标题、狐狸 × 主标题、狐狸 × 副标题"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeInfo",
+          "familyLabel": "横版信息构图",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "sideWindow",
+            "hierarchy": "infoLed"
+          },
+          "reasons": [
+            "横版信息构图仅用于横向画幅（宽高比 ≥ 1.3）"
+          ],
+          "checks": []
+        }
+      ],
+      "adjustable": [
+        "改用「横向图窗」或「活动信息分区」保留完整主体，或缩小主体保护区范围",
+        "切换到 16:9 横版画幅可使用「横版信息构图」",
+        "只有一张截图：所有版式只使用这一张，不补无关截图",
+        "未填写日期：所有版式都不会生成日期区或留空框"
+      ]
+    },
+    {
+      "runId": "dsg_mxowxfnoe5c1fb15",
+      "createdAt": "2026-12-15T16:25:23.085Z",
+      "inputVersion": "d4dd82ce",
+      "seed": 4202,
+      "aspectKey": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "inputSummary": {
+        "title": "极北雪岛",
+        "subtitle": "滑翔 178 米 · 36 位毛绒岛民",
+        "issue": "VOL.09",
+        "date": "",
+        "imageCount": 1,
+        "imageIds": [
+          "myriadGlide"
+        ],
+        "protectRegions": [
+          {
+            "id": "wing",
+            "label": "伞翼",
+            "x": 512,
+            "y": 86,
+            "w": 588,
+            "h": 205,
+            "assetId": null
+          },
+          {
+            "id": "fox",
+            "label": "狐狸",
+            "x": 708,
+            "y": 205,
+            "w": 142,
+            "h": 242,
+            "assetId": null
+          }
+        ]
+      },
+      "accepted": [
+        {
+          "layoutKey": "landscapeWindow",
+          "familyLabel": "横向图窗",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "window",
+            "hierarchy": "typeLed"
+          },
+          "description": "横向图窗完整收纳宽幅主体，标题独立置于下方暗场。",
+          "tradeoff": "不改动原图取景、最适合宽幅/带主体保护区的截图；画面占比小于全幅。",
+          "variantId": "var_mxowxfoc083d2763",
+          "titleSize": 124,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 6 个文字节点均在 1080×1920 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 124px，字框 509×134px 位于标题区 962×134px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "伞翼、狐狸 完整位于可见源图 0,0 1588×705px 内"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 图窗下方独立标题区」（grp_title），全稿共 12 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "infoPartition",
+          "familyLabel": "活动信息分区",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "band",
+            "hierarchy": "infoLed"
+          },
+          "description": "上方图像带 + 下方活动信息分区，期号与日期各占其位。",
+          "tradeoff": "信息最完整、适合活动与版本公告；缺日期时自动收起日期区，整体更偏海报。",
+          "variantId": "var_mxowxfpd31485152",
+          "titleSize": 113,
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 5 个文字节点均在 1080×1920 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 113px，字框 462×124px 位于标题区 606×124px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": true,
+              "detail": "伞翼、狐狸 完整位于可见源图 395,0 829×678px 内"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 信息分区主标题」（grp_title），全稿共 11 个可编辑节点"
+            }
+          ]
+        }
+      ],
+      "rejected": [
+        {
+          "layoutKey": "mistScene",
+          "familyLabel": "雾面大景",
+          "axes": {
+            "titleRegion": "bottom",
+            "imageFraming": "fullBleed",
+            "hierarchy": "imageLed"
+          },
+          "reasons": [
+            "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 588×361px"
+          ],
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1080×1920 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 130px，字框 530×152px 位于标题区 608×224px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": false,
+              "detail": "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 588×361px"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 纸条与留白」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "topBanner",
+          "familyLabel": "顶部标题条",
+          "axes": {
+            "titleRegion": "top",
+            "imageFraming": "band",
+            "hierarchy": "typeLed"
+          },
+          "reasons": [
+            "主体被裁切：伞翼 超出取景（可见源图 567×705px）；取景可见源图仅 567×705px，放不下主体保护区 588×361px"
+          ],
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 3 个文字节点均在 1080×1920 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 113px，字框 465×122px 位于标题区 962×477px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": false,
+              "detail": "主体被裁切：伞翼 超出取景（可见源图 567×705px）；取景可见源图仅 567×705px，放不下主体保护区 588×361px"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": true,
+              "detail": "信息与底板均未覆盖主体保护区"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 顶部标题条」（grp_title），全稿共 7 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "darkHeadline",
+          "familyLabel": "深色大字",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "fullBleed",
+            "hierarchy": "typeLed"
+          },
+          "reasons": [
+            "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 588×361px",
+            "主体被遮挡：伞翼 × 主标题、伞翼 × 眉标、伞翼 × 副标题、伞翼 × 期号、狐狸 × 主标题、狐狸 × 副标题"
+          ],
+          "checks": [
+            {
+              "id": "textBounds",
+              "label": "文字未越界",
+              "ok": true,
+              "detail": "全部 4 个文字节点均在 1080×1920 画幅内"
+            },
+            {
+              "id": "infoOverlap",
+              "label": "必要信息不互相覆盖",
+              "ok": true,
+              "detail": "标题/副标/眉标/期号/日期互不重叠"
+            },
+            {
+              "id": "titleFit",
+              "label": "主标题可读且不溢出",
+              "ok": true,
+              "detail": "主标题 200px，字框 810×204px 位于标题区 895×284px 内"
+            },
+            {
+              "id": "datePolicy",
+              "label": "日期区随输入增删",
+              "ok": true,
+              "detail": "输入无日期：未生成日期文字与日期区，不留空框"
+            },
+            {
+              "id": "imagePolicy",
+              "label": "只使用输入图片",
+              "ok": true,
+              "detail": "使用 1 个图片图层，全部来自输入（myriadGlide）"
+            },
+            {
+              "id": "subjectVisible",
+              "label": "主体保护区完整入镜",
+              "ok": false,
+              "detail": "主体被裁切：伞翼 超出取景（可见源图 397×705px）；取景可见源图仅 397×705px，放不下主体保护区 588×361px"
+            },
+            {
+              "id": "subjectOccluded",
+              "label": "主体不被信息/底板遮挡",
+              "ok": false,
+              "detail": "主体被遮挡：伞翼 × 主标题、伞翼 × 眉标、伞翼 × 副标题、伞翼 × 期号、狐狸 × 主标题、狐狸 × 副标题"
+            },
+            {
+              "id": "editableGroup",
+              "label": "可编辑标题组",
+              "ok": true,
+              "detail": "标题属于分组「标题组 · 深色大字」（grp_title），全稿共 9 个可编辑节点"
+            }
+          ]
+        },
+        {
+          "layoutKey": "landscapeInfo",
+          "familyLabel": "横版信息构图",
+          "axes": {
+            "titleRegion": "left",
+            "imageFraming": "sideWindow",
+            "hierarchy": "infoLed"
+          },
+          "reasons": [
+            "横版信息构图仅用于横向画幅（宽高比 ≥ 1.3）"
+          ],
+          "checks": []
+        }
+      ],
+      "adjustable": [
+        "改用「横向图窗」或「活动信息分区」保留完整主体，或缩小主体保护区范围",
+        "切换到 16:9 横版画幅可使用「横版信息构图」",
+        "只有一张截图：所有版式只使用这一张，不补无关截图",
+        "未填写日期：所有版式都不会生成日期区或留空框"
+      ]
+    }
+  ],
+  "createdAt": "2026-12-15T16:25:22.565Z",
+  "updatedAt": "2026-12-15T16:25:23.144Z",
+  "handoffs": [],
+  "handoffReturns": [],
+  "handoffAdoptions": []
+}

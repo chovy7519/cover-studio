@@ -19,6 +19,17 @@ import {
 import { editorApi, initEditor } from './editor.js';
 import { initSelectionPanel } from './editor-panel.js';
 import { initDesignWorkbench } from './design-workbench.js';
+import { initHandoffPanel } from './collab.js';
+import { initMaskEditor } from './mask-editor.js';
+import {
+  artTextToEditable,
+  createImportedNode,
+  guessImportRole,
+  IMPORT_ROLE_LABELS,
+  linkArtText,
+  replaceAssetKeepTransform,
+  restorePreviousAsset,
+} from '../shared/imports.mjs';
 import { ensureLayersForFlat, legacyFlatToLayers } from './layers-build.js';
 import {
   boot,
@@ -34,6 +45,7 @@ import {
   saveNow,
   switchAspect,
   uploadAsset,
+  uploadAssetFromDataUrl,
 } from './persistence.js';
 import { initPortfolioPanel } from './portfolio.js';
 
@@ -56,11 +68,14 @@ const resources = {
   images: {},
   avatar: null,
   logos: {},
+  masks: {},
 };
 
 let panel = null;
 let selectionPanel = null;
 let designWorkbench = null;
+let handoffPanel = null;
+let maskEditor = null;
 let suppressDirty = true;
 let editorReady = false;
 let viewZoom = 1;
@@ -107,6 +122,39 @@ function annotateLayers(layers, seed) {
   return next;
 }
 
+function syncMaskResources(masks) {
+  if (!Array.isArray(masks)) return;
+  resources.masks = {};
+  for (const mask of masks) {
+    if (mask?.maskId) resources.masks[mask.maskId] = mask;
+  }
+}
+
+// 艺术字：正文改了就把「需更新」标记同步到工程里（标记本身不算排版改动，不进撤销栈）
+let artTextSyncing = false;
+function syncArtTextFlags() {
+  if (artTextSyncing) return;
+  const layers = state.layers || [];
+  if (!layers.some((node) => node.type === 'image' && node.artText?.sourceNodeId)) return;
+  const byId = new Map(layers.map((node) => [node.nodeId, node]));
+  let changed = false;
+  const next = layers.map((node) => {
+    if (node.type !== 'image' || !node.artText?.sourceNodeId) return node;
+    const source = byId.get(node.artText.sourceNodeId);
+    if (!source) return node;
+    const stale = String(source.text ?? '') !== String(node.artText.sourceText ?? '');
+    if (stale === node.artText.stale) return node;
+    changed = true;
+    return { ...node, artText: { ...node.artText, stale } };
+  });
+  if (!changed) return;
+  artTextSyncing = true;
+  state.layers = next;
+  markDirty();
+  selectionPanel?.refreshDynamic?.();
+  artTextSyncing = false;
+}
+
 function renderNow() {
   const compare = state._compareLegacy === true;
   const previewLayers = !compare && editorReady ? editorApi.getPreviewLayers?.() : null;
@@ -121,6 +169,7 @@ function renderNow() {
     const chip = document.getElementById('editorChip');
     if (chip) chip.textContent = compare ? '旧版对照中' : editorApi.getChipText();
   }
+  syncArtTextFlags();
 }
 
 function updateDraftChip() {
@@ -669,6 +718,11 @@ window.coverStudio = {
   save() {
     return saveNow();
   },
+  async setCanvasSize(width, height) {
+    await switchAspect(Number(width), Number(height));
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    return { width: state.width, height: state.height, aspectKey: getActiveDraft().aspectKey };
+  },
   getDraftInfo() {
     return getActiveDraft();
   },
@@ -764,6 +818,9 @@ window.coverStudio = {
     convertCurrentToLayers();
     return true;
   },
+  importAsset(options) {
+    return importExternalAsset(options || {});
+  },
   setViewZoom(value) {
     return setViewZoom(value);
   },
@@ -839,7 +896,11 @@ async function renderEngineCanvas(engine) {
     images: { ...resources.images },
     avatar: resources.avatar,
     logos: { ...resources.logos },
+    masks: { ...resources.masks },
   };
+  for (const mask of engine.masks || []) {
+    if (mask?.maskId) tempResources.masks[mask.maskId] = mask;
+  }
   await loadEngineAssets(engine, {
     resources: tempResources,
     loadImage,
@@ -858,6 +919,65 @@ async function loadAssetImage(asset) {
   const img = await loadImage(url);
   if (img) resources.images[assetRuntimeKey(asset.assetId, asset.version)] = img;
   return img;
+}
+
+/** 阶段 05：导入外部独立素材（贴纸 / 印章 / 边框 / 纹理 / 艺术字）为可编辑图层。 */
+async function importExternalAsset({ file = null, dataUrl = null, filename = '', role = 'sticker', artTextSource = null } = {}) {
+  const flat = state;
+  let asset = null;
+  if (file) asset = await uploadAsset(file, { kind: 'upload' });
+  else if (dataUrl) asset = await uploadAssetFromDataUrl(dataUrl, { filename: filename || 'import.png' });
+  else throw new Error('缺少素材内容');
+  await loadAssetImage(asset);
+  const img = resources.images[assetRuntimeKey(asset.assetId, asset.version)];
+  const naturalW = img?.naturalWidth || asset.width || 400;
+  const naturalH = img?.naturalHeight || asset.height || 400;
+  const maxW = Math.max(80, Math.round(flat.width * 0.5));
+  const scale = Math.min(1, maxW / Math.max(1, naturalW));
+  const w = Math.round(naturalW * scale);
+  const h = Math.round(naturalH * scale);
+  let sourceNodeId = artTextSource?.nodeId || null;
+  let sourceText = artTextSource?.text || '';
+  if (role === 'arttext' && !sourceNodeId) {
+    const source =
+      (flat.layers || []).find((node) => node.type === 'text' && node.role === 'title') ||
+      (flat.layers || []).find((node) => node.type === 'text');
+    sourceNodeId = source?.nodeId || null;
+    sourceText = source?.text || '';
+  }
+  const node = createImportedNode({
+    assetId: asset.assetId,
+    version: asset.version,
+    role,
+    name: `${IMPORT_ROLE_LABELS[role] || '外部素材'} · ${filename || file?.name || asset.assetId}`,
+    x: Math.round((flat.width - w) / 2),
+    y: Math.round((flat.height - h) / 2),
+    w,
+    h,
+    artText: role === 'arttext' ? { sourceNodeId, sourceText } : null,
+  });
+  if (!node) throw new Error('素材 ID 不合法');
+  editorApi.mutateLayers(`导入${IMPORT_ROLE_LABELS[role] || '外部素材'}`, (layers) => [...layers, node]);
+  editorApi.selectNode(node.nodeId);
+  showNotice(`已导入${IMPORT_ROLE_LABELS[role] || '外部素材'}：${filename || file?.name || asset.assetId}`, 'info');
+  return node;
+}
+
+function wireImportAsset() {
+  const input = document.getElementById('importUpload');
+  const roleSelect = document.getElementById('importRole');
+  if (!input) return;
+  input.onchange = async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      const role = roleSelect?.value || guessImportRole(file.name, file.type);
+      await importExternalAsset({ file, filename: file.name, role });
+    } catch (err) {
+      showNotice(`导入外部素材失败：${err.message}`, 'error');
+    }
+  };
 }
 
 function attachEditor() {
@@ -900,6 +1020,7 @@ function attachEditor() {
       if (Array.isArray(state.layers) && state.layers.length) {
         state.layers = annotateLayers(state.layers, state.seed);
       }
+      syncMaskResources(state.masks);
       syncAllUI();
       if (editorReady) {
         editorApi.reset();
@@ -932,6 +1053,13 @@ function attachEditor() {
 
   panel = initPortfolioPanel({ root: portfolioPanel });
   attachEditor();
+  maskEditor = initMaskEditor({
+    getFlat: () => state,
+    resources,
+    showNotice,
+    markDirty,
+    modal: document.getElementById('maskModal'),
+  });
   selectionPanel = initSelectionPanel({
     container: selectionPanelEl,
     modal: syncModal,
@@ -940,6 +1068,58 @@ function attachEditor() {
     getAssetCatalog: () => [...builtinCatalog(), ...uploadedCatalog()],
     showNotice,
     refreshPortfolio,
+    onMaskAction(action, node) {
+      if (action === 'open') {
+        maskEditor.open(node.nodeId);
+        return;
+      }
+      if (action === 'foreground') {
+        const result = maskEditor.createForeground(node.nodeId);
+        if (result.ok) {
+          showNotice(`已生成蒙版前景「${node.name} · 蒙版前景」，主体会遮住其后面的文字`, 'info');
+          editorApi.selectNode(result.nodeId);
+        } else {
+          showNotice(result.reason || '生成蒙版前景失败', 'error');
+        }
+        return;
+      }
+      if (action === 'remove') {
+        const result = maskEditor.removeMask(node.nodeId);
+        showNotice(result.maskId ? `已移除蒙版 ${result.maskId}` : '该图层没有蒙版', 'info');
+      }
+    },
+    onMaskFile(node, file) {
+      maskEditor.open(node.nodeId);
+      maskEditor.importGrayFile(file).then((result) => {
+        if (result.ok) showNotice(`已导入灰度蒙版（覆盖率 ${Math.round(result.mask.coverage * 100)}%），确认后点「应用到图层」`, 'info');
+        else showNotice(`蒙版与原图不符：${result.issues.join('；')}，请重新选择`, 'error');
+      });
+    },
+    onImageAction(action, node) {
+      if (action === 'asset-restore') {
+        editorApi.mutateLayers('回退素材版本', (layers) => restorePreviousAsset(layers, node.nodeId));
+        showNotice('已回到上一个素材版本，变换与层级保持不变', 'info');
+        return;
+      }
+      if (action === 'arttext-link') {
+        const source = editorApi.getSelectedNodes().find((item) => item.type === 'text')
+          || (state.layers || []).find((item) => item.type === 'text' && item.role === 'title')
+          || (state.layers || []).find((item) => item.type === 'text');
+        if (!source) {
+          showNotice('没有可关联的文字图层', 'error');
+          return;
+        }
+        editorApi.mutateLayers('关联艺术字原文', (layers) =>
+          linkArtText(layers, node.nodeId, { sourceNodeId: source.nodeId, sourceText: source.text })
+        );
+        showNotice(`艺术字已关联「${source.name}」的原文，改字后会标记需更新`, 'info');
+        return;
+      }
+      if (action === 'arttext-editable') {
+        editorApi.mutateLayers('艺术字转可编辑文字', (layers) => artTextToEditable(layers, node.nodeId).layers);
+        showNotice('已临时转为可编辑文字，位置与尺寸保持不变', 'info');
+      }
+    },
   });
   designWorkbench = initDesignWorkbench({
     getFlat: () => state,
@@ -954,6 +1134,17 @@ function attachEditor() {
   });
   window.coverStudio.design = designWorkbench;
   document.getElementById('autoDesignBtn').onclick = () => designWorkbench.open();
+  handoffPanel = initHandoffPanel({
+    host: document.getElementById('handoffBody'),
+    modal: document.getElementById('handoffModal'),
+    getFlat: () => state,
+    getCtx: () => measureCtx(),
+    showNotice,
+  });
+  window.coverStudio.handoff = handoffPanel;
+  window.coverStudio.mask = maskEditor;
+  document.getElementById('handoffBtn').onclick = () => handoffPanel.open();
+  wireImportAsset();
   appRoot.classList.add('pf-open');
 
   const params = new URLSearchParams(location.search);

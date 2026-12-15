@@ -1,6 +1,7 @@
 // 阶段 02/03：图层树渲染（与旧版整版渲染并行，供对照）
 // 文字统一走 text-render.js 的测量与字效管线；阶段 03 新增浅色雾面 / 深色纸条等形状主题。
 import { buildTree, worldMatrixOf } from '../shared/layers.mjs';
+import { decodeMask } from '../shared/mask.mjs';
 import { assetRuntimeKey } from '../shared/engine-format.mjs';
 import {
   layoutText,
@@ -98,18 +99,16 @@ function drawWatermark(ctx, node, state) {
   ctx.restore();
 }
 
-function drawImageNode(ctx, node, resources) {
-  const style = node.style || {};
-  const w = node.transform.w;
-  const h = node.transform.h;
-  const img = resolveImage(node, resources);
+function paintImageNode(ctx, node, img, w, h, style, { applyAlpha = true, applyFilters = true } = {}) {
+  if (applyAlpha) ctx.globalAlpha *= Number(style.opacity ?? 1);
   ctx.save();
-  ctx.globalAlpha *= Number(style.opacity ?? 1);
-  const filters = [];
-  if (Number(style.brightness) !== 1 && style.brightness !== undefined) filters.push(`brightness(${style.brightness})`);
-  if (Number(style.contrast) !== 1 && style.contrast !== undefined) filters.push(`contrast(${style.contrast})`);
-  if (Number(style.saturation) !== 1 && style.saturation !== undefined) filters.push(`saturate(${style.saturation})`);
-  if (filters.length) ctx.filter = filters.join(' ');
+  if (applyFilters) {
+    const filters = [];
+    if (Number(style.brightness) !== 1 && style.brightness !== undefined) filters.push(`brightness(${style.brightness})`);
+    if (Number(style.contrast) !== 1 && style.contrast !== undefined) filters.push(`contrast(${style.contrast})`);
+    if (Number(style.saturation) !== 1 && style.saturation !== undefined) filters.push(`saturate(${style.saturation})`);
+    if (filters.length) ctx.filter = filters.join(' ');
+  }
   const flipH = style.flipH ? -1 : 1;
   const flipV = style.flipV ? -1 : 1;
 
@@ -161,6 +160,94 @@ function drawImageNode(ctx, node, resources) {
     ctx.textBaseline = 'middle';
     ctx.fillText('缺图', w / 2, h / 2);
   }
+  ctx.restore();
+}
+
+/** 把蒙版按与图片完全相同的裁切变换铺到目标上下文（图片与蒙版共用裁切）。 */
+function paintMaskInto(ctx, node, maskCanvas, w, h, style, imgW, imgH) {
+  const srcW = Math.max(1, Number(imgW) || maskCanvas.width);
+  const srcH = Math.max(1, Number(imgH) || maskCanvas.height);
+  // 蒙版与图片使用同一套取景公式（尺寸取原图像素，而不是蒙版网格），保证边缘严丝合缝
+  if (style.fit === 'contain') {
+    const s = Math.min(w / srcW, h / srcH) * (Number(style.zoom) || 1);
+    const dw = srcW * s;
+    const dh = srcH * s;
+    ctx.save();
+    ctx.translate(w / 2, h / 2);
+    ctx.scale(style.flipH ? -1 : 1, style.flipV ? -1 : 1);
+    ctx.drawImage(maskCanvas, -dw / 2, -dh / 2, dw, dh);
+    ctx.restore();
+    return;
+  }
+  const zoom = Number(style.zoom) || 1;
+  const base = Math.max(w / srcW, h / srcH) * zoom;
+  const dw = srcW * base;
+  const dh = srcH * base;
+  const dx = (w - dw) * Number(style.offsetX ?? 0.5);
+  const dy = (h - dh) * Number(style.offsetY ?? 0.5);
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.scale(style.flipH ? -1 : 1, style.flipV ? -1 : 1);
+  ctx.drawImage(maskCanvas, dx - w / 2, dy - h / 2, dw, dh);
+  ctx.restore();
+}
+
+function maskCanvasFor(resources, mask) {
+  if (!mask) return null;
+  const key = `${mask.maskId}:${mask.gridWidth}x${mask.gridHeight}:${mask.runs?.length || 0}`;
+  const cache = resources._maskCanvasCache || (resources._maskCanvasCache = new Map());
+  if (cache.has(key)) return cache.get(key);
+  const gw = Math.max(1, Math.round(Number(mask.gridWidth) || 1));
+  const gh = Math.max(1, Math.round(Number(mask.gridHeight) || 1));
+  const canvasEl = document.createElement('canvas');
+  canvasEl.width = gw;
+  canvasEl.height = gh;
+  const mctx = canvasEl.getContext('2d');
+  const imageData = mctx.createImageData(gw, gh);
+  const cells = decodeMask(mask);
+  for (let i = 0; i < cells.length; i += 1) {
+    const value = cells[i] ? 255 : 0;
+    imageData.data[i * 4] = 255;
+    imageData.data[i * 4 + 1] = 255;
+    imageData.data[i * 4 + 2] = 255;
+    imageData.data[i * 4 + 3] = value;
+  }
+  mctx.putImageData(imageData, 0, 0);
+  cache.set(key, canvasEl);
+  return canvasEl;
+}
+
+function drawImageNode(ctx, node, resources) {
+  const style = node.style || {};
+  const w = node.transform.w;
+  const h = node.transform.h;
+  const img = resolveImage(node, resources);
+  const mask = node.maskId ? resources.masks?.[node.maskId] : null;
+  const maskCanvas = mask ? maskCanvasFor(resources, mask) : null;
+
+  if (!maskCanvas || !img?.naturalWidth) {
+    ctx.save();
+    paintImageNode(ctx, node, img, w, h, style);
+    ctx.restore();
+  } else {
+    // 蒙版前景：先把图片画进缓冲，再用蒙版做 destination-in，最后整块贴上画面，
+    // 因此只有蒙版内的原图像素会盖住下层文字，蒙版外与字外区域完全不受影响。
+    const bw = Math.max(1, Math.round(w));
+    const bh = Math.max(1, Math.round(h));
+    const buffer = document.createElement('canvas');
+    buffer.width = bw;
+    buffer.height = bh;
+    const bctx = buffer.getContext('2d');
+    paintImageNode(bctx, node, img, bw, bh, style, { applyAlpha: false, applyFilters: true });
+    bctx.globalCompositeOperation = 'destination-in';
+    paintMaskInto(bctx, node, maskCanvas, bw, bh, style, img.naturalWidth, img.naturalHeight);
+    bctx.globalCompositeOperation = 'source-over';
+    ctx.save();
+    ctx.globalAlpha *= Number(style.opacity ?? 1);
+    ctx.drawImage(buffer, 0, 0, w, h);
+    ctx.restore();
+  }
+
   if (style.borderWidth && style.borderWidth > 0) {
     ctx.save();
     ctx.strokeStyle = style.borderColor || '#ffffff';
@@ -170,7 +257,6 @@ function drawImageNode(ctx, node, resources) {
     ctx.stroke();
     ctx.restore();
   }
-  ctx.restore();
 }
 
 function drawShapeNode(ctx, node, state) {

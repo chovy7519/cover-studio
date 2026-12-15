@@ -531,8 +531,7 @@ export async function recordDesignRun(projectId, run) {
   return res.run;
 }
 
-export async function uploadAsset(file, { kind = 'upload', assetId } = {}) {
-  if (!draft.engine) {
+export async function uploadAsset(file, { kind = 'upload', assetId } = {}) {  if (!draft.engine) {
     const created = await ensureDraft();
     if (!created) throw new Error('尚未创建作品集稿件');
   }
@@ -553,6 +552,62 @@ export async function uploadAsset(file, { kind = 'upload', assetId } = {}) {
     }
     throw new Error(message);
   }
+  const { asset } = await res.json();
+  registerAsset(asset);
+  return asset;
+}
+
+/* ── 阶段 05：交接包 / 回稿 / 采纳 ─────────────────────── */
+
+export async function createHandoff({ variantId, aspectKey, permissions }) {
+  const info = getActiveDraft();
+  if (!info.projectId || !info.variantId) throw new Error('当前稿尚未保存到作品集，无法交接');
+  return api(`/api/projects/${info.projectId}/handoffs`, {
+    method: 'POST',
+    body: { variantId: variantId || info.variantId, aspectKey, permissions },
+  });
+}
+
+export async function fetchHandoffs(projectId) {
+  const info = getActiveDraft();
+  const pid = projectId || info.projectId;
+  if (!pid) return [];
+  const res = await api(`/api/projects/${pid}/handoffs`);
+  return res.handoffs || [];
+}
+
+export async function fetchHandoff(projectId, handoffId) {
+  return api(`/api/projects/${projectId}/handoffs/${handoffId}`);
+}
+
+export async function uploadHandoffReturn(projectId, handoffId, { returned, sourceName = '' }) {
+  return api(`/api/projects/${projectId}/handoffs/${handoffId}/returns`, {
+    method: 'POST',
+    body: { returned, sourceName },
+  });
+}
+
+export async function recordHandoffAdoption(projectId, handoffId, payload) {
+  return api(`/api/projects/${projectId}/handoffs/${handoffId}/adoptions`, { method: 'POST', body: payload });
+}
+
+export async function openExternalHandoff(dir) {
+  return api('/api/handoffs/open-external', { method: 'POST', body: { dir } });
+}
+
+/** 回稿自带的新素材（data URL）→ 作品集素材版本。 */
+export async function uploadAssetFromDataUrl(dataUrl, { filename = 'returned.png', assetId, kind = 'upload' } = {}) {
+  const info = getActiveDraft();
+  if (!info.projectId) throw new Error('尚未创建作品集稿件');
+  const blob = await (await fetch(dataUrl)).blob();
+  const qs = new URLSearchParams({ kind, filename });
+  if (assetId) qs.set('assetId', assetId);
+  const res = await fetch(`/api/projects/${info.projectId}/assets?${qs.toString()}`, {
+    method: 'POST',
+    headers: { 'Content-Type': blob.type || 'image/png' },
+    body: blob,
+  });
+  if (!res.ok) throw new Error(`素材上传失败（HTTP ${res.status}）`);
   const { asset } = await res.json();
   registerAsset(asset);
   return asset;

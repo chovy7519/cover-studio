@@ -1,0 +1,1050 @@
+{
+  "format": "cover-studio.handoff",
+  "formatVersion": 1,
+  "packageId": "hdo_mxowzxns6190320c",
+  "createdAt": "2026-12-15T16:27:19.720Z",
+  "source": {
+    "projectId": "prj_mxowzuqq414059b5",
+    "projectName": "协作交接 · 极北雪岛",
+    "variantId": "var_mxowzuu6969bb394",
+    "variantName": "A稿 · 交接样张",
+    "revision": 2,
+    "aspectKey": "3:4",
+    "width": 1200,
+    "height": 1600,
+    "seed": 2026,
+    "presetKey": "myriadArctic"
+  },
+  "permissions": {
+    "fields": [
+      "text",
+      "style",
+      "transform",
+      "asset",
+      "mask"
+    ],
+    "allowedNodeIds": [
+      "shp_post"
+    ],
+    "allowAllNodes": false,
+    "allowNewNodes": false,
+    "allowNewLayout": false,
+    "note": "外部助手请在授权范围内修改；锁定项与范围外的改动会在工坊里被拦下。"
+  },
+  "aspect": {
+    "key": "3:4",
+    "width": 1200,
+    "height": 1600
+  },
+  "checksum": "c7c9a63b",
+  "structure": {
+    "order": [
+      "img_bg",
+      "img_texture",
+      "shp_scrim",
+      "img_frame",
+      "img_art",
+      "grp_titles",
+      "txt_kicker",
+      "txt_title",
+      "txt_stamp",
+      "shp_post",
+      "img_sticker",
+      "grp_logo",
+      "img_logo",
+      "txt_logo"
+    ],
+    "groups": [
+      {
+        "nodeId": "grp_titles",
+        "name": "标题组",
+        "parentId": null,
+        "locked": false
+      },
+      {
+        "nodeId": "grp_logo",
+        "name": "标志组（锁定）",
+        "parentId": null,
+        "locked": true
+      }
+    ],
+    "lockedNodeIds": [
+      "txt_stamp",
+      "grp_logo",
+      "img_logo",
+      "txt_logo"
+    ]
+  },
+  "layers": [
+    {
+      "nodeId": "img_bg",
+      "parentId": null,
+      "type": "image",
+      "role": "background",
+      "name": "原图 · 高空滑翔",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 1600,
+        "rotate": 0
+      },
+      "assetId": "myriadGlide",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1.04,
+        "offsetY": 0.42,
+        "offsetX": 0.5,
+        "fit": "cover",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 1,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": []
+    },
+    {
+      "nodeId": "img_texture",
+      "parentId": null,
+      "type": "image",
+      "role": "texture",
+      "name": "纹理 · 斜线噪点",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 0,
+        "y": 0,
+        "w": 1200,
+        "h": 1600,
+        "rotate": 0
+      },
+      "assetId": "ast_texture05",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1,
+        "offsetY": 0.5,
+        "offsetX": 0.5,
+        "fit": "cover",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 0.22,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": []
+    },
+    {
+      "nodeId": "shp_scrim",
+      "parentId": null,
+      "type": "shape",
+      "role": "scrim",
+      "name": "底部暗幕",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 0,
+        "y": 880,
+        "w": 1200,
+        "h": 720,
+        "rotate": 0
+      },
+      "text": "",
+      "style": {
+        "kind": "veil",
+        "theme": "darkScrim",
+        "fill": "#0b1220",
+        "fillRef": null,
+        "opacity": 1,
+        "radius": 0,
+        "stroke": null,
+        "strokeRef": null,
+        "strokeWidth": 0,
+        "dashed": false,
+        "lineHeight": 0.72,
+        "shadow": null,
+        "shadowBlur": 24,
+        "shadowY": 10,
+        "textColor": "#1f2937",
+        "textSize": 22,
+        "rotate": 0
+      }
+    },
+    {
+      "nodeId": "img_frame",
+      "parentId": null,
+      "type": "image",
+      "role": "frame",
+      "name": "外部边框 · 双线角标",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 40,
+        "y": 40,
+        "w": 1120,
+        "h": 1520,
+        "rotate": 0
+      },
+      "assetId": "ast_frame05",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1,
+        "offsetY": 0.5,
+        "offsetX": 0.5,
+        "fit": "contain",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 0.95,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": []
+    },
+    {
+      "nodeId": "img_art",
+      "parentId": null,
+      "type": "image",
+      "role": "arttext",
+      "name": "外部艺术字 · 极北雪岛",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 96,
+        "y": 936,
+        "w": 300,
+        "h": 94,
+        "rotate": 0
+      },
+      "assetId": "ast_art05",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1,
+        "offsetY": 0.5,
+        "offsetX": 0.5,
+        "fit": "contain",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 1,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": [],
+      "artText": {
+        "sourceNodeId": "txt_title",
+        "sourceText": "极北雪岛",
+        "stale": false,
+        "createdAt": "2026-12-15T10:00:00.000Z"
+      }
+    },
+    {
+      "nodeId": "grp_titles",
+      "parentId": null,
+      "type": "group",
+      "role": "group",
+      "name": "标题组",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 96,
+        "y": 1150,
+        "w": 780,
+        "h": 260,
+        "rotate": 0
+      },
+      "style": {}
+    },
+    {
+      "nodeId": "txt_kicker",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "kicker",
+      "name": "眉标",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 104,
+        "y": 1152,
+        "w": 316,
+        "h": 43,
+        "rotate": 0
+      },
+      "text": "MYRIAD // GLIDE",
+      "style": {
+        "font": "mono",
+        "scaleX": 1,
+        "scaleY": 1,
+        "skew": 0,
+        "vertical": false,
+        "stagger": 0,
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "fxSeed": null,
+        "plateId": null,
+        "platePadX": 32,
+        "platePadY": 24,
+        "fx": {
+          "gradient": {
+            "on": false,
+            "from": "#ffd166",
+            "to": "#ff4d6d",
+            "angle": 0
+          },
+          "halftone": {
+            "on": false,
+            "color": "#ffffff",
+            "size": 10,
+            "angle": 45
+          },
+          "scan": {
+            "on": false,
+            "color": "#0b1220",
+            "gap": 8,
+            "thickness": 3,
+            "angle": 0
+          },
+          "ink": {
+            "on": false,
+            "strength": 0.55
+          },
+          "knockout": {
+            "on": false,
+            "shape": "band",
+            "size": 28,
+            "pos": 50,
+            "angle": 0
+          },
+          "stroke": {
+            "on": false,
+            "color": "#0b1220",
+            "width": 6,
+            "mode": "outside"
+          }
+        },
+        "size": 30,
+        "weight": 800,
+        "color": "#7fe7d9",
+        "colorRef": null,
+        "align": "left",
+        "valign": "top",
+        "letterSpacing": 4,
+        "lineHeight": 1.15,
+        "bg": null,
+        "bgRef": null,
+        "bgRadius": 0,
+        "bgPadX": 0,
+        "bgPadY": 0,
+        "bgStripe": null,
+        "shadow": null,
+        "shadowBlur": 0,
+        "shadowY": 0,
+        "opacity": 1
+      },
+      "measure": {
+        "width": 285,
+        "height": 38.5,
+        "lines": 1,
+        "manualBreaks": 0,
+        "wrapped": false,
+        "emptyTrimmed": false,
+        "vertical": false,
+        "missingFont": false,
+        "fontKey": "mono",
+        "fallbackKey": null,
+        "fxSeed": 523411,
+        "overflow": false
+      },
+      "overflow": false
+    },
+    {
+      "nodeId": "txt_title",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "title",
+      "name": "主标题",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 96,
+        "y": 1206,
+        "w": 548,
+        "h": 153,
+        "rotate": 0
+      },
+      "text": "极北雪岛",
+      "style": {
+        "font": "display",
+        "scaleX": 1,
+        "scaleY": 1,
+        "skew": 0,
+        "vertical": false,
+        "stagger": 0,
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "fxSeed": null,
+        "plateId": null,
+        "platePadX": 32,
+        "platePadY": 24,
+        "fx": {
+          "gradient": {
+            "on": false,
+            "from": "#ffd166",
+            "to": "#ff4d6d",
+            "angle": 0
+          },
+          "halftone": {
+            "on": false,
+            "color": "#ffffff",
+            "size": 10,
+            "angle": 45
+          },
+          "scan": {
+            "on": false,
+            "color": "#0b1220",
+            "gap": 8,
+            "thickness": 3,
+            "angle": 0
+          },
+          "ink": {
+            "on": false,
+            "strength": 0.55
+          },
+          "knockout": {
+            "on": false,
+            "shape": "band",
+            "size": 28,
+            "pos": 50,
+            "angle": 0
+          },
+          "stroke": {
+            "on": false,
+            "color": "#0b1220",
+            "width": 6,
+            "mode": "outside"
+          }
+        },
+        "size": 132,
+        "weight": 900,
+        "color": "#f8fafc",
+        "colorRef": null,
+        "align": "left",
+        "valign": "top",
+        "letterSpacing": 4,
+        "lineHeight": 1.1,
+        "bg": null,
+        "bgRef": null,
+        "bgRadius": 0,
+        "bgPadX": 0,
+        "bgPadY": 0,
+        "bgStripe": null,
+        "shadow": null,
+        "shadowBlur": 0,
+        "shadowY": 0,
+        "opacity": 1
+      },
+      "measure": {
+        "width": 544,
+        "height": 149.2,
+        "lines": 1,
+        "manualBreaks": 0,
+        "wrapped": false,
+        "emptyTrimmed": false,
+        "vertical": false,
+        "missingFont": false,
+        "fontKey": "display",
+        "fallbackKey": null,
+        "fxSeed": 453702,
+        "overflow": false
+      },
+      "overflow": false
+    },
+    {
+      "nodeId": "txt_stamp",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "stamp",
+      "name": "年份标（锁定）",
+      "visible": true,
+      "locked": true,
+      "transform": {
+        "x": 104,
+        "y": 1382,
+        "w": 98,
+        "h": 43,
+        "rotate": 0
+      },
+      "text": "2026",
+      "style": {
+        "font": "mono",
+        "scaleX": 1,
+        "scaleY": 1,
+        "skew": 0,
+        "vertical": false,
+        "stagger": 0,
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "fxSeed": null,
+        "plateId": null,
+        "platePadX": 32,
+        "platePadY": 24,
+        "fx": {
+          "gradient": {
+            "on": false,
+            "from": "#ffd166",
+            "to": "#ff4d6d",
+            "angle": 0
+          },
+          "halftone": {
+            "on": false,
+            "color": "#ffffff",
+            "size": 10,
+            "angle": 45
+          },
+          "scan": {
+            "on": false,
+            "color": "#0b1220",
+            "gap": 8,
+            "thickness": 3,
+            "angle": 0
+          },
+          "ink": {
+            "on": false,
+            "strength": 0.55
+          },
+          "knockout": {
+            "on": false,
+            "shape": "band",
+            "size": 28,
+            "pos": 50,
+            "angle": 0
+          },
+          "stroke": {
+            "on": false,
+            "color": "#0b1220",
+            "width": 6,
+            "mode": "outside"
+          }
+        },
+        "size": 30,
+        "weight": 800,
+        "color": "#cbd5e1",
+        "colorRef": null,
+        "align": "left",
+        "valign": "top",
+        "letterSpacing": 6,
+        "lineHeight": 1.15,
+        "bg": null,
+        "bgRef": null,
+        "bgRadius": 0,
+        "bgPadX": 0,
+        "bgPadY": 0,
+        "bgStripe": null,
+        "shadow": null,
+        "shadowBlur": 0,
+        "shadowY": 0,
+        "opacity": 1
+      },
+      "measure": {
+        "width": 82,
+        "height": 38.5,
+        "lines": 1,
+        "manualBreaks": 0,
+        "wrapped": false,
+        "emptyTrimmed": false,
+        "vertical": false,
+        "missingFont": false,
+        "fontKey": "mono",
+        "fallbackKey": null,
+        "fxSeed": 797340,
+        "overflow": false
+      },
+      "overflow": false
+    },
+    {
+      "nodeId": "shp_post",
+      "parentId": null,
+      "type": "shape",
+      "role": "postmark",
+      "name": "雪山邮戳",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 880,
+        "y": 140,
+        "w": 200,
+        "h": 200,
+        "rotate": -8
+      },
+      "text": "雪山·邮戳",
+      "style": {
+        "kind": "postmark",
+        "theme": "darkScrim",
+        "fill": "#0b1220",
+        "fillRef": null,
+        "opacity": 1,
+        "radius": 0,
+        "stroke": "#dc2626",
+        "strokeRef": null,
+        "strokeWidth": 5,
+        "dashed": false,
+        "lineHeight": 0.72,
+        "shadow": null,
+        "shadowBlur": 24,
+        "shadowY": 10,
+        "textColor": "#f8fafc",
+        "textSize": 26,
+        "rotate": 0
+      }
+    },
+    {
+      "nodeId": "img_sticker",
+      "parentId": null,
+      "type": "image",
+      "role": "sticker",
+      "name": "外部贴纸 · 加号",
+      "visible": true,
+      "locked": false,
+      "transform": {
+        "x": 992,
+        "y": 1032,
+        "w": 148,
+        "h": 148,
+        "rotate": 0
+      },
+      "assetId": "ast_sticker05",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1,
+        "offsetY": 0.5,
+        "offsetX": 0.5,
+        "fit": "contain",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 1,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": []
+    },
+    {
+      "nodeId": "grp_logo",
+      "parentId": null,
+      "type": "group",
+      "role": "group",
+      "name": "标志组（锁定）",
+      "visible": true,
+      "locked": true,
+      "transform": {
+        "x": 96,
+        "y": 1452,
+        "w": 420,
+        "h": 120,
+        "rotate": 0
+      },
+      "style": {}
+    },
+    {
+      "nodeId": "img_logo",
+      "parentId": "grp_logo",
+      "type": "image",
+      "role": "logo",
+      "name": "品牌标志",
+      "visible": true,
+      "locked": true,
+      "transform": {
+        "x": 96,
+        "y": 1452,
+        "w": 110,
+        "h": 110,
+        "rotate": 0
+      },
+      "assetId": "logo_trae",
+      "version": 1,
+      "builtinId": null,
+      "style": {
+        "zoom": 1,
+        "offsetY": 0.5,
+        "offsetX": 0.5,
+        "fit": "contain",
+        "flipH": false,
+        "flipV": false,
+        "brightness": 1,
+        "contrast": 1,
+        "saturation": 1,
+        "opacity": 1,
+        "radius": 0,
+        "borderColor": null,
+        "borderWidth": 0,
+        "outline": false
+      },
+      "maskId": null,
+      "assetHistory": []
+    },
+    {
+      "nodeId": "txt_logo",
+      "parentId": "grp_logo",
+      "type": "text",
+      "role": "logo-text",
+      "name": "品牌名（锁定）",
+      "visible": true,
+      "locked": true,
+      "transform": {
+        "x": 224,
+        "y": 1478,
+        "w": 180,
+        "h": 54,
+        "rotate": 0
+      },
+      "text": "大千世界",
+      "style": {
+        "font": "display",
+        "scaleX": 1,
+        "scaleY": 1,
+        "skew": 0,
+        "vertical": false,
+        "stagger": 0,
+        "maxWidth": 0,
+        "maxHeight": 0,
+        "fxSeed": null,
+        "plateId": null,
+        "platePadX": 32,
+        "platePadY": 24,
+        "fx": {
+          "gradient": {
+            "on": false,
+            "from": "#ffd166",
+            "to": "#ff4d6d",
+            "angle": 0
+          },
+          "halftone": {
+            "on": false,
+            "color": "#ffffff",
+            "size": 10,
+            "angle": 45
+          },
+          "scan": {
+            "on": false,
+            "color": "#0b1220",
+            "gap": 8,
+            "thickness": 3,
+            "angle": 0
+          },
+          "ink": {
+            "on": false,
+            "strength": 0.55
+          },
+          "knockout": {
+            "on": false,
+            "shape": "band",
+            "size": 28,
+            "pos": 50,
+            "angle": 0
+          },
+          "stroke": {
+            "on": false,
+            "color": "#0b1220",
+            "width": 6,
+            "mode": "outside"
+          }
+        },
+        "size": 40,
+        "weight": 900,
+        "color": "#f8fafc",
+        "colorRef": null,
+        "align": "left",
+        "valign": "top",
+        "letterSpacing": 4,
+        "lineHeight": 1.15,
+        "bg": null,
+        "bgRef": null,
+        "bgRadius": 0,
+        "bgPadX": 0,
+        "bgPadY": 0,
+        "bgStripe": null,
+        "shadow": null,
+        "shadowBlur": 0,
+        "shadowY": 0,
+        "opacity": 1
+      },
+      "measure": {
+        "width": 176,
+        "height": 50,
+        "lines": 1,
+        "manualBreaks": 0,
+        "wrapped": false,
+        "emptyTrimmed": false,
+        "vertical": false,
+        "missingFont": false,
+        "fontKey": "display",
+        "fallbackKey": null,
+        "fxSeed": 780913,
+        "overflow": false
+      },
+      "overflow": false
+    }
+  ],
+  "layerSummary": [
+    {
+      "nodeId": "img_bg",
+      "parentId": null,
+      "type": "image",
+      "role": "background",
+      "name": "原图 · 高空滑翔",
+      "locked": false,
+      "visible": true,
+      "assetId": "myriadGlide",
+      "version": 1
+    },
+    {
+      "nodeId": "img_texture",
+      "parentId": null,
+      "type": "image",
+      "role": "texture",
+      "name": "纹理 · 斜线噪点",
+      "locked": false,
+      "visible": true,
+      "assetId": "ast_texture05",
+      "version": 1
+    },
+    {
+      "nodeId": "shp_scrim",
+      "parentId": null,
+      "type": "shape",
+      "role": "scrim",
+      "name": "底部暗幕",
+      "locked": false,
+      "visible": true
+    },
+    {
+      "nodeId": "img_frame",
+      "parentId": null,
+      "type": "image",
+      "role": "frame",
+      "name": "外部边框 · 双线角标",
+      "locked": false,
+      "visible": true,
+      "assetId": "ast_frame05",
+      "version": 1
+    },
+    {
+      "nodeId": "img_art",
+      "parentId": null,
+      "type": "image",
+      "role": "arttext",
+      "name": "外部艺术字 · 极北雪岛",
+      "locked": false,
+      "visible": true,
+      "assetId": "ast_art05",
+      "version": 1
+    },
+    {
+      "nodeId": "grp_titles",
+      "parentId": null,
+      "type": "group",
+      "role": "group",
+      "name": "标题组",
+      "locked": false,
+      "visible": true
+    },
+    {
+      "nodeId": "txt_kicker",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "kicker",
+      "name": "眉标",
+      "locked": false,
+      "visible": true,
+      "text": "MYRIAD // GLIDE",
+      "font": "mono",
+      "size": 30
+    },
+    {
+      "nodeId": "txt_title",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "title",
+      "name": "主标题",
+      "locked": false,
+      "visible": true,
+      "text": "极北雪岛",
+      "font": "display",
+      "size": 132
+    },
+    {
+      "nodeId": "txt_stamp",
+      "parentId": "grp_titles",
+      "type": "text",
+      "role": "stamp",
+      "name": "年份标（锁定）",
+      "locked": true,
+      "visible": true,
+      "text": "2026",
+      "font": "mono",
+      "size": 30
+    },
+    {
+      "nodeId": "shp_post",
+      "parentId": null,
+      "type": "shape",
+      "role": "postmark",
+      "name": "雪山邮戳",
+      "locked": false,
+      "visible": true
+    },
+    {
+      "nodeId": "img_sticker",
+      "parentId": null,
+      "type": "image",
+      "role": "sticker",
+      "name": "外部贴纸 · 加号",
+      "locked": false,
+      "visible": true,
+      "assetId": "ast_sticker05",
+      "version": 1
+    },
+    {
+      "nodeId": "grp_logo",
+      "parentId": null,
+      "type": "group",
+      "role": "group",
+      "name": "标志组（锁定）",
+      "locked": true,
+      "visible": true
+    },
+    {
+      "nodeId": "img_logo",
+      "parentId": "grp_logo",
+      "type": "image",
+      "role": "logo",
+      "name": "品牌标志",
+      "locked": true,
+      "visible": true,
+      "assetId": "logo_trae",
+      "version": 1
+    },
+    {
+      "nodeId": "txt_logo",
+      "parentId": "grp_logo",
+      "type": "text",
+      "role": "logo-text",
+      "name": "品牌名（锁定）",
+      "locked": true,
+      "visible": true,
+      "text": "大千世界",
+      "font": "display",
+      "size": 40
+    }
+  ],
+  "assets": [
+    {
+      "assetId": "myriadGlide",
+      "version": 1,
+      "path": "assets/myriadGlide/v1.png",
+      "mime": "image/png",
+      "width": 1588,
+      "height": 705,
+      "builtin": true,
+      "missing": false
+    },
+    {
+      "assetId": "ast_texture05",
+      "version": 1,
+      "path": "assets/ast_texture05/v1.png",
+      "mime": "image/png",
+      "width": 600,
+      "height": 800,
+      "builtin": false,
+      "missing": false
+    },
+    {
+      "assetId": "ast_frame05",
+      "version": 1,
+      "path": "assets/ast_frame05/v1.png",
+      "mime": "image/png",
+      "width": 1080,
+      "height": 1440,
+      "builtin": false,
+      "missing": false
+    },
+    {
+      "assetId": "ast_art05",
+      "version": 1,
+      "path": "assets/ast_art05/v1.png",
+      "mime": "image/png",
+      "width": 640,
+      "height": 200,
+      "builtin": false,
+      "missing": false
+    },
+    {
+      "assetId": "ast_sticker05",
+      "version": 1,
+      "path": "assets/ast_sticker05/v1.png",
+      "mime": "image/png",
+      "width": 240,
+      "height": 240,
+      "builtin": false,
+      "missing": false
+    },
+    {
+      "assetId": "logo_trae",
+      "version": 1,
+      "path": "assets/logo_trae/v1.svg",
+      "mime": "image/svg+xml",
+      "width": 0,
+      "height": 0,
+      "builtin": true,
+      "missing": false
+    }
+  ],
+  "masks": [],
+  "avatar": null,
+  "package": {
+    "files": [
+      "assets/myriadGlide/v1.png",
+      "assets/ast_texture05/v1.png",
+      "assets/ast_frame05/v1.png",
+      "assets/ast_art05/v1.png",
+      "assets/ast_sticker05/v1.png",
+      "assets/logo_trae/v1.svg"
+    ],
+    "formatDoc": "FORMAT.md",
+    "createdAt": "2026-12-15T16:27:19.720Z"
+  }
+}

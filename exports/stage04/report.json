@@ -1,6 +1,6 @@
 {
   "stage": "04 自动设计与候选稿比较",
-  "ranAt": "2026-12-15T15:40:57.357Z",
+  "ranAt": "2026-12-15T16:25:26.169Z",
   "environment": {
     "browser": "Chrome/157.0.8103.38",
     "chromePath": "/opt/google/chrome/chrome",
@@ -384,13 +384,13 @@
   ],
   "evidence": {
     "auroraCompare": {
-      "runId": "dsg_mxovc26rb63b5436",
+      "runId": "dsg_mxowx9nv09bab29f",
       "inputVersion": "0f7b0b09",
       "seed": 5101,
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxovc2bd0aa21cc7",
+          "variantId": "var_mxowx9s4a1615de1",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "fullBleed",
@@ -399,7 +399,7 @@
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxovc2cvac751e9a",
+          "variantId": "var_mxowx9tb4f400794",
           "axes": {
             "titleRegion": "top",
             "imageFraming": "band",
@@ -408,7 +408,7 @@
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc2dk3847143d",
+          "variantId": "var_mxowx9u17e3cad83",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "window",
@@ -417,7 +417,7 @@
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc2eka97b3023",
+          "variantId": "var_mxowx9uy6fde7add",
           "axes": {
             "titleRegion": "bottom",
             "imageFraming": "band",
@@ -426,7 +426,7 @@
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxovc2fu8987fcf5",
+          "variantId": "var_mxowx9w69c06fa0e",
           "axes": {
             "titleRegion": "left",
             "imageFraming": "fullBleed",
@@ -438,7 +438,7 @@
     },
     "auroraRuns": [
       {
-        "runId": "dsg_mxovc26rb63b5436",
+        "runId": "dsg_mxowx9nv09bab29f",
         "inputVersion": "0f7b0b09",
         "seed": 5101,
         "aspectKey": "3:4",
@@ -450,7 +450,7 @@
         ]
       },
       {
-        "runId": "dsg_mxovc3sq509dacc0",
+        "runId": "dsg_mxowxb5j3b59b801",
         "inputVersion": "0f7b0b09",
         "seed": 5102,
         "aspectKey": "3:4",
@@ -462,7 +462,7 @@
         ]
       },
       {
-        "runId": "dsg_mxovc423061c9c34",
+        "runId": "dsg_mxowxbe042776881",
         "inputVersion": "a3f8a3ed",
         "seed": 5103,
         "aspectKey": "9:16",
@@ -476,19 +476,19 @@
     ],
     "auroraVariantCount": 15,
     "glide34": {
-      "runId": "dsg_mxovc4hfa04c9cc2",
+      "runId": "dsg_mxowxbts7fddb086",
       "accepted": [
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxovc4jzd1e0a708"
+          "variantId": "var_mxowxbwe2d7c9037"
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc4kpe8eaf594"
+          "variantId": "var_mxowxbx5c0b8beef"
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc4llfc47d221"
+          "variantId": "var_mxowxby2d0bcb4bb"
         }
       ],
       "rejected": [
@@ -514,15 +514,15 @@
       ]
     },
     "glide916": {
-      "runId": "dsg_mxovc4w38614abb5",
+      "runId": "dsg_mxowxc57e18ef785",
       "accepted": [
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc4wnc8e8beba"
+          "variantId": "var_mxowxc5uf9150e8e"
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc4xm63a90314"
+          "variantId": "var_mxowxc6ubc6f9a9b"
         }
       ],
       "rejected": [
@@ -554,7 +554,7 @@
       ]
     },
     "impossible": {
-      "runId": "dsg_mxovc5enf18d2bd8",
+      "runId": "dsg_mxowxcoe0a0ac45f",
       "rejected": [
         {
           "layoutKey": "mistScene",
@@ -607,75 +607,75 @@
       ]
     },
     "bowlingDate": {
-      "runId": "dsg_mxovc5lq91aa5eff",
+      "runId": "dsg_mxowxcvne685e48b",
       "inputVersion": "f32baa9e",
       "seed": 5301,
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxovc5p04b6ec6f6",
+          "variantId": "var_mxowxczaacf23199",
           "titleSize": 130
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxovc5qa669a3488",
+          "variantId": "var_mxowxd0i847fca85",
           "titleSize": 108
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc5qvce6d9f6d",
+          "variantId": "var_mxowxd14964d08e1",
           "titleSize": 124
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc5ru51379874",
+          "variantId": "var_mxowxd1z5f43cd9a",
           "titleSize": 108
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxovc5t87f071cf8",
+          "variantId": "var_mxowxd39bbdbc63a",
           "titleSize": 173
         },
         {
           "layoutKey": "landscapeInfo",
-          "variantId": "var_mxovc5tt0612a9d4",
+          "variantId": "var_mxowxd3sb3dfd0db",
           "titleSize": 175
         }
       ]
     },
     "bowlingNoDate": {
-      "runId": "dsg_mxovc6db9602853f",
+      "runId": "dsg_mxowxdlzbdc12626",
       "inputVersion": "8e56939a",
       "seed": 5302,
       "accepted": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxovc6emd9dbc4c3",
+          "variantId": "var_mxowxdnj2e6bb902",
           "titleSize": 130
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxovc6g0348109f8",
+          "variantId": "var_mxowxdoz1459d230",
           "titleSize": 108
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc6gmd462dc84",
+          "variantId": "var_mxowxdpjea5afe98",
           "titleSize": 124
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc6hh8199a259",
+          "variantId": "var_mxowxdqd108d358c",
           "titleSize": 108
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxovc6ip8a639920",
+          "variantId": "var_mxowxdrjdcd9a2b0",
           "titleSize": 173
         },
         {
           "layoutKey": "landscapeInfo",
-          "variantId": "var_mxovc6j4ecfc6b6b",
+          "variantId": "var_mxowxds12c30b3cf",
           "titleSize": 175
         }
       ],
@@ -698,11 +698,11 @@
     "mainRemovedOldSamples": 2,
     "deliveredAurora": {
       "project": "自动设计 · 极北雪岛",
-      "projectId": "prj_mxovc81r47897785",
+      "projectId": "prj_mxowxf9h28a66793",
       "variants": [
         {
           "layoutKey": "mistScene",
-          "variantId": "var_mxovc85305426551",
+          "variantId": "var_mxowxfcxbe53744e",
           "name": "3:4 · 雾面大景 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -712,7 +712,7 @@
         },
         {
           "layoutKey": "topBanner",
-          "variantId": "var_mxovc86fe679a89f",
+          "variantId": "var_mxowxfel47b4eb6f",
           "name": "3:4 · 顶部标题条 · 3fca / 4101",
           "axes": {
             "titleRegion": "top",
@@ -722,7 +722,7 @@
         },
         {
           "layoutKey": "landscapeWindow",
-          "variantId": "var_mxovc874d4efd90a",
+          "variantId": "var_mxowxfffef087fd3",
           "name": "3:4 · 横向图窗 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -732,7 +732,7 @@
         },
         {
           "layoutKey": "infoPartition",
-          "variantId": "var_mxovc87za3661837",
+          "variantId": "var_mxowxfgg55fa71b4",
           "name": "3:4 · 活动信息分区 · 3fca / 4101",
           "axes": {
             "titleRegion": "bottom",
@@ -742,7 +742,7 @@
         },
         {
           "layoutKey": "darkHeadline",
-          "variantId": "var_mxovc8998ba519bf",
+          "variantId": "var_mxowxfhs41ef9311",
           "name": "3:4 · 深色大字 · 3fca / 4101",
           "axes": {
             "titleRegion": "left",
@@ -752,7 +752,7 @@
         }
       ],
       "run": {
-        "runId": "dsg_mxovc81378735440",
+        "runId": "dsg_mxowxf8y188f5a70",
         "inputVersion": "3fca707f",
         "seed": 4101
       },
@@ -782,28 +782,28 @@
     },
     "deliveredGlide": {
       "3x4": {
-        "projectId": "prj_mxovc81r47897785",
-        "runId": "dsg_mxovc8ambda0a0b5",
+        "projectId": "prj_mxowxf9h28a66793",
+        "runId": "dsg_mxowxfjd51cb958f",
         "inputVersion": "7f1211ae",
         "seed": 4201,
         "variants": [
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxovc8c0967971cb",
+            "variantId": "var_mxowxfkt73627614",
             "name": "3:4 · 顶部标题条 · 7f12 / 4201"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxovc8cvd4580d46",
+            "variantId": "var_mxowxfljfe05358f",
             "name": "3:4 · 横向图窗 · 7f12 / 4201"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxovc8dq51b45b0c",
+            "variantId": "var_mxowxfmg0adc611d",
             "name": "3:4 · 活动信息分区 · 7f12 / 4201"
           }
         ],
-        "chosenVariantId": "var_mxovc8cvd4580d46",
+        "chosenVariantId": "var_mxowxfljfe05358f",
         "mappedRegions": [
           {
             "label": "伞翼",
@@ -981,23 +981,23 @@
         ]
       },
       "9x16": {
-        "projectId": "prj_mxovc81r47897785",
-        "runId": "dsg_mxovc8f151948645",
+        "projectId": "prj_mxowxf9h28a66793",
+        "runId": "dsg_mxowxfnoe5c1fb15",
         "inputVersion": "d4dd82ce",
         "seed": 4202,
         "variants": [
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxovc8fo58f502c2",
+            "variantId": "var_mxowxfoc083d2763",
             "name": "9:16 · 横向图窗 · d4dd / 4202"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxovc8gp327e41c7",
+            "variantId": "var_mxowxfpd31485152",
             "name": "9:16 · 活动信息分区 · d4dd / 4202"
           }
         ],
-        "chosenVariantId": "var_mxovc8fo58f502c2",
+        "chosenVariantId": "var_mxowxfoc083d2763",
         "mappedRegions": [
           {
             "label": "伞翼",
@@ -1239,40 +1239,40 @@
     },
     "deliveredBowling": {
       "date": {
-        "runId": "dsg_mxovc8hwf5aee5a6",
+        "runId": "dsg_mxowxfqwbe0138db",
         "inputVersion": "f32baa9e",
         "seed": 4301,
-        "chosenVariantId": "var_mxovc8owa3f75f73",
+        "chosenVariantId": "var_mxowxfyt06c6849b",
         "chosenLayout": "landscapeInfo",
         "variants": [
           {
             "layoutKey": "mistScene",
-            "variantId": "var_mxovc8ke1ce7abad",
+            "variantId": "var_mxowxfu40330b64b",
             "name": "16:9 · 雾面大景 · f32b / 4301"
           },
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxovc8ll5667ca13",
+            "variantId": "var_mxowxfvbb1abae82",
             "name": "16:9 · 顶部标题条 · f32b / 4301"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxovc8m6f29c8be8",
+            "variantId": "var_mxowxfw15c47427e",
             "name": "16:9 · 横向图窗 · f32b / 4301"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxovc8n2d6c2c603",
+            "variantId": "var_mxowxfx1e71c52f4",
             "name": "16:9 · 活动信息分区 · f32b / 4301"
           },
           {
             "layoutKey": "darkHeadline",
-            "variantId": "var_mxovc8oa62e7e9a6",
+            "variantId": "var_mxowxfyb76775d99",
             "name": "16:9 · 深色大字 · f32b / 4301"
           },
           {
             "layoutKey": "landscapeInfo",
-            "variantId": "var_mxovc8owa3f75f73",
+            "variantId": "var_mxowxfyt06c6849b",
             "name": "16:9 · 横版信息构图 · f32b / 4301"
           }
         ],
@@ -1301,40 +1301,40 @@
         "dateValue": "2026.12.20"
       },
       "nodate": {
-        "runId": "dsg_mxovc8qocf4a637c",
+        "runId": "dsg_mxowxg0g0a0d603f",
         "inputVersion": "8e56939a",
         "seed": 4302,
-        "chosenVariantId": "var_mxovc8wl2ae3d988",
+        "chosenVariantId": "var_mxowxg62970b8a82",
         "chosenLayout": "landscapeInfo",
         "variants": [
           {
             "layoutKey": "mistScene",
-            "variantId": "var_mxovc8s76d43a937",
+            "variantId": "var_mxowxg1q08cabf3c",
             "name": "16:9 · 雾面大景 · 8e56 / 4302"
           },
           {
             "layoutKey": "topBanner",
-            "variantId": "var_mxovc8tk86ac30f1",
+            "variantId": "var_mxowxg3168d76fdb",
             "name": "16:9 · 顶部标题条 · 8e56 / 4302"
           },
           {
             "layoutKey": "landscapeWindow",
-            "variantId": "var_mxovc8u39c06a092",
+            "variantId": "var_mxowxg3i77099124",
             "name": "16:9 · 横向图窗 · 8e56 / 4302"
           },
           {
             "layoutKey": "infoPartition",
-            "variantId": "var_mxovc8uxc97e31a9",
+            "variantId": "var_mxowxg4bfa23ef69",
             "name": "16:9 · 活动信息分区 · 8e56 / 4302"
           },
           {
             "layoutKey": "darkHeadline",
-            "variantId": "var_mxovc8w5d018b46e",
+            "variantId": "var_mxowxg5k9de690d7",
             "name": "16:9 · 深色大字 · 8e56 / 4302"
           },
           {
             "layoutKey": "landscapeInfo",
-            "variantId": "var_mxovc8wl2ae3d988",
+            "variantId": "var_mxowxg62970b8a82",
             "name": "16:9 · 横版信息构图 · 8e56 / 4302"
           }
         ],
@@ -1366,12 +1366,12 @@
     "mainPortfolio": {
       "projects": [
         {
-          "projectId": "prj_mxovc81r47897785",
+          "projectId": "prj_mxowxf9h28a66793",
           "name": "自动设计 · 极北雪岛",
           "variants": 10,
           "runs": [
             {
-              "runId": "dsg_mxovc81378735440",
+              "runId": "dsg_mxowxf8y188f5a70",
               "inputVersion": "3fca707f",
               "seed": 4101,
               "aspectKey": "3:4",
@@ -1379,7 +1379,7 @@
               "rejected": 1
             },
             {
-              "runId": "dsg_mxovc8ambda0a0b5",
+              "runId": "dsg_mxowxfjd51cb958f",
               "inputVersion": "7f1211ae",
               "seed": 4201,
               "aspectKey": "3:4",
@@ -1387,7 +1387,7 @@
               "rejected": 3
             },
             {
-              "runId": "dsg_mxovc8f151948645",
+              "runId": "dsg_mxowxfnoe5c1fb15",
               "inputVersion": "d4dd82ce",
               "seed": 4202,
               "aspectKey": "9:16",
@@ -1397,12 +1397,12 @@
           ]
         },
         {
-          "projectId": "prj_mxovc8i999db5074",
+          "projectId": "prj_mxowxfro66476aa5",
           "name": "自动设计 · 保龄横版",
           "variants": 12,
           "runs": [
             {
-              "runId": "dsg_mxovc8hwf5aee5a6",
+              "runId": "dsg_mxowxfqwbe0138db",
               "inputVersion": "f32baa9e",
               "seed": 4301,
               "aspectKey": "16:9",
@@ -1410,7 +1410,7 @@
               "rejected": 0
             },
             {
-              "runId": "dsg_mxovc8qocf4a637c",
+              "runId": "dsg_mxowxg0g0a0d603f",
               "inputVersion": "8e56939a",
               "seed": 4302,
               "aspectKey": "16:9",
@@ -1427,52 +1427,52 @@
     {
       "file": "app-stage04-compare-aurora.png",
       "kind": "browser-screenshot",
-      "bytes": 727318
+      "bytes": 730012
     },
     {
       "file": "app-stage04-large.png",
       "kind": "browser-screenshot",
-      "bytes": 720121
+      "bytes": 722518
     },
     {
       "file": "app-stage04-edit.png",
       "kind": "browser-screenshot",
-      "bytes": 699650
+      "bytes": 703303
     },
     {
       "file": "app-stage04-compare-916.png",
       "kind": "browser-screenshot",
-      "bytes": 813849
+      "bytes": 816499
     },
     {
       "file": "app-stage04-compare-glide34.png",
       "kind": "browser-screenshot",
-      "bytes": 550329
+      "bytes": 552281
     },
     {
       "file": "app-stage04-compare-glide916.png",
       "kind": "browser-screenshot",
-      "bytes": 432705
+      "bytes": 434922
     },
     {
       "file": "app-stage04-no-qualified.png",
       "kind": "browser-screenshot",
-      "bytes": 355851
+      "bytes": 358195
     },
     {
       "file": "app-stage04-compare-bowldate.png",
       "kind": "browser-screenshot",
-      "bytes": 559291
+      "bytes": 561816
     },
     {
       "file": "app-stage04-compare-bowl-nodate.png",
       "kind": "browser-screenshot",
-      "bytes": 553971
+      "bytes": 556428
     },
     {
       "file": "app-stage04-reopened.png",
       "kind": "browser-screenshot",
-      "bytes": 552865
+      "bytes": 555659
     },
     {
       "file": "极光3x4-雾面大景.png",
@@ -1512,7 +1512,7 @@
     {
       "file": "极光3x4-选中稿-工程.json",
       "kind": "application/json",
-      "bytes": 22363
+      "bytes": 22434
     },
     {
       "file": "滑翔3x4-候选对照.png",
@@ -1559,7 +1559,7 @@
     {
       "file": "滑翔9x16-选中稿-工程.json",
       "kind": "application/json",
-      "bytes": 28735
+      "bytes": 28806
     },
     {
       "file": "保龄16x9-含日期-候选对照.png",
@@ -1606,7 +1606,7 @@
     {
       "file": "保龄16x9-无日期-选中稿-工程.json",
       "kind": "application/json",
-      "bytes": 25368
+      "bytes": 25439
     },
     {
       "file": "保龄16x9-日期增删对照.png",

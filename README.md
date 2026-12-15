@@ -11,17 +11,20 @@ cd /Users/chovy/Documents/02-创造/00-创作资产库/cover-studio
 npm run dev                    # 默认启动在 http://127.0.0.1:4177/
 node server.mjs --port 4180    # 或指定其他端口
 node server.mjs --data-dir /path/to/portfolio   # 指定作品集数据目录（默认 ./portfolio）
-npm run check                  # 语法检查 + 阶段 01/02/03/04 Node 自动验收
+npm run check                  # 语法检查 + 阶段 01/02/03/04/05 Node 自动验收
 npm run test:browser           # 阶段 01 无头 Chrome 实测：作品集、保存重开、重启恢复、缺图重试
 npm run test:browser:stage02   # 阶段 02 无头 Chrome 实测：图层编辑、拆组、锁定、跨稿同步
 npm run test:browser:stage03   # 阶段 03 无头 Chrome 实测：排印、六种字效、底板与溢出、缺字体、重开恢复与交付
 npm run test:browser:stage04   # 阶段 04 无头 Chrome 实测：自动设计比较页、保护主体、日期增删、240px、重排追加与交付
+npm run test:browser:stage05   # 阶段 05 无头 Chrome 实测：交接包往返、六类回稿、蒙版手修、整体发布链路与交付
 npm run test:stage03           # 阶段 03 纯 Node 验收：字体解析、参数规范化、底板联动、溢出、落盘
 npm run test:stage04           # 阶段 04 纯 Node 验收：输入筛选、版式去重、保护区数学、日期策略、落盘恢复
+npm run test:stage05           # 阶段 05 纯 Node 验收：交接包格式、差异判定、蒙版编解码、外部素材与回稿校验
 npm run seed:stage01           # 重建阶段 01 样例作品集（极北雪岛 / 爪爪网球）
 npm run seed:stage02           # 重建阶段 02 三稿样例（A 标准标题 / B 小字号 / C 锁定标题）
 npm run seed:stage03           # 重建阶段 03 标题样张三稿（A 标题样张 / B 缺字体 / C 锁定短底板）
 npm run seed:stage04           # 重建阶段 04 自动设计样例（极北雪岛多构图 / 保龄横版日期增删）
+npm run seed:stage05           # 重建阶段 05 协作交接样例（三稿 + 固定交接包 + 九份回稿样本）
 ```
 
 打开浏览器访问 `http://127.0.0.1:4177/`，也可通过 `?preset=<key>` 直达某个预设副本（例如 `http://127.0.0.1:4177/?preset=myriadArctic`），或用 `?variant=<projectId>:<variantId>` 直达某份已保存稿件。
@@ -46,6 +49,7 @@ portfolio/projects/<projectId>/
 ├── project.json                  # 项目名称、项目品牌、个人标志、发布记录
 ├── assets/<assetId>/meta.json    # 素材版本清单（assetId + version + 相对路径 + 尺寸）
 ├── assets/<assetId>/v1.png       # 上传图 / 头像副本，按版本递增
+├── handoffs/<handoffId>/         # 阶段 05 交接包：handoff.json、assets/、masks/、returns/、FORMAT.md
 └── variants/<variantId>/
     ├── draft.json                # 最近一次成功保存的工程 JSON
     ├── revisions/r0001.json      # 历史修订（保留最近 20 份）
@@ -71,6 +75,12 @@ portfolio/projects/<projectId>/
 | GET / PUT / PATCH | `/api/projects/:pid/variants/:vid` | 读取 / 保存（revision 递增）/ 重命名稿件 |
 | POST | `/api/projects/:pid/assets?kind=upload\|avatar` | 上传图片或头像副本，追加素材版本 |
 | GET | `/media/:pid/...` | 读取素材与缩略图（拒绝工程 JSON 与越界路径） |
+| POST / GET | `/api/projects/:pid/handoffs` | 阶段 05：导出交接包（写 `handoffs/<hid>/`）/ 列出交接记录 |
+| GET | `/api/projects/:pid/handoffs/:hid` | 读取交接记录、包内回稿与采纳记录 |
+| POST / GET | `/api/projects/:pid/handoffs/:hid/returns` | 存档回稿（校验失败返回 422）/ 列出回稿 |
+| POST / GET | `/api/projects/:pid/handoffs/:hid/adoptions` | 记录 / 列出采纳结果 |
+| POST | `/api/handoffs/open-external` | 打开搬移到任意目录的交接包，返回一次性令牌与缺失素材清单 |
+| GET | `/media-package/:token/...` | 经令牌读取包内素材（仅白名单扩展名、拒绝越界路径） |
 
 保存采用「临时文件 + 原子改名」，写入失败时保留上一次成功版本；服务端只做文件落盘与头部尺寸解析，不做图片编码。
 
@@ -179,6 +189,35 @@ portfolio/projects/<projectId>/
 
 `aspect.design.stage === '04'` 的候选稿自带完整背景图层（图像/底色/蒙版），图层渲染路径不会再叠加旧版三槽背景与程序化特效；`project.designRuns[]` 每轮记录 `accepted[]`（含 `variantId`、三元组、检查项）、`rejected[]`（版式与原因）、`adjustable[]` 与输入摘要。主体保护区坐标为原图像素，图片取景按封面 `cover` 公式映射；`shared/autodesign-kit.mjs` 导出 `visibleSourceRect` / `sourceToCanvas` / `chooseImageStyle` 供前后端共用。
 
+## 通用工程与外部 AI 协作（阶段 05）
+
+- **交接单份设计（05.1）**：顶部「⇄ 协作交接」按当前稿件导出**可移动目录** `handoffs/<handoffId>/`（`handoff.json` + `assets/<assetId>/v<版本>.<ext>` + `masks/<maskId>.json` + `returns/` + `FORMAT.md` 格式说明）。交接记录写明格式版本、来源稿与修订号、画幅与尺寸、图层 ID/父子关系/文字/字体/素材版本/锁定状态，以及授权字段（文案/排印样式/位置与尺寸/替换素材/蒙版）、可按图层勾选的授权清单与是否允许新增图层/整稿另排。包内路径全是 `assets/...` 相对路径、只带本稿实际引用的素材，换目录后可用「打开交接包」重开并核对待办素材（缺失项逐条列出），包内素材经一次性令牌读取且拒绝越界路径。
+- **导入独立素材与艺术字（05.2）**：图层面板「导入外部素材」支持贴纸 / 印章 / 边框 / 纹理 / 艺术字五种角色，落盘为本稿素材并成为普通可编辑图层（可再拖动、裁剪、删除）。替换图片素材保留位置、尺寸、层级与裁切，旧素材写入 `assetHistory` 可一键还原；艺术字图层记录来源文字（`artText.sourceNodeId / sourceText`），原文变更后自动标「需更新」，可重新生成或临时转为可编辑文字。
+- **主体分离与手修（05.3）**：图片图层可挂外部灰度蒙版（`maskFromGrayGrid` 按阈值/反相转成网格蒙版，`validateMaskForImage` 核对素材 ID、版本、尺寸与横竖方向，不一致时提示重选）。蒙版编辑器支持画笔补选 / 擦除、矩形选区、撤销、清空与全选，并可「以前景生成遮挡层」：复制原图节点挂蒙版后置于文字之上，与图片**共用同一 cover 裁切**（缩放、偏移、画幅变化同步），原图像素不被改写。
+- **检查差异并采纳（05.4）**：导入回稿后按「交接版本 / 本地当前 / 回稿」三方比对，逐项给出 `applicable / conflict / locked / indirect-lock / out-of-scope / missing-local / missing-asset / new-node / new-layout / unchanged` 及中文原因。权限以本地交接记录 + 当前锁定为准：锁定项与其祖先、父组变换波及的锁定子项一律跳过；授权范围外字段只提示不采纳；双方都改且结果不同时并排展示本地与回稿版本，未选择前不改本地稿；缺少素材文件的项跳过且不写坏工程；整篇新排版作为独立候选稿追加，保留来源与原稿。采纳后按实测字框重新贴合文字包围盒，并记录 `handoffAdoptions[]`。
+- **交付样例与验收**：《协作交接 · 极北雪岛》含 A 交接样张（外部艺术字 / 锁定标志组 / 雪山邮戳）、B 同步目标与 C 蒙版遮挡三稿，`samples/stage05/returns/` 固定九份回稿（只换邮戳 / 动锁定父组换标志 / 双方改邮戳冲突 / 改标题组 / 另排一稿 / 缺素材 / 范围外路径 / 不支持版本 / 换艺术字）。`exports/stage05/` 含 `交接-采纳前后对照.png`、`蒙版遮挡-对照.png`、`蒙版手修-前后对照.png`、`蒙版手修-局部放大.png`、原尺寸成图与工程 JSON、`交接包格式说明.md`、`回稿样本/`、`交接包样本/`、浏览器实测截图与 `report.json`（浏览器 90/90、Node 98/98，另回归阶段 01–04 浏览器 39/56/86/70 全绿）。
+
+### 交接与蒙版数据约定（阶段 05 扩展）
+
+交接包 `handoff.json`（`format: cover-studio.handoff`，`formatVersion: 1`）与回稿（`cover-studio.handoff.return`）由 [shared/handoff.mjs](./shared/handoff.mjs) 生成与校验，字段说明见 [docs/handoff-format.md](./docs/handoff-format.md)：
+
+```json
+{
+  "format": "cover-studio.handoff",
+  "formatVersion": 1,
+  "handoffId": "hdo_...",
+  "packageId": "pkg_...",
+  "source": { "projectId": "prj_...", "variantId": "var_...", "revision": 4, "name": "A稿" },
+  "aspect": { "key": "3:4", "width": 1200, "height": 1600 },
+  "layers": [{ "nodeId": "shp_post", "parentId": null, "type": "shape", "role": "postmark", "text": "雪山·邮戳", "locked": false, "transform": {}, "style": {}, "asset": { "assetId": "…", "version": 1 } }],
+  "masks": [{ "maskId": "msk_...", "assetId": "…", "assetVersion": 1, "width": 1588, "height": 705, "gridWidth": 160, "gridHeight": 71, "runs": [0, 12, 5, 8] }],
+  "permissions": { "fields": ["text", "style", "transform", "asset", "mask"], "allowedNodeIds": ["shp_post"], "allowNewNodes": true, "allowNewLayout": true },
+  "package": { "files": ["assets/…", "masks/…"], "maskCount": 1 }
+}
+```
+
+回稿只提交 `changes[{ nodeId, fields }]`、`newNodes[]`、可选 `layout` 与新增素材 `assets[{ assetId, version, path, dataUrl }]`；服务端 `validateReturn` 校验版本上限、`baseRevision`、素材相对路径与 `nodeId`，非法回稿整份拒收并说明文件名与原因。蒙版在工程中登记于 `engine.masks[]`，图片图层用 `maskId` 引用；`runs` 是**按行优先、从「空」开始交替、允许零长游程**的 RLE 游程长度数组（`shared/mask.mjs` 负责编解码与画笔/矩形/灰度转换），前后端共用同一套约定。
+
 ## 目录结构
 
 ```text
@@ -186,8 +225,10 @@ cover-studio/
 ├── index.html          # 工作台界面与样式（含作品集侧栏）
 ├── server.mjs          # 零依赖本地服务：静态托管 + 作品集 API（默认 127.0.0.1:4177）
 ├── server/store.mjs    # 作品集仓储：项目 / 稿件 / 素材版本 / 修订快照
-├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）、typography.mjs（字体目录、排印与字效规范化）、autodesign*.mjs（阶段 04 自动设计核心与版式）
-├── scripts/            # 阶段 01–04 自动验收、浏览器实测与样例作品集生成
+├── shared/             # 前后端共用约定：engine-format.mjs（工程 JSON）、layers.mjs（图层树与几何操作）、typography.mjs（字体目录、排印与字效规范化）、autodesign*.mjs（阶段 04 自动设计核心与版式）、mask.mjs（蒙版编解码与画笔）、handoff*.mjs（交接包/回稿格式与三方差异）、imports.mjs（外部素材与艺术字）
+├── docs/               # docs/handoff-format.md：交接包与回稿格式说明（会随包复制为 FORMAT.md）
+├── scripts/            # 阶段 01–05 自动验收、浏览器实测与样例作品集生成
+├── samples/stage05/    # 阶段 05 固定回稿样本（九份回稿 JSON）
 ├── package.json        # npm run dev / check / test:* / seed:*
 ├── AGENTS.md           # Agent 跨项目协作指引
 ├── src/
@@ -200,6 +241,8 @@ cover-studio/
 │   ├── layer-renderer.js # 图层树渲染（文字/图片/形状/背景底幕），与旧版渲染路径并行
 │   ├── text-render.js  # 阶段 03 统一文字测量/绘制、竖排混排与六种字形轮廓字效
 │   ├── design-workbench.js # 阶段 04 自动设计工作台：输入表单、比较页、大图预览、进入精修、追加/横竖重排
+│   ├── collab.js       # 阶段 05 协作交接面板：授权导出、搬移目录重开、回稿差异与采纳、另排导入
+│   ├── mask-editor.js  # 阶段 05 蒙版编辑器：灰度导入、画笔补选/擦除、撤销、前景遮挡层
 │   ├── engine.js       # 预设副本 → 工程 JSON、工程素材 → Canvas 资源、素材目录
 │   ├── presets.js      # 内置素材目录、AI Logo 目录与一键预设
 │   ├── renderer.js     # 主画布合成引擎（拼图、角标、排版、Logo 徽章、贴纸小人、图层模式入口）
@@ -209,7 +252,7 @@ cover-studio/
 │   ├── avatar/         # 默认开发者贴纸头像（fengzhi.png）
 │   ├── logos/          # AI 工具 Logo（gemini.svg、trae.svg 等）
 │   └── stills/         # 跨项目内置实机参考截图
-├── portfolio/          # 作品集数据（样例：极北雪岛 / 爪爪网球）
+├── portfolio/          # 作品集数据（样例：极北雪岛 / 爪爪网球 / 协作交接 · 极北雪岛）
 ├── baseline/           # 五套预设的默认参数基准
 └── exports/            # 历史导出封面、预设基准图与阶段验收对照图
 ```

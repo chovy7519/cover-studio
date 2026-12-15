@@ -3,13 +3,13 @@
   "formatVersion": 1,
   "projectId": "prj_mxosf2mld7804cd5",
   "variantId": "var_mxosf2n7c6333d2d",
-  "revision": 14,
+  "revision": 16,
   "name": "B稿 · 换图改字",
   "presetKey": "myriadArctic",
   "seed": 2026,
   "activeAspect": "3:4",
   "createdAt": "2026-12-15T14:19:07.939Z",
-  "updatedAt": "2026-12-15T15:44:10.885Z",
+  "updatedAt": "2026-12-15T16:23:09.750Z",
   "assets": [
     {
       "assetId": "myriadAurora",
@@ -77,6 +77,7 @@
     "offsetY": 0,
     "showTicks": true
   },
+  "masks": [],
   "aspects": {
     "3:4": {
       "width": 1200,
