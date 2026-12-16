@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 阶段 05 纯 Node 验收：交接包格式、搬移目录重开、回稿校验、三方差异与采纳、蒙版手修、外部素材与艺术字
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { PortfolioStore, StoreError, readImageSize } from '../server/store.mjs';
@@ -70,8 +71,11 @@ async function formatDocChecks() {
 
 /* ── 2. 样例工程与固定回稿 ───────────────────────────── */
 
+// 验收只读仓库：main() 会把 portfolio/ 复制到临时目录，所有写操作落在副本上
+let DATA_DIR = path.join(ROOT, 'portfolio');
+
 async function loadSeed() {
-  const store = new PortfolioStore(path.join(ROOT, 'portfolio'), { rootDir: ROOT });
+  const store = new PortfolioStore(DATA_DIR, { rootDir: ROOT });
   await store.init();
   const projects = await store.listProjects();
   const project = projects.find((item) => item.name === '协作交接 · 极北雪岛');
@@ -477,7 +481,7 @@ async function diffChecks(seed) {
     skipped: a01.skipped,
   });
   assert('采纳记录落盘', !!adoption.adoptionId && adoption.accepted.length === 1);
-  const restart = new PortfolioStore(path.join(ROOT, 'portfolio'), { rootDir: ROOT });
+  const restart = new PortfolioStore(DATA_DIR, { rootDir: ROOT });
   await restart.init();
   const afterRestart = await restart.getHandoff(project.projectId, detail.record.handoffId);
   assert('重启后交接记录与回稿仍在', afterRestart.record.handoffId === detail.record.handoffId && afterRestart.returns.length >= 1);
@@ -513,11 +517,17 @@ async function main() {
   maskChecks();
   importChecks();
   engineChecks();
-  const seed = await loadSeed();
-  assert('样例项目存在（先运行 npm run seed:stage05）', !!seed);
-  if (seed) {
-    await packageChecks(seed);
-    await diffChecks(seed);
+  DATA_DIR = await fs.mkdtemp(path.join(os.tmpdir(), 'cover-studio-check05-'));
+  await fs.cp(path.join(ROOT, 'portfolio'), DATA_DIR, { recursive: true });
+  try {
+    const seed = await loadSeed();
+    assert('样例项目存在（先运行 npm run seed:stage05）', !!seed);
+    if (seed) {
+      await packageChecks(seed);
+      await diffChecks(seed);
+    }
+  } finally {
+    await fs.rm(DATA_DIR, { recursive: true, force: true }).catch(() => {});
   }
   const failed = results.filter((item) => !item.ok);
   console.log(`\n阶段 05 Node 验收：${results.length - failed.length}/${results.length} 通过`);
