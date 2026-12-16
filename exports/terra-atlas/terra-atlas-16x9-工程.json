@@ -1,26 +1,26 @@
 {
   "format": "cover-studio.engine",
   "formatVersion": 1,
-  "projectId": "prj_mxpl0bx26b689466",
-  "variantId": "var_mxpla9qrf15288df",
+  "projectId": "prj_mxppiljod3ccfe63",
+  "variantId": "var_mxppjly9ef4904cf",
   "revision": 2,
-  "name": "横版 16:9 · 横版信息构图 · 精修",
+  "name": "横版 16:9 · 横版信息构图 · M5 精修",
   "presetKey": null,
   "seed": 1098,
   "activeAspect": "16:9",
-  "createdAt": "2026-12-16T03:47:12.723Z",
-  "updatedAt": "2026-12-16T03:48:42.443Z",
+  "createdAt": "2026-12-16T05:46:26.913Z",
+  "updatedAt": "2026-12-16T05:48:59.727Z",
   "assets": [
     {
-      "assetId": "ast_mxpla4pn0a0fdae8",
+      "assetId": "ast_mxppjh4k48a753f8",
       "kind": "upload",
       "version": 1,
-      "path": "assets/ast_mxpla4pn0a0fdae8/v1.png",
+      "path": "assets/ast_mxppjh4k48a753f8/v1.png",
       "mime": "image/png",
       "width": 3200,
       "height": 2000,
-      "filename": "terra-tactical.png",
-      "createdAt": "2026-12-16T03:47:06.203Z"
+      "filename": "terra-tactical-m5.png",
+      "createdAt": "2026-12-16T05:46:20.661Z"
     }
   ],
   "avatar": {
@@ -44,20 +44,20 @@
       "titlePos": "bottom",
       "showTopChrome": false,
       "text": {
-        "topLeftTitle": "泰拉图志",
-        "topLeftBadge": "3D",
+        "topLeftTitle": "核心圈 1097",
+        "topLeftBadge": "M5",
         "authorRole": "CREATOR",
-        "topRightKicker": "TERRA ATLAS // CORE CIRCLE",
-        "topRightTitle": "VOL.01",
-        "scanTag": "TERRA_ATLAS_1097",
-        "kicker": "TERRA ATLAS // 核心圈 1097",
-        "titleLine1": "泰拉图志",
+        "topRightKicker": "TERRA ATLAS // 泰拉核心圈",
+        "topRightTitle": "M5 BUILD",
+        "scanTag": "TERRA_ATLAS_M5",
+        "kicker": "TERRA ATLAS // 泰拉核心圈",
+        "titleLine1": "核心圈 1097",
         "titleLine2": "",
-        "subtitle": "移动城市 × 高卢废土 · 双态 3D 战略沙盘",
+        "subtitle": "双态 3D 战略沙盘 · 肉鸽课题 × 源石藏品",
         "sealText": "",
-        "watermark": "泰拉图志",
+        "watermark": "核心圈 1097",
         "author": "风之",
-        "commentText": "核心圈 1097：移动城市与高卢废土的双态 3D 战略沙盘。"
+        "commentText": "核心圈 1097：移动城市与高卢废土的双态 3D 战略沙盘；M5 新增肉鸽集成课题与源石藏品。"
       },
       "badges": {
         "showAiBadges": false,
@@ -68,12 +68,12 @@
           "nodeId": "node_slot_1",
           "parentId": null,
           "role": "slot",
-          "assetId": "ast_mxpla4pn0a0fdae8",
+          "assetId": "ast_mxppjh4k48a753f8",
           "version": 1,
           "builtinId": null,
           "zoom": 1,
           "offsetY": 0.5,
-          "label": "terra-tactical.png"
+          "label": "terra-tactical-m5.png"
         }
       ],
       "layers": [
@@ -128,7 +128,7 @@
             "h": 634,
             "rotate": 0
           },
-          "assetId": "ast_mxpla4pn0a0fdae8",
+          "assetId": "ast_mxppjh4k48a753f8",
           "version": 1,
           "builtinId": null,
           "style": {
@@ -197,8 +197,8 @@
           "transform": {
             "x": 59,
             "y": 130,
-            "w": 711,
-            "h": 343,
+            "w": 711.79,
+            "h": 289.96,
             "rotate": 0
           },
           "style": {}
@@ -214,11 +214,11 @@
           "transform": {
             "x": 60,
             "y": 194,
-            "w": 710,
-            "h": 186,
+            "w": 677.27,
+            "h": 126.72,
             "rotate": 0
           },
-          "text": "泰拉图志",
+          "text": "核心圈 1097",
           "style": {
             "font": "display",
             "scaleX": 1,
@@ -270,7 +270,7 @@
                 "mode": "outside"
               }
             },
-            "size": 175,
+            "size": 118,
             "weight": 900,
             "color": "#ffffff",
             "colorRef": null,
@@ -290,8 +290,8 @@
             "opacity": 1
           },
           "measure": {
-            "width": 710,
-            "height": 186,
+            "width": 677.27,
+            "height": 126.72,
             "lines": 1,
             "manualBreaks": 0,
             "wrapped": false,
@@ -315,7 +315,7 @@
           "locked": false,
           "transform": {
             "x": 59,
-            "y": 402,
+            "y": 348.96,
             "w": 209,
             "h": 7,
             "rotate": 0
@@ -352,11 +352,11 @@
           "transform": {
             "x": 59,
             "y": 130,
-            "w": 412,
+            "w": 392,
             "h": 37.6,
             "rotate": 0
           },
-          "text": "TERRA ATLAS // 核心圈 1097",
+          "text": "TERRA ATLAS // 泰拉核心圈",
           "style": {
             "font": "mono",
             "scaleX": 1,
@@ -428,7 +428,7 @@
             "opacity": 1
           },
           "measure": {
-            "width": 412,
+            "width": 392,
             "height": 37.6,
             "lines": 1,
             "manualBreaks": 0,
@@ -453,12 +453,12 @@
           "locked": false,
           "transform": {
             "x": 59,
-            "y": 429,
+            "y": 375.96,
             "w": 624.31,
             "h": 44,
             "rotate": 0
           },
-          "text": "移动城市 × 高卢废土 · 双态 3D 战略沙盘",
+          "text": "双态 3D 战略沙盘 · 肉鸽课题 × 源石藏品",
           "style": {
             "font": "display",
             "scaleX": 1,
@@ -556,7 +556,7 @@
           "transform": {
             "x": 59,
             "y": 860.2,
-            "w": 210,
+            "w": 184,
             "h": 160.8,
             "rotate": 0
           },
@@ -573,11 +573,11 @@
           "transform": {
             "x": 59,
             "y": 860.2,
-            "w": 128,
+            "w": 170,
             "h": 49.6,
             "rotate": 0
           },
-          "text": "VOL.01",
+          "text": "M5 BUILD",
           "style": {
             "font": "mono",
             "scaleX": 1,
@@ -649,7 +649,7 @@
             "opacity": 1
           },
           "measure": {
-            "width": 128,
+            "width": 170,
             "height": 49.6,
             "lines": 1,
             "manualBreaks": 0,
@@ -777,11 +777,11 @@
           "transform": {
             "x": 59,
             "y": 990.6,
-            "w": 210,
+            "w": 184,
             "h": 30.4,
             "rotate": 0
           },
-          "text": "TERRA_ATLAS_1097",
+          "text": "TERRA_ATLAS_M5",
           "style": {
             "font": "mono",
             "scaleX": 1,
@@ -853,7 +853,7 @@
             "opacity": 1
           },
           "measure": {
-            "width": 210,
+            "width": 184,
             "height": 30.4,
             "lines": 1,
             "manualBreaks": 0,
@@ -924,8 +924,8 @@
       },
       "design": {
         "stage": "04",
-        "runId": "dsg_mxpla6f123404599",
-        "inputVersion": "954d580d",
+        "runId": "dsg_mxppjitq901df474",
+        "inputVersion": "4eae45e8",
         "seed": 1098,
         "layoutKey": "landscapeInfo",
         "familyLabel": "横版信息构图",
@@ -953,7 +953,7 @@
             "id": "titleFit",
             "label": "主标题可读且不溢出",
             "ok": true,
-            "detail": "主标题 175px，字框 710×186px 位于标题区 712×256px 内"
+            "detail": "主标题 124px，字框 711×133px 位于标题区 712×203px 内"
           },
           {
             "id": "datePolicy",
@@ -965,7 +965,7 @@
             "id": "imagePolicy",
             "label": "只使用输入图片",
             "ok": true,
-            "detail": "使用 1 个图片图层，全部来自输入（ast_mxpla4pn0a0fdae8）"
+            "detail": "使用 1 个图片图层，全部来自输入（ast_mxppjh4k48a753f8）"
           },
           {
             "id": "subjectVisible",
@@ -997,7 +997,7 @@
             "x": 59,
             "y": 194,
             "w": 712,
-            "h": 256
+            "h": 202.96
           },
           "image": {
             "x": 847,
@@ -1018,31 +1018,31 @@
             "h": 56.8
           }
         },
-        "titleSize": 175,
+        "titleSize": 124,
         "titleBox": {
           "x": 60,
           "y": 194,
-          "w": 710,
-          "h": 186
+          "w": 710.79,
+          "h": 132.96
         },
         "dateNodeId": "txt_meta_1",
         "sourceImages": [
           {
-            "assetId": "ast_mxpla4pn0a0fdae8",
+            "assetId": "ast_mxppjh4k48a753f8",
             "version": 1,
             "width": 3200,
             "height": 2000
           }
         ],
         "input": {
-          "title": "泰拉图志",
-          "subtitle": "移动城市 × 高卢废土 · 双态 3D 战略沙盘",
-          "kicker": "TERRA ATLAS // 核心圈 1097",
-          "issue": "VOL.01",
+          "title": "核心圈 1097",
+          "subtitle": "双态 3D 战略沙盘 · 肉鸽课题 × 源石藏品",
+          "kicker": "TERRA ATLAS // 泰拉核心圈",
+          "issue": "M5 BUILD",
           "date": "1097.01",
-          "brandName": "泰拉图志",
-          "brandKicker": "TERRA ATLAS // CORE CIRCLE",
-          "scanTag": "TERRA_ATLAS_1097",
+          "brandName": "核心圈 1097",
+          "brandKicker": "TERRA ATLAS // 泰拉核心圈",
+          "scanTag": "TERRA_ATLAS_M5",
           "accent": "#4fe3ff",
           "seed": 1098,
           "width": 1920,
@@ -1051,23 +1051,23 @@
           "hasSubject": true,
           "images": [
             {
-              "assetId": "ast_mxpla4pn0a0fdae8",
+              "assetId": "ast_mxppjh4k48a753f8",
               "version": 1,
               "builtinId": null,
               "width": 3200,
               "height": 2000,
-              "label": "terra-tactical.png"
+              "label": "terra-tactical-m5.png"
             }
           ],
           "protectRegions": [
             {
               "id": "city",
               "label": "伦蒂尼姆核心城",
-              "x": 1080,
-              "y": 850,
-              "w": 340,
+              "x": 1040,
+              "y": 870,
+              "w": 320,
               "h": 300,
-              "assetId": "ast_mxpla4pn0a0fdae8"
+              "assetId": "ast_mxppjh4k48a753f8"
             }
           ]
         }
